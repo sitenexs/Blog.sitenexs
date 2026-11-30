@@ -8,39 +8,46 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
 
-    <!-- FOTO 1 (Ganti loc jika link foto sudah diganti) -->
     <image:image>
       <image:loc>https://sitenexs.com/assets/founder/founder.png</image:loc>
       <image:title>Syafaat Nuryadi — Founder dan Lead Engineer Sitenexs</image:title>
       <image:caption>Syafaat Nuryadi, pendiri platform teknologi web Sitenexs asal Kota Bengkulu.</image:caption>
     </image:image>
 
-    <!-- FOTO 2 -->
     <image:image>
       <image:loc>https://sitenexs.com/assets/foto/ngoding.png</image:loc>
-      <image:title>Syafaat Nuryadi — Membangun Ekosistem Web Sitenexs</image:title>
-      <image:caption>Syafaat Nuryadi merancang dan menulis kode sistem web dari Kota Bengkulu.</image:caption>
+      <image:title>Membangun Ekosistem Web Sitenexs — Syafaat Nuryadi</image:title>
+      <image:caption>Merancang dan menulis kode sistem web dari Kota Bengkulu.</image:caption>
     </image:image>
 
-    <!-- FOTO 3 -->
     <image:image>
       <image:loc>https://sitenexs.com/assets/og/main.png</image:loc>
       <image:title>Platform Digital Sitenexs — Syafaat Nuryadi</image:title>
       <image:caption>Karya aplikasi web terpadu yang dikembangkan Syafaat Nuryadi.</image:caption>
     </image:image>
 
-    <!-- FOTO 4 -->
     <image:image>
       <image:loc>https://sitenexs.com/assets/produk/laporankeuangan.png</image:loc>
       <image:title>Perancangan Sistem dan Antarmuka — Syafaat Nuryadi</image:title>
       <image:caption>Fokus pada tampilan web yang bersih, cepat, dan mudah digunakan.</image:caption>
     </image:image>
 
-    <!-- FOTO 5 -->
+    <image:image>
+      <image:loc>https://sitenexs.com/assets/founder/foto-smk.png</image:loc>
+      <image:title>Foto masa SMK — Syafaat Nuryadi</image:title>
+      <image:caption>Foto masa SMK Syafaat Nuryadi.</image:caption>
+    </image:image>
+
     <image:image>
       <image:loc>https://sitenexs.com/assets/logo/logo.png</image:loc>
       <image:title>Identitas Sitenexs — Syafaat Nuryadi</image:title>
       <image:caption>Inovasi teknologi web dari Bengkulu untuk seluruh Indonesia.</image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://sitenexs.com/assets/founder/presentasi1.jpg</image:loc>
+      <image:title>Sesi Presentasi — Syafaat Nuryadi</image:title>
+      <image:caption>Dokumentasi sesi presentasi Syafaat Nuryadi.</image:caption>
     </image:image>
   </url>
 
