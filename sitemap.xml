@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <url>
+    <loc>https://blog.sitenexs.com/article/syafaat-nuryadi/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+
+    <!-- FOTO 1 (Ganti loc jika link foto sudah diganti) -->
+    <image:image>
+      <image:loc>https://sitenexs.com/assets/founder/founder.png</image:loc>
+      <image:title>Syafaat Nuryadi — Founder dan Lead Engineer Sitenexs</image:title>
+      <image:caption>Syafaat Nuryadi, pendiri platform teknologi web Sitenexs asal Kota Bengkulu.</image:caption>
+    </image:image>
+
+    <!-- FOTO 2 -->
+    <image:image>
+      <image:loc>https://sitenexs.com/assets/foto/ngoding.png</image:loc>
+      <image:title>Syafaat Nuryadi — Membangun Ekosistem Web Sitenexs</image:title>
+      <image:caption>Syafaat Nuryadi merancang dan menulis kode sistem web dari Kota Bengkulu.</image:caption>
+    </image:image>
+
+    <!-- FOTO 3 -->
+    <image:image>
+      <image:loc>https://sitenexs.com/assets/og/main.png</image:loc>
+      <image:title>Platform Digital Sitenexs — Syafaat Nuryadi</image:title>
+      <image:caption>Karya aplikasi web terpadu yang dikembangkan Syafaat Nuryadi.</image:caption>
+    </image:image>
+
+    <!-- FOTO 4 -->
+    <image:image>
+      <image:loc>https://sitenexs.com/assets/produk/laporankeuangan.png</image:loc>
+      <image:title>Perancangan Sistem dan Antarmuka — Syafaat Nuryadi</image:title>
+      <image:caption>Fokus pada tampilan web yang bersih, cepat, dan mudah digunakan.</image:caption>
+    </image:image>
+
+    <!-- FOTO 5 -->
+    <image:image>
+      <image:loc>https://sitenexs.com/assets/logo/logo.png</image:loc>
+      <image:title>Identitas Sitenexs — Syafaat Nuryadi</image:title>
+      <image:caption>Inovasi teknologi web dari Bengkulu untuk seluruh Indonesia.</image:caption>
+    </image:image>
+  </url>
+
+</urlset>
