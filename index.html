@@ -866,18 +866,6 @@
                 .replace(/^-+|-+$/g, '') || 'artikel';
         }
 
-        function getTopicSlug(category) {
-            const cleaned = String(category || 'berita')
-                .trim()
-                .replace(/^#+/, '')
-                .toLowerCase()
-                .normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '')
-                .replace(/[^a-z0-9]+/g, '-')
-                .replace(/^-+|-+$/g, '');
-            return cleaned || 'berita';
-        }
-
         function formatHashtagCategory(rawCat) {
             const cleaned = String(rawCat || '').trim().replace(/^#+/, '').replace(/\s+/g, '');
             if (!cleaned) return '#Berita';
@@ -942,9 +930,9 @@
 
         function getArticleUrl(post) {
             if (!post) return `${SITE_ORIGIN}/`;
-            const topic = getTopicSlug(post.category);
-            const titleSlug = post.slug || slugify(post.title);
-            return `${SITE_ORIGIN}/article/${topic}/${titleSlug}`;
+            const titleSlug = encodeURIComponent(post.slug || slugify(post.title));
+            const articleIdOrUid = encodeURIComponent(String(post.id || post.uid || post.authorUid || 'artikel'));
+            return `${SITE_ORIGIN}/article/${titleSlug}/${articleIdOrUid}`;
         }
 
         function saveLocalCache() {
@@ -1348,7 +1336,7 @@
         window.openArticlePage = function(id) {
             const numId = Number(id);
             const p = posts.find(x => Number(x.id) === numId);
-            window.location.href = p ? getArticleUrl(p) : `${SITE_ORIGIN}/article/berita/artikel`;
+            window.location.href = p ? getArticleUrl(p) : `${SITE_ORIGIN}/article/artikel/${encodeURIComponent(numId)}`;
         };
 
         function populateWritePageIdentity() {
