@@ -743,7 +743,6 @@
         } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js';
 
         const SITE_ORIGIN = 'https://blog.sitenexs.com';
-        const ARTICLE_TEMPLATE_PATH = '/artikel-template.html';
         const SITENEXS_HOME_URL = 'https://sitenexs.com';
         const PROFILE_URL = 'https://sitenexs.com/community/profile';
         const SIGN_IN_URL = 'https://account.sitenexs.com/sign-in/';
@@ -867,6 +866,18 @@
                 .replace(/^-+|-+$/g, '') || 'artikel';
         }
 
+        function getTopicSlug(category) {
+            const cleaned = String(category || 'berita')
+                .trim()
+                .replace(/^#+/, '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '');
+            return cleaned || 'berita';
+        }
+
         function formatHashtagCategory(rawCat) {
             const cleaned = String(rawCat || '').trim().replace(/^#+/, '').replace(/\s+/g, '');
             if (!cleaned) return '#Berita';
@@ -929,8 +940,11 @@
             return getBadgeHtml({ isVerified: post.authorVerified, isPro: post.authorPro }, false);
         }
 
-        function getArticleTemplateUrl(id) {
-            return `${SITE_ORIGIN}${ARTICLE_TEMPLATE_PATH}?id=${encodeURIComponent(Number(id))}`;
+        function getArticleUrl(post) {
+            if (!post) return `${SITE_ORIGIN}/`;
+            const topic = getTopicSlug(post.category);
+            const titleSlug = post.slug || slugify(post.title);
+            return `${SITE_ORIGIN}/article/${topic}/${titleSlug}`;
         }
 
         function saveLocalCache() {
@@ -1305,11 +1319,6 @@
 
         function syncRouteFromLocation() {
             const pathname = window.location.pathname || '/';
-            const articleMatch = pathname.match(/^\/artikel\/(\d+)(?:-[^/]+)?\/?$/);
-            if (articleMatch) {
-                window.location.replace(getArticleTemplateUrl(articleMatch[1]));
-                return;
-            }
             if (pathname === '/tulis' || pathname === '/tulis/') {
                 if (activeAccount && activeAccount.uid) {
                     window.openWritePage(false);
@@ -1337,7 +1346,9 @@
         };
 
         window.openArticlePage = function(id) {
-            window.location.href = getArticleTemplateUrl(id);
+            const numId = Number(id);
+            const p = posts.find(x => Number(x.id) === numId);
+            window.location.href = p ? getArticleUrl(p) : `${SITE_ORIGIN}/article/berita/artikel`;
         };
 
         function populateWritePageIdentity() {
@@ -1628,7 +1639,7 @@
         window.sharePost = async function(postId = null) {
             const p = postId ? posts.find(x => Number(x.id) === Number(postId)) : null;
             const shareTitle = p ? p.title : document.title;
-            const shareUrl = p ? getArticleTemplateUrl(p.id) : window.location.href;
+            const shareUrl = p ? getArticleUrl(p) : window.location.href;
 
             if (navigator.share) {
                 try {
@@ -1700,7 +1711,7 @@
             manualSummaryEdited = false;
             window.toggleEventInputs('');
             window.showToast('Artikel diterbitkan');
-            window.openArticlePage(savedPost.id);
+            window.location.href = getArticleUrl(savedPost);
         };
 
         window.showToast = function(msg) {
