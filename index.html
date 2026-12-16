@@ -492,6 +492,26 @@
             right: 0;
         }
 
+        .icon-close {
+            background: var(--canvas-subtle);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-sm);
+            width: 32px;
+            height: 32px;
+            font-size: 0.95rem;
+            color: var(--ink-secondary);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .icon-close:hover {
+            color: var(--ink);
+            border-color: #cbd5e1;
+        }
+
         /* ==================== HALAMAN DAFTAR ARTIKEL (EDITORIAL FEED + SIDEBAR) ==================== */
         .news-mast {
             padding: 1.75rem 0 1.15rem 0;
@@ -1176,63 +1196,38 @@
             align-items: center;
         }
 
-        /* ==================== MODAL TULIS ARTIKEL (2 TAB: TULIS & MEDIA) ==================== */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.55);
-            backdrop-filter: blur(4px);
-            z-index: 300;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-            overflow-y: auto;
+        /* ==================== HALAMAN TULIS ARTIKEL TERSENDIRI ==================== */
+        .write-page {
+            padding: 1.75rem 0 2.75rem 0;
         }
 
-        .modal-overlay.open {
-            display: flex;
+        .write-page-inner {
+            max-width: 760px;
+            margin: 0 auto;
         }
 
-        .modal-card {
+        .write-page-header {
+            margin-bottom: 1.25rem;
+        }
+
+        .write-page-title {
+            font-size: 1.85rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.22;
+            margin-bottom: 0.25rem;
+        }
+
+        .write-page-sub {
+            font-size: 0.88rem;
+            color: var(--ink-secondary);
+        }
+
+        .write-card {
             background: var(--canvas-subtle);
             border: 1px solid var(--line);
             border-radius: var(--radius);
-            width: 100%;
-            max-width: 720px;
-            max-height: 90vh;
-            display: flex;
-            flex-direction: column;
             overflow: hidden;
-            box-shadow: 0 24px 56px rgba(15, 23, 42, 0.22);
-        }
-
-        .modal-top {
-            background: var(--surface);
-            padding: 0.9rem 1.3rem;
-            border-bottom: 1px solid var(--line);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            flex-shrink: 0;
-        }
-
-        .modal-title-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.08rem;
-        }
-
-        .modal-title-group strong {
-            font-size: 1rem;
-            font-weight: 800;
-            color: var(--ink);
-        }
-
-        .modal-subtitle {
-            font-size: 0.74rem;
-            color: var(--ink-muted);
         }
 
         .composer-tabs {
@@ -1241,14 +1236,13 @@
             border-bottom: 1px solid var(--line);
             padding: 0 1.3rem;
             gap: 1.5rem;
-            flex-shrink: 0;
         }
 
         .composer-tab-btn {
             background: none;
             border: none;
-            padding: 0.65rem 0;
-            font-size: 0.82rem;
+            padding: 0.72rem 0;
+            font-size: 0.84rem;
             font-weight: 700;
             color: var(--ink-muted);
             border-bottom: 2px solid transparent;
@@ -1260,33 +1254,11 @@
             border-bottom-color: var(--primary);
         }
 
-        .icon-close {
-            background: var(--canvas-subtle);
-            border: 1px solid var(--line);
-            border-radius: var(--radius-sm);
-            width: 32px;
-            height: 32px;
-            font-size: 0.95rem;
-            color: var(--ink-secondary);
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .icon-close:hover {
-            color: var(--ink);
-            border-color: #cbd5e1;
-        }
-
         .composer-scroll-body {
-            padding: 1.15rem 1.3rem;
-            overflow-y: auto;
+            padding: 1.25rem 1.3rem;
             display: flex;
             flex-direction: column;
             gap: 0.95rem;
-            flex: 1;
         }
 
         .composer-section {
@@ -1394,11 +1366,11 @@
 
         .editor-textarea {
             width: 100%;
-            min-height: 210px;
-            padding: 0.8rem 0.9rem;
+            min-height: 230px;
+            padding: 0.85rem 0.95rem;
             border: none;
-            font-size: 0.92rem;
-            line-height: 1.75;
+            font-size: 0.94rem;
+            line-height: 1.78;
             color: var(--ink);
             background: var(--surface);
             outline: none;
@@ -1521,13 +1493,12 @@
 
         .composer-footer {
             background: var(--surface);
-            padding: 0.85rem 1.3rem;
+            padding: 0.9rem 1.3rem;
             border-top: 1px solid var(--line);
             display: flex;
             align-items: center;
             justify-content: flex-end;
             gap: 0.6rem;
-            flex-shrink: 0;
         }
 
         .toast {
@@ -1614,7 +1585,8 @@
                 display: none;
             }
             .news-mast h1,
-            .article-page-title {
+            .article-page-title,
+            .write-page-title {
                 font-size: 1.65rem;
             }
             .back-link {
@@ -1665,7 +1637,7 @@
                 <a href="https://account.sitenexs.com/sign-in/" id="authActionBtn" class="btn btn-ghost">
                     <i class="fas fa-sign-in-alt"></i> <span>Masuk</span>
                 </a>
-                <button onclick="handleWriteClick()" class="btn btn-primary">
+                <button type="button" onclick="handleWriteClick()" data-nav-write class="btn btn-primary">
                     <i class="fas fa-pen"></i> Tulis Artikel
                 </button>
             </div>
@@ -1674,7 +1646,7 @@
                 <a href="https://sitenexs.com/community/profile" id="mobileProfileLink" class="btn btn-ghost btn-sm" aria-label="Profil Komunitas">
                     <i class="fas fa-user"></i> <span>Profil</span>
                 </a>
-                <button onclick="handleWriteClick()" class="btn btn-primary btn-sm">
+                <button type="button" onclick="handleWriteClick()" data-nav-write class="btn btn-primary btn-sm">
                     <i class="fas fa-pen"></i> <span>Tulis</span>
                 </button>
                 <button class="menu-toggle" id="menuToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
@@ -1700,7 +1672,7 @@
             <button onclick="navigateChannel('Tersimpan'); toggleDrawer(false)" class="nav-item-btn" style="text-align:left;">Tersimpan</button>
         </div>
         <div style="margin-top:auto; display:flex; flex-direction:column; gap:0.5rem;">
-            <button onclick="toggleDrawer(false); handleWriteClick()" class="btn btn-primary">
+            <button type="button" onclick="toggleDrawer(false); handleWriteClick()" class="btn btn-primary">
                 <i class="fas fa-pen"></i> Tulis Artikel
             </button>
             <a href="https://sitenexs.com/community/profile" id="drawerProfileLink" class="btn btn-ghost">
@@ -1866,6 +1838,143 @@
         </div>
     </main>
 
+    <!-- HALAMAN 3: HALAMAN TULIS ARTIKEL TERSENDIRI -->
+    <main id="writePage" class="write-page hidden">
+        <div class="container write-page-inner">
+            <div class="back-bar">
+                <button type="button" onclick="showHomePage(true)" class="back-link">
+                    <i class="fas fa-arrow-left"></i> <span>Kembali</span>
+                </button>
+                <div class="back-bar-tags">
+                    <span class="cat-tag">#TulisArtikel</span>
+                </div>
+            </div>
+
+            <div class="write-page-header">
+                <h1 class="write-page-title">Tulis Artikel Baru</h1>
+                <p class="write-page-sub">Susun berita, acara, informasi, atau tulisan komunitas di blog.sitenexs.com.</p>
+            </div>
+
+            <div class="write-card">
+                <div class="composer-tabs">
+                    <button type="button" id="composerTabWrite" class="composer-tab-btn active" onclick="switchComposerTab('write')">1. Tulis Artikel</button>
+                    <button type="button" id="composerTabMedia" class="composer-tab-btn" onclick="switchComposerTab('media')">2. Foto &amp; Ringkasan</button>
+                </div>
+
+                <form id="writeArticleForm" onsubmit="publishPost(event)">
+                    <div class="composer-scroll-body">
+                        <!-- Tab 1: Fokus Mengetik -->
+                        <div id="composerPanelWrite">
+                            <div class="composer-section" style="margin-bottom:0.9rem;">
+                                <div class="field-grid">
+                                    <div class="field">
+                                        <label for="writeTitle">Judul Artikel *</label>
+                                        <input type="text" id="writeTitle" required class="input-ctrl" placeholder="Tulis judul artikel...">
+                                    </div>
+                                    <div class="field">
+                                        <label for="writeCategory">Kategori / Tagar *</label>
+                                        <input type="text" id="writeCategory" required oninput="toggleEventInputs(this.value)" class="input-ctrl" placeholder="#Berita, #Acara, #Informasi">
+                                    </div>
+                                </div>
+
+                                <div id="writeEventInputs" class="field-grid" style="display:none; margin-top:0.85rem;">
+                                    <div class="field">
+                                        <label for="writeEventDate">Waktu Acara</label>
+                                        <input type="text" id="writeEventDate" class="input-ctrl" placeholder="24 Des 2026 - 19:00 WIB">
+                                    </div>
+                                    <div class="field">
+                                        <label for="writeEventPlace">Lokasi / Tempat</label>
+                                        <input type="text" id="writeEventPlace" class="input-ctrl" placeholder="Online atau Kota">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="composer-section">
+                                <div class="composer-section-title">
+                                    <span><i class="fas fa-align-left"></i> Isi Artikel</span>
+                                </div>
+                                <div class="editor-box">
+                                    <div class="editor-toolbar">
+                                        <div class="editor-toolbar-actions">
+                                            <button type="button" class="btn btn-ghost btn-sm" onclick="insertPhotoIntoMiddleOfArticle()">
+                                                <i class="fas fa-photo-film"></i> Tambah Foto di Tengah Artikel
+                                            </button>
+                                            <label for="inlinePhotoUploadInput" class="btn btn-ghost btn-sm" style="cursor:pointer;">
+                                                <i class="fas fa-plus-circle"></i> Upload &amp; Sisipkan
+                                            </label>
+                                        </div>
+                                        <span class="editor-hint">Letakkan kursor di posisi yang diinginkan</span>
+                                    </div>
+                                    <input type="file" id="inlinePhotoUploadInput" accept="image/*" style="display:none;" onchange="handleInlinePhotoUpload(event)">
+                                    <textarea id="writeContent" rows="10" required oninput="syncSummaryFromContent()" class="editor-textarea" placeholder="Mulai tulis paragraf artikel di sini...&#10;&#10;Klik 'Tambah Foto di Tengah Artikel' untuk menyisipkan foto di antara paragraf."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab 2: Foto, Ringkasan & Identitas Penulis -->
+                        <div id="composerPanelMedia" class="hidden">
+                            <div class="composer-section" style="margin-bottom:0.9rem;">
+                                <div class="composer-section-title">
+                                    <span><i class="fas fa-user-check"></i> Penulis</span>
+                                </div>
+                                <div class="writer-identity-banner">
+                                    <a href="https://sitenexs.com/community/profile" id="writeIdentityLink" class="profile-click-link" title="Buka Profil Komunitas">
+                                        <span id="writeIdentityAvatar" class="author-avatar lg"></span>
+                                        <div>
+                                            <div class="name-with-badge">
+                                                <span id="writeIdentityName" class="profile-name-hover" style="font-size:0.8rem; font-weight:700; color:var(--ink);">Akun Sitenexs</span>
+                                                <span id="writeIdentityBadge" class="name-with-badge"></span>
+                                            </div>
+                                            <div id="writeIdentityBusiness" style="font-size:0.72rem; color:var(--ink-muted);">Terhubung dengan /community/profile</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://sitenexs.com/community/profile" id="editProfileLink" class="btn btn-ghost btn-sm">Profil</a>
+                                </div>
+                                <input type="text" id="writeAuthor" required readonly class="input-ctrl" style="display:none;" placeholder="Nama akun Anda">
+                            </div>
+
+                            <div class="composer-section" style="margin-bottom:0.9rem;">
+                                <div class="field">
+                                    <div class="field-label-row">
+                                        <label for="writeSummary">Ringkasan Singkat</label>
+                                        <button type="button" class="mini-link-btn" onclick="resetAutoSummary()">Sinkronkan Otomatis</button>
+                                    </div>
+                                    <input type="text" id="writeSummary" maxlength="180" oninput="handleManualSummaryInput()" class="input-ctrl" placeholder="Otomatis terisi dari isi artikel...">
+                                </div>
+                            </div>
+
+                            <div class="composer-section">
+                                <div class="composer-section-title">
+                                    <span><i class="fas fa-images"></i> Foto Artikel</span>
+                                    <button type="button" id="clearUploadedImageBtn" onclick="clearUploadedImage()" class="mini-link-btn hidden">Hapus Semua</button>
+                                </div>
+
+                                <div class="file-upload-box">
+                                    <div class="file-upload-info">
+                                        <i class="fas fa-cloud-upload-alt" style="color:var(--primary); font-size:1rem;"></i>
+                                        <span id="writeImageFileName" class="file-upload-name">Belum ada foto dipilih</span>
+                                    </div>
+                                    <label for="writeImageFile" class="btn btn-ghost btn-sm" style="cursor:pointer;">
+                                        <i class="fas fa-upload"></i> Pilih Foto
+                                    </label>
+                                </div>
+                                <input type="file" id="writeImageFile" accept="image/*" multiple style="display:none;" onchange="handleImageFileUpload(event)">
+                                <div id="multiPhotoGrid" class="multi-photo-grid"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="composer-footer">
+                        <button type="button" onclick="showHomePage(true)" class="btn btn-ghost">Batal</button>
+                        <button type="submit" id="publishPostBtn" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Publikasikan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
     <footer class="site-footer">
         <div class="container footer-inner">
             <span>&copy; 2026 blog.sitenexs.com</span>
@@ -1875,135 +1984,6 @@
             </div>
         </div>
     </footer>
-
-    <!-- Modal Tempat Mengetik Artikel (2 Bagian: Tulis Artikel & Foto/Ringkasan) -->
-    <div class="modal-overlay" id="writeModal" onclick="if(event.target===this) closeWrite()">
-        <div class="modal-card">
-            <div class="modal-top">
-                <div class="modal-title-group">
-                    <strong>Tulis Artikel Baru</strong>
-                    <span class="modal-subtitle">blog.sitenexs.com</span>
-                </div>
-                <button type="button" class="icon-close" onclick="closeWrite()" aria-label="Tutup"><i class="fas fa-times"></i></button>
-            </div>
-
-            <div class="composer-tabs">
-                <button type="button" id="composerTabWrite" class="composer-tab-btn active" onclick="switchComposerTab('write')">1. Tulis Artikel</button>
-                <button type="button" id="composerTabMedia" class="composer-tab-btn" onclick="switchComposerTab('media')">2. Foto &amp; Ringkasan</button>
-            </div>
-
-            <form id="writeArticleForm" onsubmit="publishPost(event)" style="display:flex; flex-direction:column; flex:1; min-height:0;">
-                <div class="composer-scroll-body">
-                    <!-- Tab 1: Fokus Mengetik -->
-                    <div id="composerPanelWrite">
-                        <div class="composer-section" style="margin-bottom:0.9rem;">
-                            <div class="field-grid">
-                                <div class="field">
-                                    <label for="writeTitle">Judul Artikel *</label>
-                                    <input type="text" id="writeTitle" required class="input-ctrl" placeholder="Tulis judul artikel...">
-                                </div>
-                                <div class="field">
-                                    <label for="writeCategory">Kategori / Tagar *</label>
-                                    <input type="text" id="writeCategory" required oninput="toggleEventInputs(this.value)" class="input-ctrl" placeholder="#Berita, #Acara, #Informasi">
-                                </div>
-                            </div>
-
-                            <div id="writeEventInputs" class="field-grid" style="display:none; margin-top:0.85rem;">
-                                <div class="field">
-                                    <label for="writeEventDate">Waktu Acara</label>
-                                    <input type="text" id="writeEventDate" class="input-ctrl" placeholder="24 Des 2026 - 19:00 WIB">
-                                </div>
-                                <div class="field">
-                                    <label for="writeEventPlace">Lokasi / Tempat</label>
-                                    <input type="text" id="writeEventPlace" class="input-ctrl" placeholder="Online atau Kota">
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="composer-section">
-                            <div class="composer-section-title">
-                                <span><i class="fas fa-align-left"></i> Isi Artikel</span>
-                            </div>
-                            <div class="editor-box">
-                                <div class="editor-toolbar">
-                                    <div class="editor-toolbar-actions">
-                                        <button type="button" class="btn btn-ghost btn-sm" onclick="insertPhotoIntoMiddleOfArticle()">
-                                            <i class="fas fa-photo-film"></i> Tambah Foto di Tengah Artikel
-                                        </button>
-                                        <label for="inlinePhotoUploadInput" class="btn btn-ghost btn-sm" style="cursor:pointer;">
-                                            <i class="fas fa-plus-circle"></i> Upload &amp; Sisipkan
-                                        </label>
-                                    </div>
-                                    <span class="editor-hint">Letakkan kursor di posisi yang diinginkan</span>
-                                </div>
-                                <input type="file" id="inlinePhotoUploadInput" accept="image/*" style="display:none;" onchange="handleInlinePhotoUpload(event)">
-                                <textarea id="writeContent" rows="9" required oninput="syncSummaryFromContent()" class="editor-textarea" placeholder="Mulai tulis paragraf artikel di sini...&#10;&#10;Klik 'Tambah Foto di Tengah Artikel' untuk menyisipkan foto di antara paragraf."></textarea>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Tab 2: Foto, Ringkasan & Identitas Penulis -->
-                    <div id="composerPanelMedia" class="hidden">
-                        <div class="composer-section" style="margin-bottom:0.9rem;">
-                            <div class="composer-section-title">
-                                <span><i class="fas fa-user-check"></i> Penulis</span>
-                            </div>
-                            <div class="writer-identity-banner">
-                                <a href="https://sitenexs.com/community/profile" id="writeIdentityLink" class="profile-click-link" title="Buka Profil Komunitas">
-                                    <span id="writeIdentityAvatar" class="author-avatar lg"></span>
-                                    <div>
-                                        <div class="name-with-badge">
-                                            <span id="writeIdentityName" class="profile-name-hover" style="font-size:0.8rem; font-weight:700; color:var(--ink);">Akun Sitenexs</span>
-                                            <span id="writeIdentityBadge" class="name-with-badge"></span>
-                                        </div>
-                                        <div id="writeIdentityBusiness" style="font-size:0.72rem; color:var(--ink-muted);">Terhubung dengan /community/profile</div>
-                                    </div>
-                                </a>
-                                <a href="https://sitenexs.com/community/profile" id="editProfileLink" class="btn btn-ghost btn-sm">Profil</a>
-                            </div>
-                            <input type="text" id="writeAuthor" required readonly class="input-ctrl" style="display:none;" placeholder="Nama akun Anda">
-                        </div>
-
-                        <div class="composer-section" style="margin-bottom:0.9rem;">
-                            <div class="field">
-                                <div class="field-label-row">
-                                    <label for="writeSummary">Ringkasan Singkat</label>
-                                    <button type="button" class="mini-link-btn" onclick="resetAutoSummary()">Sinkronkan Otomatis</button>
-                                </div>
-                                <input type="text" id="writeSummary" maxlength="180" oninput="handleManualSummaryInput()" class="input-ctrl" placeholder="Otomatis terisi dari isi artikel...">
-                            </div>
-                        </div>
-
-                        <div class="composer-section">
-                            <div class="composer-section-title">
-                                <span><i class="fas fa-images"></i> Foto Artikel</span>
-                                <button type="button" id="clearUploadedImageBtn" onclick="clearUploadedImage()" class="mini-link-btn hidden">Hapus Semua</button>
-                            </div>
-
-                            <div class="file-upload-box">
-                                <div class="file-upload-info">
-                                    <i class="fas fa-cloud-upload-alt" style="color:var(--primary); font-size:1rem;"></i>
-                                    <span id="writeImageFileName" class="file-upload-name">Belum ada foto dipilih</span>
-                                </div>
-                                <label for="writeImageFile" class="btn btn-ghost btn-sm" style="cursor:pointer;">
-                                    <i class="fas fa-upload"></i> Pilih Foto
-                                </label>
-                            </div>
-                            <input type="file" id="writeImageFile" accept="image/*" multiple style="display:none;" onchange="handleImageFileUpload(event)">
-                            <div id="multiPhotoGrid" class="multi-photo-grid"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="composer-footer">
-                    <button type="button" onclick="closeWrite()" class="btn btn-ghost">Batal</button>
-                    <button type="submit" id="publishPostBtn" class="btn btn-primary">
-                        <i class="fas fa-paper-plane"></i> Publikasikan
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
 
     <div id="toast" class="toast"></div>
 
@@ -2209,6 +2189,9 @@
             }
 
             syncCommentProfileForm();
+            if (isWritePageOpen) {
+                populateWritePageIdentity();
+            }
             renderLead();
             renderList();
             renderSidebar();
@@ -2317,7 +2300,7 @@
                 }, 700);
                 return;
             }
-            window.openWriteModal();
+            window.openWritePage(true);
         };
 
         window.switchComposerTab = function(tabName) {
@@ -2739,6 +2722,7 @@
         let query = '';
         let sortBy = 'newest';
         let activeArticleId = null;
+        let isWritePageOpen = false;
 
         function updateReadingProgress() {
             const track = document.getElementById('readingProgressTrack');
@@ -2773,7 +2757,7 @@
             return getBadgeHtml(null, true);
         }
 
-        function updateSeoMeta(post) {
+        function updateSeoMeta(post, mode = 'home') {
             const descEl = document.querySelector('meta[name="description"]');
             const canonicalEl = document.getElementById('canonicalLink');
             const ogTitleEl = document.getElementById('ogTitle');
@@ -2822,6 +2806,15 @@
                         "mainEntityOfPage": url
                     }, null, 2);
                 }
+            } else if (mode === 'write') {
+                document.title = 'Tulis Artikel Baru - blog.sitenexs.com';
+                if (descEl) descEl.setAttribute('content', 'Halaman penulisan artikel baru di blog.sitenexs.com.');
+                if (canonicalEl) canonicalEl.setAttribute('href', `${SITE_ORIGIN}/#tulis`);
+                if (ogTitleEl) ogTitleEl.setAttribute('content', 'Tulis Artikel Baru - blog.sitenexs.com');
+                if (ogDescEl) ogDescEl.setAttribute('content', 'Halaman penulisan artikel baru di blog.sitenexs.com.');
+                if (ogUrlEl) ogUrlEl.setAttribute('content', `${SITE_ORIGIN}/#tulis`);
+                if (twTitleEl) twTitleEl.setAttribute('content', 'Tulis Artikel Baru - blog.sitenexs.com');
+                if (twDescEl) twDescEl.setAttribute('content', 'Halaman penulisan artikel baru di blog.sitenexs.com.');
             } else {
                 document.title = 'Sitenexs Blog - Artikel, Berita, Acara & Informasi';
                 if (descEl) descEl.setAttribute('content', 'Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.');
@@ -2864,6 +2857,14 @@
 
         function syncRouteFromHash() {
             const hash = window.location.hash || '';
+            if (hash === '#tulis') {
+                if (!activeAccount || !activeAccount.uid) {
+                    window.showHomePage(false);
+                    return;
+                }
+                window.openWritePage(false);
+                return;
+            }
             const match = hash.match(/^#artikel-(\d+)/);
             if (match) {
                 const id = Number(match[1]);
@@ -2877,11 +2878,13 @@
 
         window.showHomePage = function(updateHash) {
             activeArticleId = null;
+            isWritePageOpen = false;
             document.getElementById('articlePage').classList.add('hidden');
+            document.getElementById('writePage').classList.add('hidden');
             document.getElementById('homePage').classList.remove('hidden');
-            updateSeoMeta(null);
+            updateSeoMeta(null, 'home');
             updateReadingProgress();
-            if (updateHash && window.location.hash.startsWith('#artikel-')) {
+            if (updateHash && (window.location.hash.startsWith('#artikel-') || window.location.hash === '#tulis')) {
                 history.pushState(null, '', '#top');
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2897,6 +2900,52 @@
 
         window.openArticlePage = function(id) {
             renderArticlePage(id, true);
+        };
+
+        function populateWritePageIdentity() {
+            const acc = window.getActiveWriterAccount();
+            if (!acc) return;
+            document.getElementById('writeAuthor').value = acc.name;
+            document.getElementById('writeIdentityName').textContent = acc.name;
+            document.getElementById('writeIdentityBusiness').textContent = acc.businessName || 'Akun Sitenexs';
+            document.getElementById('writeIdentityBadge').innerHTML = getBadgeHtml(acc, false);
+
+            const pUrl = buildProfileUrl(acc.uid);
+            document.getElementById('writeIdentityLink').href = pUrl;
+            document.getElementById('editProfileLink').href = pUrl;
+
+            const avatarEl = document.getElementById('writeIdentityAvatar');
+            if (avatarEl) {
+                avatarEl.outerHTML = window.renderAvatarHtml(acc.name, acc.avatarUrl, 'lg')
+                    .replace('<span class="author-avatar', '<span id="writeIdentityAvatar" class="author-avatar');
+            }
+        }
+
+        window.openWritePage = function(pushHash = true) {
+            const acc = window.getActiveWriterAccount();
+            if (!acc || !acc.uid) {
+                window.location.assign(getSignInRedirectUrl());
+                return;
+            }
+
+            activeArticleId = null;
+            isWritePageOpen = true;
+            manualSummaryEdited = false;
+
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('articlePage').classList.add('hidden');
+            document.getElementById('writePage').classList.remove('hidden');
+
+            if (pushHash && window.location.hash !== '#tulis') {
+                history.pushState(null, '', '#tulis');
+            }
+
+            updateSeoMeta(null, 'write');
+            updateReadingProgress();
+            window.switchComposerTab('write');
+            populateWritePageIdentity();
+            renderMultiPhotoGrid();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         };
 
         function renderArticleBodyWithInlinePhotos(post) {
@@ -2942,10 +2991,12 @@
             const p = posts.find(x => x.id === id);
             if (!p) return;
             activeArticleId = id;
+            isWritePageOpen = false;
 
             document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('writePage').classList.add('hidden');
             document.getElementById('articlePage').classList.remove('hidden');
-            updateSeoMeta(p);
+            updateSeoMeta(p, 'article');
 
             if (pushHash) {
                 history.pushState(null, '', `#artikel-${id}-${p.slug}`);
@@ -3177,7 +3228,7 @@
 
         window.handleSearch = function(val) {
             query = val;
-            if (activeArticleId) {
+            if (activeArticleId || isWritePageOpen) {
                 window.showHomePage(true);
                 return;
             }
@@ -3265,35 +3316,6 @@
             window.showToast('Tautan artikel disalin');
         };
 
-        window.openWriteModal = function() {
-            const acc = window.getActiveWriterAccount();
-            if (!acc || !acc.uid) {
-                window.location.assign(getSignInRedirectUrl());
-                return;
-            }
-
-            manualSummaryEdited = false;
-            window.switchComposerTab('write');
-            document.getElementById('writeAuthor').value = acc.name;
-            document.getElementById('writeIdentityName').textContent = acc.name;
-            document.getElementById('writeIdentityBusiness').textContent = acc.businessName || 'Akun Sitenexs';
-            document.getElementById('writeIdentityBadge').innerHTML = getBadgeHtml(acc, false);
-
-            const pUrl = buildProfileUrl(acc.uid);
-            document.getElementById('writeIdentityLink').href = pUrl;
-            document.getElementById('editProfileLink').href = pUrl;
-
-            const avatarEl = document.getElementById('writeIdentityAvatar');
-            avatarEl.outerHTML = window.renderAvatarHtml(acc.name, acc.avatarUrl, 'lg').replace('<span class="author-avatar', '<span id="writeIdentityAvatar" class="author-avatar');
-
-            renderMultiPhotoGrid();
-            document.getElementById('writeModal').classList.add('open');
-        };
-
-        window.closeWrite = function() {
-            document.getElementById('writeModal').classList.remove('open');
-        };
-
         window.toggleEventInputs = function(catVal) {
             const isEvent = String(catVal || '').toLowerCase().includes('acara');
             document.getElementById('writeEventInputs').style.display = isEvent ? 'grid' : 'none';
@@ -3361,7 +3383,6 @@
             window.clearUploadedImage();
             manualSummaryEdited = false;
             window.toggleEventInputs('');
-            window.closeWrite();
             window.resetView();
             window.showToast('Artikel diterbitkan');
             window.openArticlePage(newId);
