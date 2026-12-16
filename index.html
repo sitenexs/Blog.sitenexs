@@ -87,7 +87,7 @@
         .author-chip {
             display: inline-flex;
             align-items: center;
-            gap: 0.45rem;
+            gap: 0.5rem;
         }
 
         .author-avatar {
@@ -108,9 +108,9 @@
         }
 
         .author-avatar.lg {
-            width: 32px;
-            height: 32px;
-            font-size: 0.75rem;
+            width: 34px;
+            height: 34px;
+            font-size: 0.78rem;
         }
 
         .author-avatar.sm {
@@ -124,6 +124,15 @@
             height: 100%;
             object-fit: cover;
             display: block;
+        }
+
+        /* Jika foto profil ada, sembunyikan teks inisial */
+        .author-avatar.has-photo {
+            background: transparent;
+        }
+
+        .author-avatar.has-photo .avatar-initials-text {
+            display: none;
         }
 
         .verified-icon {
@@ -817,11 +826,37 @@
             margin-bottom: 1rem;
         }
 
+        .field-label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.35rem;
+        }
+
         .field label {
             display: block;
             font-size: 0.84rem;
             font-weight: 600;
             margin-bottom: 0.35rem;
+        }
+
+        .field-label-row label {
+            margin-bottom: 0;
+        }
+
+        .mini-link-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .mini-link-btn:hover {
+            text-decoration: underline;
         }
 
         .input-ctrl {
@@ -854,6 +889,54 @@
             border: 1px solid var(--line);
             border-radius: var(--radius-sm);
             margin-bottom: 1.1rem;
+        }
+
+        .file-upload-box {
+            border: 1.5px dashed var(--line);
+            border-radius: var(--radius-sm);
+            padding: 0.85rem 1rem;
+            background: var(--canvas-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .file-upload-info {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.84rem;
+            color: var(--ink-secondary);
+            min-width: 0;
+        }
+
+        .file-upload-name {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 260px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .upload-preview-wrap {
+            margin-top: 0.65rem;
+            position: relative;
+            display: none;
+        }
+
+        .upload-preview-wrap.show {
+            display: block;
+        }
+
+        .upload-preview-wrap img {
+            width: 100%;
+            max-height: 220px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--line);
         }
 
         .code-box {
@@ -1151,7 +1234,7 @@
         </div>
     </div>
 
-    <!-- Modal Tulis Artikel (Mengikuti Akun /profile) -->
+    <!-- Modal Tulis Artikel -->
     <div class="modal-overlay" id="writeModal" onclick="if(event.target===this) closeWrite()">
         <div class="modal-card">
             <div class="modal-top">
@@ -1179,12 +1262,8 @@
                         <input type="text" id="writeAuthor" required readonly class="input-ctrl" placeholder="Nama akun Anda">
                     </div>
                     <div class="field">
-                        <label>Kategori *</label>
-                        <select id="writeCategory" onchange="toggleEventInputs(this.value)" class="input-ctrl">
-                            <option value="Berita">Berita</option>
-                            <option value="Acara">Acara</option>
-                            <option value="Informasi">Informasi</option>
-                        </select>
+                        <label for="writeCategory">Kategori / Tagar *</label>
+                        <input type="text" id="writeCategory" required oninput="toggleEventInputs(this.value)" class="input-ctrl" placeholder="#Berita, #Acara, #Informasi atau topik">
                     </div>
                 </div>
 
@@ -1200,34 +1279,41 @@
                 </div>
 
                 <div class="field">
-                    <label>Judul *</label>
+                    <label for="writeTitle">Judul *</label>
                     <input type="text" id="writeTitle" required class="input-ctrl" placeholder="Judul artikel">
                 </div>
 
                 <div class="field">
-                    <label>Ringkasan *</label>
-                    <input type="text" id="writeSummary" required maxlength="180" class="input-ctrl" placeholder="Ringkasan singkat isi artikel">
-                </div>
-
-                <div class="field-grid">
-                    <div class="field">
-                        <label>Gambar Sampul Bawaan</label>
-                        <select id="writePreset" onchange="document.getElementById('writeImage').value=this.value" class="input-ctrl">
-                            <option value="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80">Bisnis & Digital</option>
-                            <option value="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80">Acara & Pertemuan</option>
-                            <option value="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80">Tim & Komunitas</option>
-                            <option value="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=80">Berita & Catatan</option>
-                        </select>
+                    <div class="field-label-row">
+                        <label for="writeSummary">Ringkasan (Otomatis dari Isi Artikel)</label>
+                        <button type="button" class="mini-link-btn" onclick="resetAutoSummary()">Sinkronkan Otomatis</button>
                     </div>
-                    <div class="field">
-                        <label>URL Gambar Sampul (Opsional)</label>
-                        <input type="url" id="writeImage" class="input-ctrl" placeholder="https://...">
-                    </div>
+                    <input type="text" id="writeSummary" maxlength="180" oninput="handleManualSummaryInput()" class="input-ctrl" placeholder="Otomatis menyesuaikan isi artikel...">
                 </div>
 
                 <div class="field">
-                    <label>Isi Artikel *</label>
-                    <textarea id="writeContent" rows="6" required class="input-ctrl" placeholder="Tulis isi artikel di sini..."></textarea>
+                    <label for="writeContent">Isi Artikel *</label>
+                    <textarea id="writeContent" rows="6" required oninput="syncSummaryFromContent()" class="input-ctrl" placeholder="Tulis isi artikel di sini..."></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="writeImageFile">Upload Gambar Sampul (Opsional)</label>
+                    <div class="file-upload-box">
+                        <div class="file-upload-info">
+                            <i class="fas fa-image" style="color:var(--primary);"></i>
+                            <span id="writeImageFileName" class="file-upload-name">Belum ada file dipilih</span>
+                        </div>
+                        <div style="display:flex; gap:0.45rem;">
+                            <button type="button" id="clearUploadedImageBtn" onclick="clearUploadedImage()" class="btn btn-ghost btn-sm hidden">Hapus</button>
+                            <label for="writeImageFile" class="btn btn-ghost btn-sm" style="cursor:pointer;">
+                                <i class="fas fa-upload"></i> Pilih File
+                            </label>
+                        </div>
+                    </div>
+                    <input type="file" id="writeImageFile" accept="image/*" style="display:none;" onchange="handleImageFileUpload(event)">
+                    <div id="writeImagePreviewWrap" class="upload-preview-wrap">
+                        <img id="writeImagePreviewImg" src="" alt="Preview Gambar Sampul">
+                    </div>
                 </div>
 
                 <div style="display:flex; justify-content:flex-end; gap:0.6rem;">
@@ -1258,6 +1344,7 @@
         const SITE_ORIGIN = 'https://blog.sitenexs.com';
         const PROFILE_URL = 'https://sitenexs.com/profile/';
         const SIGN_IN_URL = 'https://account.sitenexs.com/sign-in/';
+        const DEFAULT_COVER_FALLBACK = 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80';
 
         const firebaseConfig = {
             apiKey: 'AIzaSyDuN4zlRaSnmcUSuXE_E84IE7d3Mz8E-N4',
@@ -1278,8 +1365,9 @@
 
         setPersistence(auth, browserLocalPersistence).catch(() => {});
 
-        let activeAccount = null; // { uid, name, email, businessName, avatarUrl, isVerified, isPro }
-        let authChecked = false;
+        let activeAccount = null;
+        let uploadedCoverDataUrl = '';
+        let manualSummaryEdited = false;
 
         function getSignInRedirectUrl() {
             const returnUrl = encodeURIComponent(window.location.href);
@@ -1295,15 +1383,14 @@
             return `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(uid)}/profile-photo`;
         }
 
-        function getBadgeHtml(account, isSmall = false) {
+        function getBadgeHtml(account) {
             if (!account) return '';
-            const cls = isSmall ? 'verified-icon' : 'verified-icon';
             let html = '';
             if (account.isVerified) {
-                html += `<img src="https://sitenexs.com/assets/logo/verified.png" class="${cls}" alt="Verified" title="Akun Terverifikasi">`;
+                html += `<img src="https://sitenexs.com/assets/logo/verified.png" class="verified-icon" alt="Verified" title="Akun Terverifikasi">`;
             }
             if (account.isPro) {
-                html += `<img src="https://sitenexs.com/assets/logo/lencana.png" class="${cls}" alt="Pro" title="Lencana Pro">`;
+                html += `<img src="https://sitenexs.com/assets/logo/lencana.png" class="verified-icon" alt="Pro" title="Lencana Pro">`;
             }
             return html;
         }
@@ -1319,7 +1406,7 @@
             if (activeAccount && activeAccount.name) {
                 const pUrl = buildProfileUrl(activeAccount.uid);
                 profileBtn.href = pUrl;
-                profileBtn.innerHTML = `${window.renderAvatarHtml(activeAccount.name, activeAccount.avatarUrl, 'sm')} <span>${activeAccount.name}</span> ${getBadgeHtml(activeAccount, true)}`;
+                profileBtn.innerHTML = `${window.renderAvatarHtml(activeAccount.name, activeAccount.avatarUrl, 'sm')} <span>${activeAccount.name}</span> ${getBadgeHtml(activeAccount)}`;
 
                 authActionBtn.href = '#logout';
                 authActionBtn.innerHTML = `<i class="fas fa-sign-out-alt"></i> <span>Keluar</span>`;
@@ -1428,7 +1515,6 @@
         }
 
         onAuthStateChanged(auth, async (user) => {
-            authChecked = true;
             if (user) {
                 await hydrateAccountFromUid(user.uid, user);
             } else {
@@ -1443,7 +1529,6 @@
             }
         });
 
-        // Tangkap redirect kembali dari /sign-in bila membawa ?uid=...
         const params = new URLSearchParams(window.location.search);
         const uidFromQuery = params.get('uid');
         if (uidFromQuery) {
@@ -1477,6 +1562,72 @@
                 .replace(/^-+|-+$/g, '') || 'artikel';
         }
 
+        function formatHashtagCategory(rawCat) {
+            const cleaned = String(rawCat || '').trim().replace(/^#+/, '').replace(/\s+/g, '');
+            if (!cleaned) return '#Artikel';
+            const lower = cleaned.toLowerCase();
+            if (lower === 'berita') return '#Berita';
+            if (lower === 'acara') return '#Acara';
+            if (lower === 'informasi') return '#Informasi';
+            return `#${cleaned.charAt(0).toUpperCase()}${cleaned.slice(1)}`;
+        }
+
+        function buildAutoSummary(contentText) {
+            const normalized = String(contentText || '').replace(/\s+/g, ' ').trim();
+            if (!normalized) return '';
+            if (normalized.length <= 165) return normalized;
+            const cut = normalized.slice(0, 165);
+            const lastSpace = cut.lastIndexOf(' ');
+            return (lastSpace > 80 ? cut.slice(0, lastSpace) : cut).trim() + '...';
+        }
+
+        window.handleManualSummaryInput = function() {
+            const summaryInput = document.getElementById('writeSummary');
+            manualSummaryEdited = summaryInput.value.trim().length > 0;
+        };
+
+        window.syncSummaryFromContent = function() {
+            if (manualSummaryEdited) return;
+            const contentVal = document.getElementById('writeContent').value;
+            document.getElementById('writeSummary').value = buildAutoSummary(contentVal);
+        };
+
+        window.resetAutoSummary = function() {
+            manualSummaryEdited = false;
+            const contentVal = document.getElementById('writeContent').value;
+            document.getElementById('writeSummary').value = buildAutoSummary(contentVal);
+        };
+
+        window.handleImageFileUpload = function(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                window.showToast('Pilih file gambar yang valid');
+                event.target.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                uploadedCoverDataUrl = String(e.target?.result || '');
+                document.getElementById('writeImageFileName').textContent = file.name;
+                document.getElementById('clearUploadedImageBtn').classList.remove('hidden');
+                const previewImg = document.getElementById('writeImagePreviewImg');
+                const previewWrap = document.getElementById('writeImagePreviewWrap');
+                previewImg.src = uploadedCoverDataUrl;
+                previewWrap.classList.add('show');
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.clearUploadedImage = function() {
+            uploadedCoverDataUrl = '';
+            document.getElementById('writeImageFile').value = '';
+            document.getElementById('writeImageFileName').textContent = 'Belum ada file dipilih';
+            document.getElementById('clearUploadedImageBtn').classList.add('hidden');
+            document.getElementById('writeImagePreviewImg').src = '';
+            document.getElementById('writeImagePreviewWrap').classList.remove('show');
+        };
+
         function getInitials(name) {
             const parts = String(name || 'P').trim().split(/\s+/);
             if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
@@ -1493,16 +1644,15 @@
             return colors[Math.abs(hash) % colors.length];
         }
 
+        // Jika ada foto profil, tampilkan hanya foto (tanpa inisial)
         window.renderAvatarHtml = function(name, avatarUrl, sizeClass = '') {
             const initials = getInitials(name);
             const bg = getAvatarColor(name);
-            if (avatarUrl) {
-                return `<span class="author-avatar ${sizeClass}" style="background:${bg};">
-                    <img src="${avatarUrl}" alt="${name}" onerror="this.remove()">
-                    <span>${initials}</span>
-                </span>`;
-            }
-            return `<span class="author-avatar ${sizeClass}" style="background:${bg};">${initials}</span>`;
+            const hasPhoto = Boolean(avatarUrl);
+            return `<span class="author-avatar ${sizeClass} ${hasPhoto ? 'has-photo' : ''}" style="background:${hasPhoto ? 'transparent' : bg};">
+                ${hasPhoto ? `<img src="${avatarUrl}" alt="${name}" onload="this.closest('.author-avatar').classList.add('has-photo'); this.closest('.author-avatar').style.background='transparent';" onerror="this.remove(); this.closest('.author-avatar').classList.remove('has-photo'); this.closest('.author-avatar').style.background='${bg}';">` : ''}
+                <span class="avatar-initials-text">${initials}</span>
+            </span>`;
         };
 
         const DEFAULT_POSTS = [
@@ -1510,7 +1660,7 @@
                 id: 1,
                 slug: "peluncuran-blog-sitenexs-com-berita-acara-informasi-tulisan-pengguna",
                 title: "Peluncuran blog.sitenexs.com untuk Berita, Acara, Informasi & Tulisan Pengguna",
-                category: "Berita",
+                category: "#Berita",
                 summary: "Halaman blog.sitenexs.com kini tersedia sebagai ruang publikasi artikel berita, jadwal acara, informasi, dan tulisan yang ditulis langsung oleh pengguna.",
                 content: "Portal blog.sitenexs.com disiapkan untuk menyatukan informasi perkembangan Sitenexs, jadwal kegiatan, serta tulisan dari para pengguna dalam satu aliran artikel yang mudah dibaca.\n\nSetiap artikel dibuka di halaman tersendiri agar pembaca dapat fokus pada isi tulisan, menyukai atau menyimpan artikel, serta berdiskusi melalui kolom komentar.\n\nPembaca juga dapat menyaring artikel berdasarkan kategori Berita, Acara, atau Informasi, mencari kata kunci tertentu, maupun menulis artikel baru setelah masuk dengan akun /profile.",
                 author: "Sitenexs",
@@ -1529,7 +1679,7 @@
                 id: 2,
                 slug: "sesi-berbagi-menyusun-katalog-produk-alur-pesanan-website-umkm",
                 title: "Sesi Berbagi: Menyusun Katalog Produk & Alur Pesanan Website UMKM",
-                category: "Acara",
+                category: "#Acara",
                 summary: "Catatan acara diskusi mengenai penataan informasi produk, foto, dan jalur kontak agar pengunjung website lebih mudah melakukan pemesanan.",
                 content: "Sesi ini membahas cara menyusun halaman produk yang ringkas namun jelas sehingga calon pelanggan tidak kebingungan saat mencari informasi harga, spesifikasi, atau cara memesan.\n\nTerbuka untuk siapa saja yang sedang mengelola atau merencanakan website usaha.",
                 author: "Tim Acara",
@@ -1550,7 +1700,7 @@
                 id: 3,
                 slug: "hal-yang-perlu-disiapkan-sebelum-memesan-website-usaha",
                 title: "Hal yang Perlu Disiapkan Sebelum Memesan Website Usaha",
-                category: "Informasi",
+                category: "#Informasi",
                 summary: "Informasi ringkas mengenai bahan teks, gambar, dan kebutuhan fitur dasar agar pengerjaan website berjalan lancar.",
                 content: "Menyiapkan bahan sejak awal membantu proses pembuatan website lebih terarah.\n\nSiapkan profil singkat usaha, daftar layanan atau produk utama, kontak yang aktif, serta contoh tampilan atau referensi yang Anda sukai.",
                 author: "Nadia Putri",
@@ -1569,7 +1719,7 @@
                 id: 4,
                 slug: "pertemuan-komunitas-catatan-transaksi-laporan-kas-berbasis-web",
                 title: "Pertemuan Komunitas: Catatan Transaksi & Laporan Kas Berbasis Web",
-                category: "Acara",
+                category: "#Acara",
                 summary: "Agenda berbagi pengalaman penggunaan pencatatan pemasukan, pengeluaran, dan rekap harian di browser.",
                 content: "Pertemuan ini membahas praktik pencatatan transaksi harian agar rekap keuangan tetap tertib tanpa bergantung pada catatan kertas terpisah.",
                 author: "Komunitas",
@@ -1592,6 +1742,7 @@
         posts = posts.map(p => ({
             ...p,
             slug: p.slug || slugify(p.title),
+            category: formatHashtagCategory(p.category),
             isoDate: p.isoDate || '2026-12-16',
             authorUid: p.authorUid || '',
             authorAvatar: p.authorUid ? getSupabaseAvatarUrl(p.authorUid) : (p.authorAvatar || '')
@@ -1626,14 +1777,14 @@
                 if (ogTitleEl) ogTitleEl.setAttribute('content', post.title);
                 if (ogDescEl) ogDescEl.setAttribute('content', post.summary);
                 if (ogUrlEl) ogUrlEl.setAttribute('content', url);
-                if (ogImageEl) ogImageEl.setAttribute('content', post.image);
+                if (ogImageEl && post.image) ogImageEl.setAttribute('content', post.image);
                 if (schemaEl) {
                     schemaEl.textContent = JSON.stringify({
                         "@context": "https://schema.org",
                         "@type": "Article",
                         "headline": post.title,
                         "description": post.summary,
-                        "image": [post.image],
+                        ...(post.image ? { "image": [post.image] } : {}),
                         "datePublished": post.isoDate || "2026-12-16",
                         "author": {
                             "@type": "Person",
@@ -1683,8 +1834,9 @@
         document.getElementById('menuToggle').addEventListener('click', () => window.toggleDrawer(true));
 
         function catClass(cat) {
-            if (cat === 'Acara') return 'acara';
-            if (cat === 'Informasi') return 'informasi';
+            const clean = String(cat || '').replace(/^#/, '').toLowerCase();
+            if (clean === 'acara') return 'acara';
+            if (clean === 'informasi') return 'informasi';
             return '';
         }
 
@@ -1736,9 +1888,10 @@
                 history.pushState(null, '', `#artikel-${id}-${p.slug}`);
             }
 
+            const tagText = formatHashtagCategory(p.category);
             const catEl = document.getElementById('pageCategoryLabel');
-            catEl.className = `cat-tag ${catClass(p.category)}`;
-            catEl.textContent = p.category + (p.isUser ? ' • Tulisan User' : '');
+            catEl.className = `cat-tag ${catClass(tagText)}`;
+            catEl.textContent = tagText + (p.isUser ? ' • Tulisan User' : '');
 
             document.getElementById('pageTitle').textContent = p.title;
             document.getElementById('pageSummary').textContent = p.summary;
@@ -1747,18 +1900,22 @@
             avatarContainer.outerHTML = window.renderAvatarHtml(p.author, p.authorAvatar, 'lg').replace('<span class="author-avatar', '<span id="pageAuthorAvatar" class="author-avatar');
 
             document.getElementById('pageAuthor').textContent = p.author;
-            document.getElementById('pageAuthorBadge').innerHTML = p.authorUid && activeAccount && activeAccount.uid === p.authorUid ? getBadgeHtml(activeAccount, true) : '';
+            document.getElementById('pageAuthorBadge').innerHTML = p.authorUid && activeAccount && activeAccount.uid === p.authorUid ? getBadgeHtml(activeAccount) : '';
             document.getElementById('pageDate').textContent = p.date;
             document.getElementById('pageRead').textContent = p.readTime;
             document.getElementById('pageCanonicalText').textContent = getArticleUrl(p);
 
             const imgEl = document.getElementById('pageImg');
-            imgEl.style.display = 'block';
-            imgEl.src = p.image;
-            imgEl.alt = p.title;
+            if (p.image) {
+                imgEl.style.display = 'block';
+                imgEl.src = p.image;
+                imgEl.alt = p.title;
+            } else {
+                imgEl.style.display = 'none';
+            }
 
             const evBox = document.getElementById('pageEventBox');
-            if (p.category === 'Acara') {
+            if (tagText.toLowerCase() === '#acara') {
                 evBox.classList.remove('hidden');
                 document.getElementById('pageEventText').textContent = `${p.eventDate || p.date} — ${p.eventPlace || 'Online'}`;
             } else {
@@ -1807,7 +1964,7 @@
             document.getElementById('relatedPosts').innerHTML = others.map(item => `
                 <div class="related-item" onclick="openArticlePage(${item.id})">
                     <div class="post-meta" style="margin-bottom:0.2rem;">
-                        <span class="cat-tag ${catClass(item.category)}">${item.category}</span>
+                        <span class="cat-tag ${catClass(item.category)}">${formatHashtagCategory(item.category)}</span>
                         <span>• ${item.date}</span>
                         <span class="author-chip">
                             ${window.renderAvatarHtml(item.author, item.authorAvatar, 'sm')}
@@ -1828,11 +1985,9 @@
             }
             box.innerHTML = `
                 <article class="lead-post" onclick="openArticlePage(${lead.id})">
-                    <div class="lead-img">
-                        <img src="${lead.image}" alt="${lead.title}" onerror="this.style.display='none'">
-                    </div>
+                    ${lead.image ? `<div class="lead-img"><img src="${lead.image}" alt="${lead.title}" onerror="this.style.display='none'"></div>` : ''}
                     <div class="post-meta">
-                        <span class="cat-tag ${catClass(lead.category)}">${lead.category}</span>
+                        <span class="cat-tag ${catClass(lead.category)}">${formatHashtagCategory(lead.category)}</span>
                         ${lead.isUser ? `<span class="user-tag">• Tulisan User</span>` : ''}
                         <span>• ${lead.date}</span>
                         <span>• ${lead.readTime}</span>
@@ -1856,9 +2011,11 @@
             const counter = document.getElementById('resultCounter');
 
             let items = posts.filter(p => {
-                const okCat = channel === 'Semua' || (channel === 'Tersimpan' ? saved.includes(p.id) : p.category === channel);
+                const tagClean = String(p.category || '').replace(/^#/, '').toLowerCase();
+                const okCat = channel === 'Semua'
+                    || (channel === 'Tersimpan' ? saved.includes(p.id) : tagClean === channel.toLowerCase());
                 const q = query.toLowerCase().trim();
-                const okQ = !q || p.title.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q) || p.author.toLowerCase().includes(q);
+                const okQ = !q || p.title.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q) || p.author.toLowerCase().includes(q) || String(p.category || '').toLowerCase().includes(q);
                 return okCat && okQ;
             });
 
@@ -1881,11 +2038,11 @@
                 return `
                     <article class="post-row" onclick="openArticlePage(${p.id})">
                         <div class="post-thumb">
-                            <img src="${p.image}" alt="${p.title}" onerror="this.style.display='none'">
+                            <img src="${p.image || DEFAULT_COVER_FALLBACK}" alt="${p.title}" onerror="this.style.display='none'">
                         </div>
                         <div>
                             <div class="post-meta">
-                                <span class="cat-tag ${catClass(p.category)}">${p.category}</span>
+                                <span class="cat-tag ${catClass(p.category)}">${formatHashtagCategory(p.category)}</span>
                                 ${p.isUser ? `<span class="user-tag">• Tulisan User</span>` : ''}
                                 <span>• ${p.date}</span>
                                 <span>• ${p.readTime}</span>
@@ -2030,10 +2187,11 @@ ${urls}
                 return;
             }
 
+            manualSummaryEdited = false;
             document.getElementById('writeAuthor').value = acc.name;
             document.getElementById('writeIdentityName').textContent = acc.name;
             document.getElementById('writeIdentityBusiness').textContent = acc.businessName || 'Akun Sitenexs';
-            document.getElementById('writeIdentityBadge').innerHTML = getBadgeHtml(acc, true);
+            document.getElementById('writeIdentityBadge').innerHTML = getBadgeHtml(acc);
 
             const avatarEl = document.getElementById('writeIdentityAvatar');
             avatarEl.outerHTML = window.renderAvatarHtml(acc.name, acc.avatarUrl, 'lg').replace('<span class="author-avatar', '<span id="writeIdentityAvatar" class="author-avatar');
@@ -2045,8 +2203,9 @@ ${urls}
             document.getElementById('writeModal').classList.remove('open');
         };
 
-        window.toggleEventInputs = function(cat) {
-            document.getElementById('writeEventInputs').style.display = cat === 'Acara' ? 'grid' : 'none';
+        window.toggleEventInputs = function(catVal) {
+            const isEvent = String(catVal || '').toLowerCase().includes('acara');
+            document.getElementById('writeEventInputs').style.display = isEvent ? 'grid' : 'none';
         };
 
         window.publishPost = function(e) {
@@ -2061,11 +2220,12 @@ ${urls}
             const author = acc.name;
             const authorUid = acc.uid;
             const authorAvatar = acc.avatarUrl || '';
-            const category = document.getElementById('writeCategory').value;
+            const category = formatHashtagCategory(document.getElementById('writeCategory').value);
             const title = document.getElementById('writeTitle').value.trim();
-            const summary = document.getElementById('writeSummary').value.trim();
             const content = document.getElementById('writeContent').value.trim();
-            const image = document.getElementById('writeImage').value.trim() || document.getElementById('writePreset').value;
+            const rawSummary = document.getElementById('writeSummary').value.trim();
+            const summary = rawSummary || buildAutoSummary(content);
+            const image = uploadedCoverDataUrl || '';
 
             const mins = Math.max(1, Math.ceil(content.split(/\s+/).filter(Boolean).length / 180));
             const now = new Date();
@@ -2073,7 +2233,9 @@ ${urls}
             const date = `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
             const isoDate = now.toISOString().slice(0, 10);
 
+            const isEvent = category.toLowerCase() === '#acara';
             const newId = Date.now();
+
             posts.unshift({
                 id: newId,
                 slug: slugify(title),
@@ -2090,15 +2252,17 @@ ${urls}
                 image,
                 featured: false,
                 isUser: true,
-                eventDate: category === 'Acara' ? (document.getElementById('writeEventDate').value.trim() || date) : null,
-                eventPlace: category === 'Acara' ? (document.getElementById('writeEventPlace').value.trim() || 'Online') : null,
+                eventDate: isEvent ? (document.getElementById('writeEventDate').value.trim() || date) : null,
+                eventPlace: isEvent ? (document.getElementById('writeEventPlace').value.trim() || 'Online') : null,
                 likes: 1,
                 comments: []
             });
 
             saveState();
             e.target.reset();
-            window.toggleEventInputs('Berita');
+            window.clearUploadedImage();
+            manualSummaryEdited = false;
+            window.toggleEventInputs('');
             window.closeWrite();
             window.resetView();
             window.showToast('Artikel diterbitkan');
