@@ -725,7 +725,6 @@
             color: var(--primary);
         }
 
-        /* Editorial single-column feed */
         .post-list {
             display: flex;
             flex-direction: column;
@@ -893,7 +892,7 @@
 
         /* ==================== HALAMAN BACA ARTIKEL (LEBAR BACA 68CH) ==================== */
         .article-page {
-            padding: 2rem 0 2.75rem 0;
+            padding: 1.75rem 0 2.75rem 0;
         }
 
         .article-page-inner {
@@ -905,28 +904,54 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 1rem;
-            padding-bottom: 1.1rem;
-            margin-bottom: 1.5rem;
+            gap: 0.65rem;
+            padding-bottom: 0.95rem;
+            margin-bottom: 1.4rem;
             border-bottom: 1px solid var(--line);
+            flex-wrap: nowrap;
         }
 
         .back-link {
             background: none;
             border: none;
             color: var(--ink-secondary);
-            font-size: 0.86rem;
+            font-size: 0.84rem;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 0.45rem;
-            padding: 0;
-            text-align: left;
+            gap: 0.4rem;
+            padding: 0.25rem 0;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .back-link:hover {
             color: var(--primary);
+        }
+
+        .back-bar-tags {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        .back-bar .cat-tag {
+            white-space: nowrap;
+            font-size: 0.74rem;
+        }
+
+        .meta-pill-muted {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--ink-secondary);
+            background: var(--canvas-subtle);
+            border: 1px solid var(--line);
+            padding: 0.14rem 0.48rem;
+            border-radius: 6px;
+            white-space: nowrap;
         }
 
         .article-page-title {
@@ -1592,6 +1617,15 @@
             .article-page-title {
                 font-size: 1.65rem;
             }
+            .back-link {
+                font-size: 0.78rem;
+                gap: 0.32rem;
+            }
+            .back-bar .cat-tag,
+            .meta-pill-muted {
+                font-size: 0.68rem;
+                padding: 0.12rem 0.42rem;
+            }
             .field-grid {
                 grid-template-columns: 1fr;
             }
@@ -1754,9 +1788,12 @@
         <div class="container article-page-inner">
             <div class="back-bar">
                 <button type="button" onclick="showHomePage(true)" class="back-link">
-                    <i class="fas fa-arrow-left"></i> Kembali ke Daftar Artikel
+                    <i class="fas fa-arrow-left"></i> <span>Kembali</span>
                 </button>
-                <span id="pageCategoryLabel" class="cat-tag"></span>
+                <div class="back-bar-tags">
+                    <span id="pageCategoryLabel" class="cat-tag"></span>
+                    <span id="pageUserBadge" class="meta-pill-muted hidden">Tulisan User</span>
+                </div>
             </div>
 
             <article>
@@ -2888,7 +2925,6 @@
                 return `<p>${linkifyRichText(line)}</p>`;
             }).join('');
 
-            // Tampilkan foto tambahan yang belum disisipkan di teks
             const unplacedPhotosHtml = gallery
                 .map((src, i) => ({ src, i }))
                 .filter(({ i }) => i > 0 && !usedPhotoIndices.has(i))
@@ -2917,8 +2953,12 @@
 
             const tagText = formatHashtagCategory(p.category);
             const catEl = document.getElementById('pageCategoryLabel');
+            const userBadgeEl = document.getElementById('pageUserBadge');
             catEl.className = `cat-tag ${catClass(tagText)}`;
-            catEl.textContent = tagText + (p.isUser ? ' - Tulisan User' : '');
+            catEl.textContent = tagText;
+            if (userBadgeEl) {
+                userBadgeEl.classList.toggle('hidden', !p.isUser);
+            }
 
             document.getElementById('pageTitle').textContent = p.title;
             document.getElementById('pageSummary').innerHTML = linkifyRichText(p.summary);
