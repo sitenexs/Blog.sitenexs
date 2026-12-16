@@ -4,50 +4,50 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sitenexs Blog — Artikel, Berita, Acara & Informasi</title>
-    <meta name="description" content="Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.">
+    <title>Sitenexs News - Berita, Acara, Informasi & Tulisan Komunitas</title>
+    <meta name="description" content="Portal berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="theme-color" content="#2563eb">
+    <meta name="theme-color" content="#b91c1c">
 
     <link id="canonicalLink" rel="canonical" href="https://blog.sitenexs.com/">
     <meta id="ogType" property="og:type" content="website">
-    <meta id="ogSiteName" property="og:site_name" content="Sitenexs Blog">
-    <meta id="ogTitle" property="og:title" content="Sitenexs Blog — Artikel, Berita, Acara & Informasi">
-    <meta id="ogDesc" property="og:description" content="Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.">
+    <meta id="ogSiteName" property="og:site_name" content="Sitenexs News">
+    <meta id="ogTitle" property="og:title" content="Sitenexs News - Berita, Acara, Informasi & Tulisan Komunitas">
+    <meta id="ogDesc" property="og:description" content="Portal berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.">
     <meta id="ogUrl" property="og:url" content="https://blog.sitenexs.com/">
     <meta id="ogImage" property="og:image" content="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80">
 
     <script id="jsonLdSchema" type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Blog",
-      "name": "Sitenexs Blog",
+      "@type": "NewsMediaOrganization",
+      "name": "Sitenexs News",
       "url": "https://blog.sitenexs.com/",
-      "description": "Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com."
+      "description": "Portal berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com."
     }
     </script>
 
     <link rel="icon" type="image/png" href="https://sitenexs.com/assets/favicon/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700;6..72,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
         :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --ink: #0f172a;
-            --ink-secondary: #475569;
-            --ink-muted: #64748b;
-            --line: #e2e8f0;
-            --line-soft: #f1f5f9;
+            --news-red: #b91c1c;
+            --news-red-dark: #991b1b;
+            --ink: #111827;
+            --ink-secondary: #4b5563;
+            --ink-muted: #6b7280;
+            --line: #e5e7eb;
+            --line-soft: #f3f4f6;
             --surface: #ffffff;
             --canvas: #ffffff;
-            --canvas-subtle: #f8fafc;
-            --footer-bg: #0b1329;
-            --radius: 12px;
-            --radius-sm: 8px;
+            --canvas-subtle: #f9fafb;
+            --footer-bg: #111827;
+            --radius: 8px;
+            --radius-sm: 6px;
         }
 
         * {
@@ -60,8 +60,12 @@
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--canvas);
             color: var(--ink);
-            line-height: 1.7;
+            line-height: 1.65;
             -webkit-font-smoothing: antialiased;
+        }
+
+        .font-serif-news {
+            font-family: 'Newsreader', Georgia, serif;
         }
 
         a {
@@ -74,7 +78,7 @@
         }
 
         .container {
-            max-width: 1080px;
+            max-width: 1120px;
             margin: 0 auto;
             padding: 0 1.5rem;
         }
@@ -83,11 +87,46 @@
             display: none !important;
         }
 
+        /* ==================== TOP DISPATCH BAR ==================== */
+        .dispatch-bar {
+            background: var(--ink);
+            color: #e5e7eb;
+            font-size: 0.76rem;
+            border-bottom: 2px solid var(--news-red);
+        }
+
+        .dispatch-inner {
+            min-height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding: 0.35rem 0;
+        }
+
+        .dispatch-live {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #fca5a5;
+        }
+
+        .dispatch-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #ef4444;
+        }
+
         /* ==================== AVATAR PENULIS ==================== */
         .author-chip {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.45rem;
         }
 
         .author-avatar {
@@ -102,8 +141,8 @@
             font-size: 0.62rem;
             font-weight: 700;
             color: #ffffff;
-            background: var(--primary);
-            border: 1px solid rgba(15, 23, 42, 0.08);
+            background: var(--news-red);
+            border: 1px solid rgba(17, 24, 39, 0.12);
             text-transform: uppercase;
         }
 
@@ -126,7 +165,6 @@
             display: block;
         }
 
-        /* Jika foto profil ada, sembunyikan teks inisial */
         .author-avatar.has-photo {
             background: transparent;
         }
@@ -147,25 +185,26 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(255, 255, 255, 0.94);
-            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--line);
         }
 
         .header-row {
-            height: 70px;
+            height: 68px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 1.5rem;
+            gap: 1.25rem;
         }
 
         .brand {
             display: inline-flex;
             align-items: center;
-            gap: 0.65rem;
+            gap: 0.6rem;
+            font-family: 'Newsreader', Georgia, serif;
             font-weight: 800;
-            font-size: 1.12rem;
+            font-size: 1.38rem;
             letter-spacing: -0.02em;
             cursor: pointer;
             background: none;
@@ -178,71 +217,78 @@
             height: 32px;
             border-radius: 50%;
             object-fit: cover;
+            border: 1px solid var(--line);
         }
 
         .brand-domain {
-            font-weight: 500;
-            font-size: 0.85rem;
-            color: var(--ink-muted);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 600;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--news-red);
+            background: #fef2f2;
+            padding: 0.15rem 0.45rem;
+            border-radius: 4px;
         }
 
         .nav-list {
             display: flex;
             align-items: center;
-            gap: 1.6rem;
+            gap: 1.35rem;
             list-style: none;
         }
 
         .nav-item-btn {
             background: none;
             border: none;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 600;
             color: var(--ink-secondary);
             cursor: pointer;
             padding: 0.35rem 0;
             border-bottom: 2px solid transparent;
-            transition: color 0.2s, border-color 0.2s;
+            transition: color 0.18s, border-color 0.18s;
         }
 
         .nav-item-btn:hover,
         .nav-item-btn.active {
-            color: var(--primary);
-            border-bottom-color: var(--primary);
+            color: var(--news-red);
+            border-bottom-color: var(--news-red);
         }
 
         .header-cta {
             display: flex;
             align-items: center;
-            gap: 0.6rem;
+            gap: 0.55rem;
         }
 
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.45rem;
-            padding: 0.56rem 1rem;
+            gap: 0.42rem;
+            padding: 0.54rem 0.95rem;
             border-radius: var(--radius-sm);
-            font-size: 0.85rem;
+            font-size: 0.83rem;
             font-weight: 600;
             cursor: pointer;
             border: 1px solid transparent;
-            transition: all 0.2s ease;
+            transition: all 0.18s ease;
             white-space: nowrap;
         }
 
         .btn-primary {
-            background: var(--primary);
+            background: var(--news-red);
             color: #ffffff;
         }
 
         .btn-primary:hover {
-            background: var(--primary-dark);
+            background: var(--news-red-dark);
         }
 
         .btn-ghost {
-            background: transparent;
+            background: var(--surface);
             color: var(--ink-secondary);
             border-color: var(--line);
         }
@@ -250,11 +296,12 @@
         .btn-ghost:hover {
             color: var(--ink);
             background: var(--canvas-subtle);
+            border-color: #d1d5db;
         }
 
         .btn-sm {
-            padding: 0.42rem 0.8rem;
-            font-size: 0.8rem;
+            padding: 0.4rem 0.75rem;
+            font-size: 0.78rem;
         }
 
         .menu-toggle {
@@ -270,7 +317,7 @@
         .drawer-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.45);
+            background: rgba(17, 24, 39, 0.45);
             z-index: 200;
             display: none;
         }
@@ -298,37 +345,48 @@
             right: 0;
         }
 
-        /* ==================== HALAMAN DAFTAR ARTIKEL ==================== */
-        .blog-top {
-            padding: 3rem 0 1.75rem 0;
-            border-bottom: 1px solid var(--line);
+        /* ==================== HALAMAN DAFTAR BERITA ==================== */
+        .news-mast {
+            padding: 2.25rem 0 1.4rem 0;
+            border-bottom: 2px solid var(--ink);
+            background: var(--canvas-subtle);
         }
 
-        .blog-top-row {
+        .news-mast-row {
             display: flex;
             flex-wrap: wrap;
             align-items: flex-end;
             justify-content: space-between;
-            gap: 1.5rem;
+            gap: 1.25rem;
         }
 
-        .blog-top h1 {
-            font-size: 2.15rem;
+        .news-kicker {
+            font-size: 0.74rem;
             font-weight: 800;
-            letter-spacing: -0.03em;
-            line-height: 1.2;
-            margin-bottom: 0.4rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--news-red);
+            margin-bottom: 0.3rem;
         }
 
-        .blog-top p {
+        .news-mast h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            margin-bottom: 0.35rem;
+        }
+
+        .news-mast p {
             color: var(--ink-secondary);
-            font-size: 0.96rem;
+            font-size: 0.92rem;
         }
 
         .search-box {
             position: relative;
             width: 100%;
-            max-width: 310px;
+            max-width: 300px;
         }
 
         .search-box i {
@@ -337,27 +395,28 @@
             top: 50%;
             transform: translateY(-50%);
             color: var(--ink-muted);
-            font-size: 0.85rem;
+            font-size: 0.84rem;
         }
 
         .search-box input {
             width: 100%;
-            padding: 0.6rem 0.85rem 0.6rem 2.25rem;
+            padding: 0.56rem 0.85rem 0.56rem 2.2rem;
             border: 1px solid var(--line);
             border-radius: var(--radius-sm);
-            font-size: 0.86rem;
-            background: var(--canvas-subtle);
+            font-size: 0.84rem;
+            background: var(--surface);
             color: var(--ink);
             outline: none;
         }
 
         .search-box input:focus {
-            background: var(--surface);
-            border-color: var(--primary);
+            border-color: var(--news-red);
         }
 
         .filter-row {
-            margin-top: 1.75rem;
+            margin-top: 1.5rem;
+            padding-top: 0.85rem;
+            border-top: 1px solid var(--line);
             display: flex;
             flex-wrap: wrap;
             align-items: center;
@@ -368,16 +427,16 @@
         .tabs {
             display: flex;
             flex-wrap: wrap;
-            gap: 1.4rem;
+            gap: 1.35rem;
         }
 
         .tab-btn {
             background: none;
             border: none;
-            font-size: 0.88rem;
-            font-weight: 600;
+            font-size: 0.85rem;
+            font-weight: 700;
             color: var(--ink-muted);
-            padding: 0.35rem 0;
+            padding: 0.3rem 0;
             border-bottom: 2px solid transparent;
             cursor: pointer;
         }
@@ -387,23 +446,23 @@
         }
 
         .tab-btn.active {
-            color: var(--primary);
-            border-bottom-color: var(--primary);
+            color: var(--news-red);
+            border-bottom-color: var(--news-red);
         }
 
         .sort-wrap {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
-            font-size: 0.84rem;
+            gap: 0.65rem;
+            font-size: 0.82rem;
             color: var(--ink-muted);
         }
 
         .sort-wrap select {
             border: 1px solid var(--line);
             border-radius: var(--radius-sm);
-            padding: 0.38rem 0.65rem;
-            font-size: 0.84rem;
+            padding: 0.36rem 0.6rem;
+            font-size: 0.82rem;
             color: var(--ink);
             background: var(--surface);
             outline: none;
@@ -411,29 +470,27 @@
         }
 
         .articles-section {
-            padding: 2.75rem 0 4.5rem 0;
-        }
-
-        .articles-column {
-            max-width: 820px;
-            margin: 0 auto;
+            padding: 2.25rem 0 4rem 0;
         }
 
         .lead-post {
-            padding-bottom: 2.5rem;
-            margin-bottom: 2.5rem;
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            padding-bottom: 2.25rem;
+            margin-bottom: 2.25rem;
             border-bottom: 1px solid var(--line);
             cursor: pointer;
         }
 
         .lead-img {
             width: 100%;
-            aspect-ratio: 16 / 9;
-            max-height: 410px;
+            aspect-ratio: 16 / 10;
             border-radius: var(--radius);
             overflow: hidden;
-            margin-bottom: 1.25rem;
             background: var(--line-soft);
+            border: 1px solid var(--line);
         }
 
         .lead-img img {
@@ -451,96 +508,108 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 0.55rem;
-            font-size: 0.8rem;
+            gap: 0.45rem;
+            font-size: 0.78rem;
             color: var(--ink-muted);
-            margin-bottom: 0.55rem;
+            margin-bottom: 0.5rem;
         }
 
         .cat-tag {
-            font-weight: 700;
-            color: var(--primary);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--news-red);
         }
 
-        .cat-tag.acara { color: #059669; }
-        .cat-tag.informasi { color: #d97706; }
+        .cat-tag.acara { color: #047857; }
+        .cat-tag.informasi { color: #b45309; }
 
         .user-tag {
             color: var(--ink-secondary);
-            font-weight: 500;
+            font-weight: 600;
+        }
+
+        .png-badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #047857;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            padding: 0.05rem 0.35rem;
+            border-radius: 4px;
         }
 
         .lead-title {
-            font-size: 1.7rem;
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: 1.85rem;
             font-weight: 800;
-            line-height: 1.26;
+            line-height: 1.22;
             letter-spacing: -0.02em;
-            margin-bottom: 0.6rem;
+            margin-bottom: 0.65rem;
             transition: color 0.2s;
         }
 
         .lead-post:hover .lead-title {
-            color: var(--primary);
+            color: var(--news-red);
         }
 
         .lead-excerpt {
             color: var(--ink-secondary);
-            font-size: 0.96rem;
-            margin-bottom: 1rem;
+            font-size: 0.92rem;
+            margin-bottom: 1.1rem;
         }
 
         .post-foot {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            font-size: 0.83rem;
+            gap: 0.75rem;
+            font-size: 0.8rem;
             color: var(--ink-muted);
         }
 
         .post-author {
-            font-weight: 600;
+            font-weight: 700;
             color: var(--ink);
         }
 
         .post-actions {
             display: flex;
             align-items: center;
-            gap: 0.9rem;
+            gap: 0.85rem;
         }
 
         .action-link {
             background: none;
             border: none;
             color: var(--ink-muted);
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 0.35rem;
+            gap: 0.32rem;
         }
 
         .action-link:hover,
         .action-link.active {
-            color: var(--primary);
+            color: var(--news-red);
         }
 
         .post-list {
-            display: flex;
-            flex-direction: column;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem 2rem;
         }
 
         .post-row {
             display: grid;
-            grid-template-columns: 190px minmax(0, 1fr);
-            gap: 1.5rem;
-            padding: 1.75rem 0;
+            grid-template-columns: 145px minmax(0, 1fr);
+            gap: 1.1rem;
+            padding-bottom: 1.5rem;
             border-bottom: 1px solid var(--line);
             cursor: pointer;
-        }
-
-        .post-row:first-child {
-            padding-top: 0;
+            align-items: start;
         }
 
         .post-thumb {
@@ -549,6 +618,7 @@
             border-radius: var(--radius-sm);
             overflow: hidden;
             background: var(--line-soft);
+            border: 1px solid var(--line);
         }
 
         .post-thumb img {
@@ -558,21 +628,22 @@
         }
 
         .post-row-title {
-            font-size: 1.18rem;
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: 1.2rem;
             font-weight: 700;
-            line-height: 1.35;
-            margin-bottom: 0.38rem;
+            line-height: 1.3;
+            margin-bottom: 0.35rem;
             transition: color 0.2s;
         }
 
         .post-row:hover .post-row-title {
-            color: var(--primary);
+            color: var(--news-red);
         }
 
         .post-row-excerpt {
-            font-size: 0.9rem;
+            font-size: 0.86rem;
             color: var(--ink-secondary);
-            margin-bottom: 0.85rem;
+            margin-bottom: 0.7rem;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
@@ -588,11 +659,11 @@
 
         /* ==================== HALAMAN BACA ARTIKEL TERPISAH ==================== */
         .article-page {
-            padding: 2.5rem 0 4.5rem 0;
+            padding: 2.25rem 0 4rem 0;
         }
 
         .article-page-inner {
-            max-width: 760px;
+            max-width: 780px;
             margin: 0 auto;
         }
 
@@ -601,8 +672,8 @@
             align-items: center;
             justify-content: space-between;
             gap: 1rem;
-            padding-bottom: 1.5rem;
-            margin-bottom: 2rem;
+            padding-bottom: 1.25rem;
+            margin-bottom: 1.75rem;
             border-bottom: 1px solid var(--line);
         }
 
@@ -610,7 +681,7 @@
             background: none;
             border: none;
             color: var(--ink-secondary);
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
@@ -620,34 +691,38 @@
         }
 
         .back-link:hover {
-            color: var(--primary);
+            color: var(--news-red);
         }
 
         .article-page-title {
-            font-size: 2.2rem;
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: 2.3rem;
             font-weight: 800;
-            line-height: 1.24;
-            letter-spacing: -0.025em;
-            margin-bottom: 0.85rem;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.8rem;
         }
 
         .article-page-summary {
-            font-size: 1.05rem;
+            font-size: 1.04rem;
             color: var(--ink-secondary);
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.35rem;
         }
 
         .article-author-bar {
             display: flex;
             align-items: center;
             gap: 0.65rem;
-            margin-bottom: 1.5rem;
+            padding: 0.75rem 0;
+            border-top: 1px solid var(--line-soft);
+            border-bottom: 1px solid var(--line-soft);
+            margin-bottom: 1.65rem;
         }
 
         .article-author-meta {
             display: flex;
             flex-direction: column;
-            line-height: 1.3;
+            line-height: 1.35;
         }
 
         .article-author-sub {
@@ -665,33 +740,34 @@
             max-height: 440px;
             object-fit: cover;
             border-radius: var(--radius);
-            margin-bottom: 2rem;
+            margin-bottom: 1.85rem;
             background: var(--line-soft);
+            border: 1px solid var(--line);
         }
 
         .event-detail-bar {
             background: var(--canvas-subtle);
-            border-left: 3px solid #059669;
-            padding: 0.9rem 1.1rem;
-            margin-bottom: 2rem;
+            border-left: 3px solid #047857;
+            padding: 0.85rem 1.05rem;
+            margin-bottom: 1.85rem;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
             gap: 0.75rem;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
         }
 
         .article-page-body p {
-            margin-bottom: 1.25rem;
+            margin-bottom: 1.2rem;
             color: var(--ink);
-            font-size: 1.02rem;
+            font-size: 1rem;
             line-height: 1.8;
         }
 
         .article-page-toolbar {
-            margin-top: 2.25rem;
-            padding: 1.25rem 0;
+            margin-top: 2rem;
+            padding: 1.15rem 0;
             border-top: 1px solid var(--line);
             border-bottom: 1px solid var(--line);
             display: flex;
@@ -701,35 +777,33 @@
             gap: 1rem;
         }
 
-        .seo-note {
-            margin-top: 1.25rem;
-            padding: 0.85rem 1rem;
+        .meta-url-box {
+            margin-top: 1.1rem;
+            padding: 0.75rem 0.95rem;
             background: var(--canvas-subtle);
+            border: 1px solid var(--line);
             border-radius: var(--radius-sm);
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             color: var(--ink-secondary);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
         }
 
         .related-section {
-            margin-top: 2.75rem;
+            margin-top: 2.5rem;
         }
 
         .related-heading {
-            font-size: 0.82rem;
-            font-weight: 700;
+            font-size: 0.78rem;
+            font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            color: var(--ink-muted);
-            margin-bottom: 1rem;
+            color: var(--news-red);
+            margin-bottom: 0.85rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid var(--line);
         }
 
         .related-item {
-            padding: 1rem 0;
+            padding: 0.9rem 0;
             border-bottom: 1px solid var(--line-soft);
             cursor: pointer;
         }
@@ -739,32 +813,33 @@
         }
 
         .related-title {
-            font-size: 1.02rem;
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: 1.08rem;
             font-weight: 700;
-            margin-top: 0.3rem;
+            margin-top: 0.25rem;
             transition: color 0.2s;
         }
 
         .related-item:hover .related-title {
-            color: var(--primary);
+            color: var(--news-red);
         }
 
         .comment-area {
-            margin-top: 2.5rem;
-            padding-top: 2rem;
+            margin-top: 2.25rem;
+            padding-top: 1.75rem;
             border-top: 1px solid var(--line);
         }
 
         .comment-row {
-            padding: 0.85rem 0;
+            padding: 0.8rem 0;
             border-bottom: 1px solid var(--line-soft);
         }
 
-        /* ==================== MODALS ==================== */
+        /* ==================== MODAL TULIS ARTIKEL ==================== */
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.55);
+            background: rgba(17, 24, 39, 0.55);
             z-index: 300;
             display: none;
             align-items: center;
@@ -784,7 +859,7 @@
             max-width: 720px;
             max-height: 90vh;
             overflow-y: auto;
-            box-shadow: 0 24px 48px rgba(15, 23, 42, 0.18);
+            box-shadow: 0 24px 48px rgba(17, 24, 39, 0.2);
         }
 
         .modal-top {
@@ -848,7 +923,7 @@
         .mini-link-btn {
             background: none;
             border: none;
-            color: var(--primary);
+            color: var(--news-red);
             font-size: 0.76rem;
             font-weight: 600;
             cursor: pointer;
@@ -861,17 +936,17 @@
 
         .input-ctrl {
             width: 100%;
-            padding: 0.62rem 0.85rem;
+            padding: 0.6rem 0.82rem;
             border: 1px solid var(--line);
             border-radius: var(--radius-sm);
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: var(--ink);
             background: var(--surface);
             outline: none;
         }
 
         .input-ctrl:focus {
-            border-color: var(--primary);
+            border-color: var(--news-red);
         }
 
         .input-ctrl[readonly] {
@@ -939,20 +1014,6 @@
             border: 1px solid var(--line);
         }
 
-        .code-box {
-            background: var(--canvas-subtle);
-            border: 1px solid var(--line);
-            border-radius: var(--radius-sm);
-            padding: 0.9rem;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.78rem;
-            line-height: 1.55;
-            white-space: pre-wrap;
-            word-break: break-all;
-            color: var(--ink);
-            margin-bottom: 0.85rem;
-        }
-
         .toast {
             position: fixed;
             bottom: 1.5rem;
@@ -961,7 +1022,7 @@
             color: #ffffff;
             padding: 0.72rem 1.1rem;
             border-radius: var(--radius-sm);
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             z-index: 400;
             opacity: 0;
             transform: translateY(10px);
@@ -977,9 +1038,10 @@
         /* ==================== FOOTER ==================== */
         .site-footer {
             background: var(--footer-bg);
-            color: #94a3b8;
-            padding: 2.5rem 0;
-            font-size: 0.85rem;
+            color: #9ca3af;
+            padding: 2.25rem 0;
+            font-size: 0.84rem;
+            border-top: 3px solid var(--news-red);
         }
 
         .footer-inner {
@@ -991,6 +1053,16 @@
         }
 
         /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 860px) {
+            .lead-post {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+            .post-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
         @media (max-width: 760px) {
             .nav-list,
             .header-cta {
@@ -999,16 +1071,13 @@
             .menu-toggle {
                 display: block;
             }
-            .blog-top h1,
+            .news-mast h1,
             .article-page-title {
                 font-size: 1.75rem;
             }
             .post-row {
-                grid-template-columns: 1fr;
-                gap: 1rem;
-            }
-            .post-thumb {
-                aspect-ratio: 16 / 10;
+                grid-template-columns: 120px minmax(0, 1fr);
+                gap: 0.95rem;
             }
             .field-grid {
                 grid-template-columns: 1fr;
@@ -1018,12 +1087,22 @@
 </head>
 <body>
 
+    <div class="dispatch-bar">
+        <div class="container dispatch-inner">
+            <span class="dispatch-live">
+                <span class="dispatch-dot"></span>
+                Edisi Berita - blog.sitenexs.com
+            </span>
+            <span id="dispatchDate">Rabu, 16 Des 2026 | Konversi Gambar PNG Otomatis (Jeda 1 Menit)</span>
+        </div>
+    </div>
+
     <header class="site-header">
         <div class="container header-row">
             <button type="button" onclick="showHomePage(true)" class="brand">
                 <img src="https://sitenexs.com/assets/logo/logo.png" alt="Sitenexs" onerror="this.style.display='none'">
                 <span>Sitenexs</span>
-                <span class="brand-domain">blog.sitenexs.com</span>
+                <span class="brand-domain">News</span>
             </button>
 
             <nav>
@@ -1037,7 +1116,6 @@
             </nav>
 
             <div class="header-cta">
-                <button onclick="openSeoModal()" class="btn btn-ghost">Sitemap & SEO</button>
                 <a href="https://sitenexs.com/profile/" id="profileBtn" class="btn btn-ghost">
                     <i class="fas fa-user"></i> <span>Profil</span>
                 </a>
@@ -1045,7 +1123,7 @@
                     <i class="fas fa-sign-in-alt"></i> <span>Masuk</span>
                 </a>
                 <button onclick="handleWriteClick()" class="btn btn-primary">
-                    <i class="fas fa-pen"></i> Tulis Artikel
+                    <i class="fas fa-pen"></i> Tulis Berita
                 </button>
             </div>
 
@@ -1068,7 +1146,7 @@
         </div>
         <div style="margin-top:auto; display:flex; flex-direction:column; gap:0.5rem;">
             <button onclick="toggleDrawer(false); handleWriteClick()" class="btn btn-primary">
-                <i class="fas fa-pen"></i> Tulis Artikel
+                <i class="fas fa-pen"></i> Tulis Berita
             </button>
             <a href="https://sitenexs.com/profile/" id="drawerProfileLink" class="btn btn-ghost">
                 <i class="fas fa-user"></i> Profil Akun
@@ -1076,22 +1154,22 @@
             <a href="https://account.sitenexs.com/sign-in/" id="drawerAuthLink" class="btn btn-ghost">
                 <i class="fas fa-sign-in-alt"></i> Masuk
             </a>
-            <button onclick="toggleDrawer(false); openSeoModal()" class="btn btn-ghost">Sitemap & SEO</button>
         </div>
     </aside>
 
-    <!-- HALAMAN 1: DAFTAR ARTIKEL -->
+    <!-- HALAMAN 1: DAFTAR BERITA -->
     <div id="homePage">
-        <section class="blog-top">
+        <section class="news-mast">
             <div class="container">
-                <div class="blog-top-row">
+                <div class="news-mast-row">
                     <div>
-                        <h1>Artikel <span style="color:var(--primary);">blog.sitenexs.com</span></h1>
-                        <p>Berita, acara, informasi, dan tulisan dari pengguna akun Sitenexs.</p>
+                        <div class="news-kicker">Rubrik Utama | Berita | Acara | Informasi</div>
+                        <h1>Berita & Laporan Terkini</h1>
+                        <p>Kumpulan berita, agenda acara, informasi, dan tulisan komunitas di blog.sitenexs.com.</p>
                     </div>
                     <div class="search-box">
                         <i class="fas fa-search"></i>
-                        <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="Cari artikel atau penulis...">
+                        <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="Cari judul, topik, atau penulis...">
                     </div>
                 </div>
 
@@ -1105,7 +1183,7 @@
                     </div>
 
                     <div class="sort-wrap">
-                        <span id="resultCounter">0 artikel</span>
+                        <span id="resultCounter">0 berita</span>
                         <select id="sortSelect" onchange="handleSort(this.value)">
                             <option value="newest">Terbaru</option>
                             <option value="popular">Terpopuler</option>
@@ -1117,11 +1195,11 @@
         </section>
 
         <main class="articles-section">
-            <div class="container articles-column">
+            <div class="container">
                 <div id="leadContainer"></div>
                 <div id="listContainer" class="post-list"></div>
                 <div id="emptyState" class="empty-state">
-                    <p style="margin-bottom:0.75rem;">Belum ada artikel yang cocok.</p>
+                    <p style="margin-bottom:0.75rem;">Belum ada berita yang cocok.</p>
                     <button onclick="resetView()" class="btn btn-ghost btn-sm">Tampilkan Semua</button>
                 </div>
             </div>
@@ -1133,7 +1211,7 @@
         <div class="container article-page-inner">
             <div class="back-bar">
                 <button type="button" onclick="showHomePage(true)" class="back-link">
-                    <i class="fas fa-arrow-left"></i> Kembali ke Daftar Artikel
+                    <i class="fas fa-arrow-left"></i> Kembali ke Daftar Berita
                 </button>
                 <span id="pageCategoryLabel" class="cat-tag"></span>
             </div>
@@ -1151,8 +1229,9 @@
                         </span>
                         <div class="article-author-sub">
                             <span id="pageDate"></span>
-                            <span>•</span>
+                            <span>|</span>
                             <span id="pageRead"></span>
+                            <span id="pagePngStatus"></span>
                         </div>
                     </div>
                 </div>
@@ -1168,12 +1247,11 @@
 
                 <div class="article-page-toolbar">
                     <div id="pageActions" style="display:flex; gap:1.1rem;"></div>
-                    <button onclick="sharePost()" class="action-link"><i class="fas fa-link"></i> Salin tautan artikel</button>
+                    <button onclick="sharePost()" class="action-link"><i class="fas fa-link"></i> Salin tautan berita</button>
                 </div>
 
-                <div class="seo-note">
-                    <span><strong>URL Artikel:</strong> <span id="pageCanonicalText"></span></span>
-                    <button type="button" onclick="openSeoModal()" class="btn btn-ghost btn-sm">Lihat Sitemap & JSON-LD</button>
+                <div class="meta-url-box">
+                    <strong>Tautan &amp; Pratinjau Bagikan (OG):</strong> <span id="pageCanonicalText"></span>
                 </div>
             </article>
 
@@ -1190,7 +1268,7 @@
             </section>
 
             <section class="related-section">
-                <div class="related-heading">Artikel Lainnya</div>
+                <div class="related-heading">Berita Lainnya</div>
                 <div id="relatedPosts"></div>
             </section>
         </div>
@@ -1198,47 +1276,19 @@
 
     <footer class="site-footer">
         <div class="container footer-inner">
-            <span>&copy; 2026 blog.sitenexs.com</span>
+            <span>&copy; 2026 blog.sitenexs.com - Sitenexs News</span>
             <div style="display:flex; gap:1.25rem; align-items:center;">
-                <button type="button" onclick="openSeoModal()" style="background:none; border:none; color:#cbd5e1; cursor:pointer; font-size:0.85rem;">Sitemap XML</button>
-                <a href="https://sitenexs.com/profile/" style="color:#cbd5e1;">Profil</a>
-                <a href="https://sitenexs.com" style="color:#cbd5e1;">sitenexs.com</a>
+                <a href="https://sitenexs.com/profile/" style="color:#d1d5db;">Profil</a>
+                <a href="https://sitenexs.com" style="color:#d1d5db;">sitenexs.com</a>
             </div>
         </div>
     </footer>
 
-    <!-- Modal Sitemap & SEO -->
-    <div class="modal-overlay" id="seoModal" onclick="if(event.target===this) closeSeoModal()">
-        <div class="modal-card">
-            <div class="modal-top">
-                <strong>Sitemap XML & Data Terstruktur (JSON-LD)</strong>
-                <button class="icon-close" onclick="closeSeoModal()"><i class="fas fa-times"></i></button>
-            </div>
-            <div class="modal-body">
-                <p style="font-size:0.88rem; color:var(--ink-secondary); margin-bottom:1rem;">
-                    Untuk memastikan Google mengindeks setiap artikel baru secara otomatis, simpan artikel ke database server dan hasilkan <code>sitemap.xml</code> beserta halaman SSR/PHP per artikel.
-                </p>
-
-                <div class="field">
-                    <label>XML Sitemap (<code>sitemap.xml</code>)</label>
-                    <div id="sitemapOutput" class="code-box"></div>
-                    <button type="button" onclick="copyText('sitemapOutput')" class="btn btn-primary btn-sm">Salin Sitemap XML</button>
-                </div>
-
-                <div class="field" style="margin-top:1.25rem;">
-                    <label>Schema JSON-LD Artikel Aktif</label>
-                    <div id="jsonLdOutput" class="code-box"></div>
-                    <button type="button" onclick="copyText('jsonLdOutput')" class="btn btn-ghost btn-sm">Salin JSON-LD</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal Tulis Artikel -->
+    <!-- Modal Tulis Berita -->
     <div class="modal-overlay" id="writeModal" onclick="if(event.target===this) closeWrite()">
         <div class="modal-card">
             <div class="modal-top">
-                <strong>Tulis Artikel</strong>
+                <strong>Tulis Berita / Artikel</strong>
                 <button class="icon-close" onclick="closeWrite()"><i class="fas fa-times"></i></button>
             </div>
             <form onsubmit="publishPost(event)" class="modal-body">
@@ -1263,44 +1313,44 @@
                     </div>
                     <div class="field">
                         <label for="writeCategory">Kategori / Tagar *</label>
-                        <input type="text" id="writeCategory" required oninput="toggleEventInputs(this.value)" class="input-ctrl" placeholder="#Berita, #Acara, #Informasi atau topik">
+                        <input type="text" id="writeCategory" required oninput="toggleEventInputs(this.value)" class="input-ctrl" placeholder="#Berita - #Acara - #Informasi atau tagar">
                     </div>
                 </div>
 
                 <div id="writeEventInputs" class="field-grid" style="display:none;">
                     <div class="field">
                         <label>Waktu Acara</label>
-                        <input type="text" id="writeEventDate" class="input-ctrl" placeholder="24 Des 2026 • 19:00 WIB">
+                        <input type="text" id="writeEventDate" class="input-ctrl" placeholder="24 Des 2026 | 19:00 WIB">
                     </div>
                     <div class="field">
                         <label>Lokasi / Tempat</label>
-                        <input type="text" id="writeEventPlace" class="input-ctrl" placeholder="Online / Kota">
+                        <input type="text" id="writeEventPlace" class="input-ctrl" placeholder="Online atau Kota">
                     </div>
                 </div>
 
                 <div class="field">
                     <label for="writeTitle">Judul *</label>
-                    <input type="text" id="writeTitle" required class="input-ctrl" placeholder="Judul artikel">
+                    <input type="text" id="writeTitle" required class="input-ctrl" placeholder="Judul berita atau artikel">
                 </div>
 
                 <div class="field">
                     <div class="field-label-row">
-                        <label for="writeSummary">Ringkasan (Otomatis dari Isi Artikel)</label>
+                        <label for="writeSummary">Ringkasan (Otomatis dari Isi)</label>
                         <button type="button" class="mini-link-btn" onclick="resetAutoSummary()">Sinkronkan Otomatis</button>
                     </div>
-                    <input type="text" id="writeSummary" maxlength="180" oninput="handleManualSummaryInput()" class="input-ctrl" placeholder="Otomatis menyesuaikan isi artikel...">
+                    <input type="text" id="writeSummary" maxlength="180" oninput="handleManualSummaryInput()" class="input-ctrl" placeholder="Otomatis menyesuaikan isi...">
                 </div>
 
                 <div class="field">
-                    <label for="writeContent">Isi Artikel *</label>
-                    <textarea id="writeContent" rows="6" required oninput="syncSummaryFromContent()" class="input-ctrl" placeholder="Tulis isi artikel di sini..."></textarea>
+                    <label for="writeContent">Isi Berita *</label>
+                    <textarea id="writeContent" rows="6" required oninput="syncSummaryFromContent()" class="input-ctrl" placeholder="Tulis isi berita di sini..."></textarea>
                 </div>
 
                 <div class="field">
-                    <label for="writeImageFile">Upload Gambar Sampul (Opsional)</label>
+                    <label for="writeImageFile">Upload Gambar Sampul (Otomatis Jadi .PNG Setelah 1 Menit)</label>
                     <div class="file-upload-box">
                         <div class="file-upload-info">
-                            <i class="fas fa-image" style="color:var(--primary);"></i>
+                            <i class="fas fa-image" style="color:var(--news-red);"></i>
                             <span id="writeImageFileName" class="file-upload-name">Belum ada file dipilih</span>
                         </div>
                         <div style="display:flex; gap:0.45rem;">
@@ -1344,7 +1394,7 @@
         const SITE_ORIGIN = 'https://blog.sitenexs.com';
         const PROFILE_URL = 'https://sitenexs.com/profile/';
         const SIGN_IN_URL = 'https://account.sitenexs.com/sign-in/';
-        const DEFAULT_COVER_FALLBACK = 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80';
+        const PNG_DELAY_MS = 60 * 1000; // Jeda 1 menit sebelum berubah menjadi .png
 
         const firebaseConfig = {
             apiKey: 'AIzaSyDuN4zlRaSnmcUSuXE_E84IE7d3Mz8E-N4',
@@ -1543,7 +1593,7 @@
 
         window.handleWriteClick = function() {
             if (!activeAccount || !activeAccount.uid) {
-                window.showToast('Silakan login terlebih dahulu untuk menulis artikel');
+                window.showToast('Silakan login terlebih dahulu untuk menulis berita');
                 setTimeout(() => {
                     window.location.assign(getSignInRedirectUrl());
                 }, 700);
@@ -1552,6 +1602,77 @@
             window.openWriteModal();
         };
 
+        // ==================== KONVERSI GAMBAR KE PNG (JEDA 1 MENIT) ====================
+        function convertImageSrcToPngDataUrl(src) {
+            return new Promise((resolve) => {
+                if (!src) {
+                    resolve('');
+                    return;
+                }
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = () => {
+                    try {
+                        const canvas = document.createElement('canvas');
+                        canvas.width = img.naturalWidth || img.width || 1200;
+                        canvas.height = img.naturalHeight || img.height || 675;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0);
+                        resolve(canvas.toDataURL('image/png'));
+                    } catch {
+                        resolve(src);
+                    }
+                };
+                img.onerror = () => resolve(src);
+                img.src = src;
+            });
+        }
+
+        function getEffectivePostImage(post) {
+            if (!post) return '';
+            if (post.isPngConverted && post.imagePng) {
+                return post.imagePng;
+            }
+            return post.image || '';
+        }
+
+        async function processDelayedPngConversions() {
+            const now = Date.now();
+            let changed = false;
+
+            for (const p of posts) {
+                if (!p.image) continue;
+                if (!p.isPngConverted && p.pendingPngAt && now >= Number(p.pendingPngAt)) {
+                    const pngData = await convertImageSrcToPngDataUrl(p.image);
+                    if (pngData && pngData.startsWith('data:image/png')) {
+                        p.imagePng = pngData;
+                        p.image = pngData;
+                        p.isPngConverted = true;
+                        p.pngFileName = `${p.slug || 'gambar-berita'}.png`;
+                        changed = true;
+                    }
+                }
+            }
+
+            if (changed) {
+                saveState();
+                renderLead();
+                renderList();
+                if (activeArticleId) {
+                    const activePost = posts.find(x => x.id === activeArticleId);
+                    if (activePost) {
+                        updateSeoMeta(activePost);
+                        const pageImgEl = document.getElementById('pageImg');
+                        const pngBadgeEl = document.getElementById('pagePngStatus');
+                        if (pageImgEl && activePost.image) pageImgEl.src = activePost.image;
+                        if (pngBadgeEl && activePost.isPngConverted) {
+                            pngBadgeEl.innerHTML = `| <span class="png-badge">PNG Siap OG</span>`;
+                        }
+                    }
+                }
+            }
+        }
+
         // ==================== LOGIKA BLOG & ARTIKEL ====================
         function slugify(text) {
             return String(text || '')
@@ -1559,12 +1680,12 @@
                 .normalize('NFD')
                 .replace(/[\u0300-\u036f]/g, '')
                 .replace(/[^a-z0-9]+/g, '-')
-                .replace(/^-+|-+$/g, '') || 'artikel';
+                .replace(/^-+|-+$/g, '') || 'berita';
         }
 
         function formatHashtagCategory(rawCat) {
             const cleaned = String(rawCat || '').trim().replace(/^#+/, '').replace(/\s+/g, '');
-            if (!cleaned) return '#Artikel';
+            if (!cleaned) return '#Berita';
             const lower = cleaned.toLowerCase();
             if (lower === 'berita') return '#Berita';
             if (lower === 'acara') return '#Acara';
@@ -1609,7 +1730,7 @@
             const reader = new FileReader();
             reader.onload = (e) => {
                 uploadedCoverDataUrl = String(e.target?.result || '');
-                document.getElementById('writeImageFileName').textContent = file.name;
+                document.getElementById('writeImageFileName').textContent = `${file.name} - akan jadi .PNG 1 menit setelah terbit`;
                 document.getElementById('clearUploadedImageBtn').classList.remove('hidden');
                 const previewImg = document.getElementById('writeImagePreviewImg');
                 const previewWrap = document.getElementById('writeImagePreviewWrap');
@@ -1635,7 +1756,7 @@
         }
 
         function getAvatarColor(name) {
-            const colors = ['#2563eb', '#059669', '#d97706', '#7c3aed', '#db2777', '#0891b2'];
+            const colors = ['#b91c1c', '#047857', '#b45309', '#1d4ed8', '#6d28d9', '#0f766e'];
             let hash = 0;
             const str = String(name || 'Sitenexs');
             for (let i = 0; i < str.length; i++) {
@@ -1644,7 +1765,6 @@
             return colors[Math.abs(hash) % colors.length];
         }
 
-        // Jika ada foto profil, tampilkan hanya foto (tanpa inisial)
         window.renderAvatarHtml = function(name, avatarUrl, sizeClass = '') {
             const initials = getInitials(name);
             const bg = getAvatarColor(name);
@@ -1658,11 +1778,11 @@
         const DEFAULT_POSTS = [
             {
                 id: 1,
-                slug: "peluncuran-blog-sitenexs-com-berita-acara-informasi-tulisan-pengguna",
-                title: "Peluncuran blog.sitenexs.com untuk Berita, Acara, Informasi & Tulisan Pengguna",
+                slug: "peluncuran-edisi-berita-blog-sitenexs-com",
+                title: "Peluncuran Edisi Berita blog.sitenexs.com untuk Berita, Acara & Informasi",
                 category: "#Berita",
-                summary: "Halaman blog.sitenexs.com kini tersedia sebagai ruang publikasi artikel berita, jadwal acara, informasi, dan tulisan yang ditulis langsung oleh pengguna.",
-                content: "Portal blog.sitenexs.com disiapkan untuk menyatukan informasi perkembangan Sitenexs, jadwal kegiatan, serta tulisan dari para pengguna dalam satu aliran artikel yang mudah dibaca.\n\nSetiap artikel dibuka di halaman tersendiri agar pembaca dapat fokus pada isi tulisan, menyukai atau menyimpan artikel, serta berdiskusi melalui kolom komentar.\n\nPembaca juga dapat menyaring artikel berdasarkan kategori Berita, Acara, atau Informasi, mencari kata kunci tertentu, maupun menulis artikel baru setelah masuk dengan akun /profile.",
+                summary: "Halaman blog.sitenexs.com kini hadir dengan tata letak berita, rubrik kategori, serta konversi gambar otomatis ke format PNG setelah jeda satu menit.",
+                content: "Portal blog.sitenexs.com kini menggunakan tata letak berita yang terstruktur agar pembaca mudah memantau berita terbaru, jadwal acara, informasi penting, serta tulisan komunitas.\n\nSetiap berita dibuka pada halaman khusus dengan informasi penulis dari akun /profile, dukungan suka dan simpan, serta kolom komentar.\n\nGambar yang diunggah akan otomatis dikonversi menjadi format PNG setelah satu menit agar lebih konsisten saat diindeks dan dibagikan ke WhatsApp maupun Facebook.",
                 author: "Sitenexs",
                 authorUid: "",
                 authorAvatar: "https://sitenexs.com/assets/logo/logo.png",
@@ -1670,28 +1790,34 @@
                 isoDate: "2026-12-16",
                 readTime: "3 mnt baca",
                 image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80",
+                imagePng: "",
+                isPngConverted: false,
+                pendingPngAt: 0,
                 featured: true,
                 isUser: false,
                 likes: 24,
-                comments: [{ name: "Raka", text: "Halaman artikelnya sekarang terpisah dan terasa jauh lebih lega." }]
+                comments: [{ name: "Raka", text: "Tampilannya sekarang jauh lebih terasa seperti portal berita." }]
             },
             {
                 id: 2,
                 slug: "sesi-berbagi-menyusun-katalog-produk-alur-pesanan-website-umkm",
-                title: "Sesi Berbagi: Menyusun Katalog Produk & Alur Pesanan Website UMKM",
+                title: "Sesi Berbagi - Menyusun Katalog Produk & Alur Pesanan Website UMKM",
                 category: "#Acara",
                 summary: "Catatan acara diskusi mengenai penataan informasi produk, foto, dan jalur kontak agar pengunjung website lebih mudah melakukan pemesanan.",
                 content: "Sesi ini membahas cara menyusun halaman produk yang ringkas namun jelas sehingga calon pelanggan tidak kebingungan saat mencari informasi harga, spesifikasi, atau cara memesan.\n\nTerbuka untuk siapa saja yang sedang mengelola atau merencanakan website usaha.",
                 author: "Tim Acara",
                 authorUid: "",
                 authorAvatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
-                date: "15 Des 2026 • 19:30 WIB",
+                date: "15 Des 2026 | 19:30 WIB",
                 isoDate: "2026-12-15",
                 readTime: "3 mnt baca",
                 image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80",
+                imagePng: "",
+                isPngConverted: false,
+                pendingPngAt: 0,
                 featured: false,
                 isUser: false,
-                eventDate: "22 Des 2026 • 19:30 WIB",
+                eventDate: "22 Des 2026 | 19:30 WIB",
                 eventPlace: "Online Meeting",
                 likes: 16,
                 comments: []
@@ -1710,6 +1836,9 @@
                 isoDate: "2026-12-14",
                 readTime: "3 mnt baca",
                 image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80",
+                imagePng: "",
+                isPngConverted: false,
+                pendingPngAt: 0,
                 featured: false,
                 isUser: true,
                 likes: 14,
@@ -1718,20 +1847,23 @@
             {
                 id: 4,
                 slug: "pertemuan-komunitas-catatan-transaksi-laporan-kas-berbasis-web",
-                title: "Pertemuan Komunitas: Catatan Transaksi & Laporan Kas Berbasis Web",
+                title: "Pertemuan Komunitas - Catatan Transaksi & Laporan Kas Berbasis Web",
                 category: "#Acara",
                 summary: "Agenda berbagi pengalaman penggunaan pencatatan pemasukan, pengeluaran, dan rekap harian di browser.",
                 content: "Pertemuan ini membahas praktik pencatatan transaksi harian agar rekap keuangan tetap tertib tanpa bergantung pada catatan kertas terpisah.",
                 author: "Komunitas",
                 authorUid: "",
                 authorAvatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80",
-                date: "12 Des 2026 • 16:00 WIB",
+                date: "12 Des 2026 | 16:00 WIB",
                 isoDate: "2026-12-12",
                 readTime: "2 mnt baca",
                 image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
+                imagePng: "",
+                isPngConverted: false,
+                pendingPngAt: 0,
                 featured: false,
                 isUser: false,
-                eventDate: "28 Des 2026 • 16:00 WIB",
+                eventDate: "28 Des 2026 | 16:00 WIB",
                 eventPlace: "Ruang Diskusi Online",
                 likes: 11,
                 comments: []
@@ -1745,7 +1877,10 @@
             category: formatHashtagCategory(p.category),
             isoDate: p.isoDate || '2026-12-16',
             authorUid: p.authorUid || '',
-            authorAvatar: p.authorUid ? getSupabaseAvatarUrl(p.authorUid) : (p.authorAvatar || '')
+            authorAvatar: p.authorUid ? getSupabaseAvatarUrl(p.authorUid) : (p.authorAvatar || ''),
+            imagePng: p.imagePng || '',
+            isPngConverted: Boolean(p.isPngConverted),
+            pendingPngAt: Number(p.pendingPngAt || 0)
         }));
 
         let saved = JSON.parse(localStorage.getItem('sitenexs_seo_saved') || '[]');
@@ -1771,20 +1906,21 @@
 
             if (post) {
                 const url = getArticleUrl(post);
-                document.title = `${post.title} — blog.sitenexs.com`;
+                const activeImg = getEffectivePostImage(post);
+                document.title = `${post.title} - blog.sitenexs.com`;
                 if (descEl) descEl.setAttribute('content', post.summary);
                 if (canonicalEl) canonicalEl.setAttribute('href', url);
                 if (ogTitleEl) ogTitleEl.setAttribute('content', post.title);
                 if (ogDescEl) ogDescEl.setAttribute('content', post.summary);
                 if (ogUrlEl) ogUrlEl.setAttribute('content', url);
-                if (ogImageEl && post.image) ogImageEl.setAttribute('content', post.image);
+                if (ogImageEl && activeImg) ogImageEl.setAttribute('content', activeImg);
                 if (schemaEl) {
                     schemaEl.textContent = JSON.stringify({
                         "@context": "https://schema.org",
-                        "@type": "Article",
+                        "@type": "NewsArticle",
                         "headline": post.title,
                         "description": post.summary,
-                        ...(post.image ? { "image": [post.image] } : {}),
+                        ...(activeImg ? { "image": [activeImg] } : {}),
                         "datePublished": post.isoDate || "2026-12-16",
                         "author": {
                             "@type": "Person",
@@ -1793,7 +1929,7 @@
                         },
                         "publisher": {
                             "@type": "Organization",
-                            "name": "Sitenexs",
+                            "name": "Sitenexs News",
                             "logo": {
                                 "@type": "ImageObject",
                                 "url": "https://sitenexs.com/assets/logo/logo.png"
@@ -1803,19 +1939,19 @@
                     }, null, 2);
                 }
             } else {
-                document.title = 'Sitenexs Blog — Artikel, Berita, Acara & Informasi';
-                if (descEl) descEl.setAttribute('content', 'Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.');
+                document.title = 'Sitenexs News - Berita, Acara, Informasi & Tulisan Komunitas';
+                if (descEl) descEl.setAttribute('content', 'Portal berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.');
                 if (canonicalEl) canonicalEl.setAttribute('href', `${SITE_ORIGIN}/`);
-                if (ogTitleEl) ogTitleEl.setAttribute('content', 'Sitenexs Blog — Artikel, Berita, Acara & Informasi');
-                if (ogDescEl) ogDescEl.setAttribute('content', 'Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.');
+                if (ogTitleEl) ogTitleEl.setAttribute('content', 'Sitenexs News - Berita, Acara, Informasi & Tulisan Komunitas');
+                if (ogDescEl) ogDescEl.setAttribute('content', 'Portal berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.');
                 if (ogUrlEl) ogUrlEl.setAttribute('content', `${SITE_ORIGIN}/`);
                 if (schemaEl) {
                     schemaEl.textContent = JSON.stringify({
                         "@context": "https://schema.org",
-                        "@type": "Blog",
-                        "name": "Sitenexs Blog",
+                        "@type": "NewsMediaOrganization",
+                        "name": "Sitenexs News",
                         "url": `${SITE_ORIGIN}/`,
-                        "description": "Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com."
+                        "description": "Portal berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com."
                     }, null, 2);
                 }
             }
@@ -1891,7 +2027,7 @@
             const tagText = formatHashtagCategory(p.category);
             const catEl = document.getElementById('pageCategoryLabel');
             catEl.className = `cat-tag ${catClass(tagText)}`;
-            catEl.textContent = tagText + (p.isUser ? ' • Tulisan User' : '');
+            catEl.textContent = tagText + (p.isUser ? ' | Tulisan User' : '');
 
             document.getElementById('pageTitle').textContent = p.title;
             document.getElementById('pageSummary').textContent = p.summary;
@@ -1903,12 +2039,16 @@
             document.getElementById('pageAuthorBadge').innerHTML = p.authorUid && activeAccount && activeAccount.uid === p.authorUid ? getBadgeHtml(activeAccount) : '';
             document.getElementById('pageDate').textContent = p.date;
             document.getElementById('pageRead').textContent = p.readTime;
+            document.getElementById('pagePngStatus').innerHTML = p.isPngConverted
+                ? `| <span class="png-badge">PNG Siap OG</span>`
+                : (p.image ? `| <span>Konversi PNG 1 menit</span>` : '');
             document.getElementById('pageCanonicalText').textContent = getArticleUrl(p);
 
             const imgEl = document.getElementById('pageImg');
-            if (p.image) {
+            const activeImg = getEffectivePostImage(p);
+            if (activeImg) {
                 imgEl.style.display = 'block';
-                imgEl.src = p.image;
+                imgEl.src = activeImg;
                 imgEl.alt = p.title;
             } else {
                 imgEl.style.display = 'none';
@@ -1917,7 +2057,7 @@
             const evBox = document.getElementById('pageEventBox');
             if (tagText.toLowerCase() === '#acara') {
                 evBox.classList.remove('hidden');
-                document.getElementById('pageEventText').textContent = `${p.eventDate || p.date} — ${p.eventPlace || 'Online'}`;
+                document.getElementById('pageEventText').textContent = `${p.eventDate || p.date} - ${p.eventPlace || 'Online'}`;
             } else {
                 evBox.classList.add('hidden');
             }
@@ -1955,8 +2095,8 @@
             const list = p.comments || [];
             document.getElementById('pageCommentCount').textContent = list.length;
             document.getElementById('pageComments').innerHTML = list.length
-                ? list.map(c => `<div class="comment-row"><strong style="font-size:0.86rem;">${c.name}</strong><p style="font-size:0.92rem; color:var(--ink-secondary); margin-top:0.2rem;">${c.text}</p></div>`).join('')
-                : `<p style="font-size:0.86rem; color:var(--ink-muted);">Belum ada komentar.</p>`;
+                ? list.map(c => `<div class="comment-row"><strong style="font-size:0.86rem;">${c.name}</strong><p style="font-size:0.9rem; color:var(--ink-secondary); margin-top:0.2rem;">${c.text}</p></div>`).join('')
+                : `<p style="font-size:0.84rem; color:var(--ink-muted);">Belum ada komentar.</p>`;
         }
 
         function renderRelatedPosts(currentId) {
@@ -1965,7 +2105,7 @@
                 <div class="related-item" onclick="openArticlePage(${item.id})">
                     <div class="post-meta" style="margin-bottom:0.2rem;">
                         <span class="cat-tag ${catClass(item.category)}">${formatHashtagCategory(item.category)}</span>
-                        <span>• ${item.date}</span>
+                        <span>| ${item.date}</span>
                         <span class="author-chip">
                             ${window.renderAvatarHtml(item.author, item.authorAvatar, 'sm')}
                             <span>${item.author}</span>
@@ -1983,23 +2123,29 @@
                 box.innerHTML = '';
                 return;
             }
+            const activeImg = getEffectivePostImage(lead);
             box.innerHTML = `
                 <article class="lead-post" onclick="openArticlePage(${lead.id})">
-                    ${lead.image ? `<div class="lead-img"><img src="${lead.image}" alt="${lead.title}" onerror="this.style.display='none'"></div>` : ''}
-                    <div class="post-meta">
-                        <span class="cat-tag ${catClass(lead.category)}">${formatHashtagCategory(lead.category)}</span>
-                        ${lead.isUser ? `<span class="user-tag">• Tulisan User</span>` : ''}
-                        <span>• ${lead.date}</span>
-                        <span>• ${lead.readTime}</span>
+                    <div class="lead-img">
+                        ${activeImg ? `<img src="${activeImg}" alt="${lead.title}" onerror="this.style.display='none'">` : ''}
                     </div>
-                    <h2 class="lead-title">${lead.title}</h2>
-                    <p class="lead-excerpt">${lead.summary}</p>
-                    <div class="post-foot">
-                        <span class="author-chip">
-                            ${window.renderAvatarHtml(lead.author, lead.authorAvatar)}
-                            <span class="post-author">${lead.author}</span>
-                        </span>
-                        <span style="color:var(--primary); font-weight:600;">Buka halaman artikel →</span>
+                    <div>
+                        <div class="post-meta">
+                            <span class="cat-tag ${catClass(lead.category)}">${formatHashtagCategory(lead.category)}</span>
+                            ${lead.isUser ? `<span class="user-tag">| Tulisan User</span>` : ''}
+                            <span>| ${lead.date}</span>
+                            <span>| ${lead.readTime}</span>
+                            ${lead.isPngConverted ? `<span class="png-badge">PNG</span>` : ''}
+                        </div>
+                        <h2 class="lead-title">${lead.title}</h2>
+                        <p class="lead-excerpt">${lead.summary}</p>
+                        <div class="post-foot">
+                            <span class="author-chip">
+                                ${window.renderAvatarHtml(lead.author, lead.authorAvatar)}
+                                <span class="post-author">${lead.author}</span>
+                            </span>
+                            <span style="color:var(--news-red); font-weight:700;">Baca selengkapnya -></span>
+                        </div>
                     </div>
                 </article>
             `;
@@ -2023,7 +2169,7 @@
             else if (sortBy === 'user') items = [...items].sort((a, b) => Number(b.isUser) - Number(a.isUser) || b.id - a.id);
             else items = [...items].sort((a, b) => b.id - a.id);
 
-            counter.textContent = `${items.length} artikel`;
+            counter.textContent = `${items.length} berita`;
 
             if (!items.length) {
                 box.innerHTML = '';
@@ -2035,17 +2181,18 @@
             box.innerHTML = items.map(p => {
                 const isLiked = liked.includes(p.id);
                 const isSaved = saved.includes(p.id);
+                const activeImg = getEffectivePostImage(p);
                 return `
                     <article class="post-row" onclick="openArticlePage(${p.id})">
                         <div class="post-thumb">
-                            <img src="${p.image || DEFAULT_COVER_FALLBACK}" alt="${p.title}" onerror="this.style.display='none'">
+                            ${activeImg ? `<img src="${activeImg}" alt="${p.title}" onerror="this.style.display='none'">` : ''}
                         </div>
                         <div>
                             <div class="post-meta">
                                 <span class="cat-tag ${catClass(p.category)}">${formatHashtagCategory(p.category)}</span>
-                                ${p.isUser ? `<span class="user-tag">• Tulisan User</span>` : ''}
-                                <span>• ${p.date}</span>
-                                <span>• ${p.readTime}</span>
+                                ${p.isUser ? `<span class="user-tag">| User</span>` : ''}
+                                <span>| ${p.date}</span>
+                                ${p.isPngConverted ? `<span class="png-badge">PNG</span>` : ''}
                             </div>
                             <h3 class="post-row-title">${p.title}</h3>
                             <p class="post-row-excerpt">${p.summary}</p>
@@ -2151,33 +2298,7 @@
             const p = posts.find(x => x.id === activeArticleId);
             const shareUrl = p ? getArticleUrl(p) : window.location.href;
             navigator.clipboard?.writeText(shareUrl).catch(() => {});
-            window.showToast('Tautan artikel disalin');
-        };
-
-        window.openSeoModal = function() {
-            const urls = [
-                `  <url>\n    <loc>${SITE_ORIGIN}/</loc>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>`,
-                ...posts.map(p => `  <url>\n    <loc>${getArticleUrl(p)}</loc>\n    <lastmod>${p.isoDate || '2026-12-16'}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`)
-            ].join('\n');
-
-            document.getElementById('sitemapOutput').textContent =
-`<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls}
-</urlset>`;
-
-            document.getElementById('jsonLdOutput').textContent = document.getElementById('jsonLdSchema').textContent;
-            document.getElementById('seoModal').classList.add('open');
-        };
-
-        window.closeSeoModal = function() {
-            document.getElementById('seoModal').classList.remove('open');
-        };
-
-        window.copyText = function(elId) {
-            const txt = document.getElementById(elId)?.textContent || '';
-            navigator.clipboard?.writeText(txt).catch(() => {});
-            window.showToast('Disalin ke clipboard');
+            window.showToast('Tautan berita disalin');
         };
 
         window.openWriteModal = function() {
@@ -2235,6 +2356,7 @@ ${urls}
 
             const isEvent = category.toLowerCase() === '#acara';
             const newId = Date.now();
+            const alreadyPng = image.startsWith('data:image/png');
 
             posts.unshift({
                 id: newId,
@@ -2250,6 +2372,9 @@ ${urls}
                 isoDate,
                 readTime: `${mins} mnt baca`,
                 image,
+                imagePng: alreadyPng ? image : '',
+                isPngConverted: alreadyPng,
+                pendingPngAt: image && !alreadyPng ? (Date.now() + PNG_DELAY_MS) : 0,
                 featured: false,
                 isUser: true,
                 eventDate: isEvent ? (document.getElementById('writeEventDate').value.trim() || date) : null,
@@ -2265,7 +2390,7 @@ ${urls}
             window.toggleEventInputs('');
             window.closeWrite();
             window.resetView();
-            window.showToast('Artikel diterbitkan');
+            window.showToast(image ? 'Berita terbit - gambar jadi .PNG dalam 1 menit' : 'Berita diterbitkan');
             window.openArticlePage(newId);
         };
 
@@ -2273,7 +2398,7 @@ ${urls}
             const el = document.getElementById('toast');
             el.textContent = msg;
             el.classList.add('show');
-            setTimeout(() => el.classList.remove('show'), 2600);
+            setTimeout(() => el.classList.remove('show'), 2800);
         };
 
         window.addEventListener('hashchange', syncRouteFromHash);
@@ -2281,6 +2406,8 @@ ${urls}
         document.addEventListener('DOMContentLoaded', () => {
             updateAuthUI();
             syncRouteFromHash();
+            processDelayedPngConversions();
+            setInterval(processDelayedPngConversions, 5000);
         });
     </script>
 </body>
