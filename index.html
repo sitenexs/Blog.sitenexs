@@ -850,8 +850,9 @@
         }
 
         .action-link {
-            background: none;
-            border: none;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
             color: var(--ink-muted);
             font-size: 0.8rem;
             font-weight: 600;
@@ -859,11 +860,14 @@
             display: inline-flex;
             align-items: center;
             gap: 0.34rem;
-            padding: 0.24rem 0.45rem;
-            border-radius: 6px;
-            transition: color 0.15s ease, background-color 0.15s ease;
+            padding: 0.2rem 0.3rem;
+            border-radius: 0;
+            transition: color 0.15s ease;
             user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
             -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
         }
 
         .action-link i {
@@ -873,19 +877,22 @@
 
         .action-link:hover {
             color: var(--primary);
-            background: var(--primary-soft);
+            background: transparent !important;
         }
 
         .action-link.active,
-        .action-link.active i,
-        .action-link.like-btn.active,
-        .action-link.like-btn.active i {
-            color: #2563eb !important;
-            background: #eff6ff;
-            font-weight: 700;
+        .action-link.like-btn.active {
+            color: var(--ink-muted) !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            font-weight: 600;
         }
 
-        .action-link.like-btn.active i {
+        .action-link.like-btn.active i,
+        .action-link.like-btn.is-liked i,
+        .action-link.like-btn[aria-pressed="true"] i {
+            color: #2563eb !important;
             transform: scale(1.08);
         }
 
@@ -2225,11 +2232,17 @@
         const supabaseUrl = 'https://xqcbyamxiekdxytntlno.supabase.co';
         const avatarBucket = 'profile-photos';
 
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
+        let auth = null;
+        let db = null;
 
-        setPersistence(auth, browserLocalPersistence).catch(() => {});
+        try {
+            const app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+            setPersistence(auth, browserLocalPersistence).catch(() => {});
+        } catch (err) {
+            console.error('Firebase init error:', err);
+        }
 
         let activeAccount = null;
         let uploadedPhotos = [];
@@ -2408,7 +2421,7 @@
             localStorage.removeItem('sitenexs_show_welcome');
             sessionStorage.clear();
             try {
-                await signOut(auth);
+                if (auth) await signOut(auth);
             } catch (e) {}
             activeAccount = null;
             updateAuthUI();
@@ -2429,23 +2442,25 @@
             let isPro = false;
 
             try {
-                const snap = await getDoc(doc(db, 'users', uid));
-                if (snap.exists()) {
-                    const d = snap.data();
-                    const fullFromParts = `${d.namaDepan || ''} ${d.namaBelakang || ''}`.trim();
-                    name = d.namaLengkap || fullFromParts || name || 'Mitra Sitenexs';
-                    email = d.email || email;
-                    if (d.bisnis && typeof d.bisnis === 'object') {
-                        businessName = d.bisnis.nama || businessName;
-                    } else if (d.bisnisNama) {
-                        businessName = d.bisnisNama;
+                if (db) {
+                    const snap = await getDoc(doc(db, 'users', uid));
+                    if (snap.exists()) {
+                        const d = snap.data();
+                        const fullFromParts = `${d.namaDepan || ''} ${d.namaBelakang || ''}`.trim();
+                        name = d.namaLengkap || fullFromParts || name || 'Mitra Sitenexs';
+                        email = d.email || email;
+                        if (d.bisnis && typeof d.bisnis === 'object') {
+                            businessName = d.bisnis.nama || businessName;
+                        } else if (d.bisnisNama) {
+                            businessName = d.bisnisNama;
+                        }
+                        isVerified = Boolean(d.isVerified);
+                        isPro = Boolean(d.isPro) || Boolean(d.lencanaKuning) || Boolean(d.isLencanaKuning);
+                    } else if (!fallbackUser) {
+                        activeAccount = null;
+                        updateAuthUI();
+                        return;
                     }
-                    isVerified = Boolean(d.isVerified);
-                    isPro = Boolean(d.isPro) || Boolean(d.lencanaKuning) || Boolean(d.isLencanaKuning);
-                } else if (!fallbackUser) {
-                    activeAccount = null;
-                    updateAuthUI();
-                    return;
                 }
             } catch (err) {
                 console.error('Gagal memuat data profil:', err);
@@ -2466,20 +2481,22 @@
             updateAuthUI();
         }
 
-        onAuthStateChanged(auth, async (user) => {
-            if (user) {
-                await hydrateAccountFromUid(user.uid, user);
-            } else {
-                const savedUid = localStorage.getItem('sitenexs_uid');
-                const isLogged = localStorage.getItem('sitenexs_logged_in') === 'true';
-                if (isLogged && savedUid) {
-                    await hydrateAccountFromUid(savedUid, null);
+        if (auth) {
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    await hydrateAccountFromUid(user.uid, user);
                 } else {
-                    activeAccount = null;
-                    updateAuthUI();
+                    const savedUid = localStorage.getItem('sitenexs_uid');
+                    const isLogged = localStorage.getItem('sitenexs_logged_in') === 'true';
+                    if (isLogged && savedUid) {
+                        await hydrateAccountFromUid(savedUid, null);
+                    } else {
+                        activeAccount = null;
+                        updateAuthUI();
+                    }
                 }
-            }
-        });
+            });
+        }
 
         const params = new URLSearchParams(window.location.search);
         const uidFromQuery = params.get('uid');
@@ -3027,7 +3044,7 @@
                 if (ogDescEl) ogDescEl.setAttribute('content', 'Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.');
                 if (ogUrlEl) ogUrlEl.setAttribute('content', `${SITE_ORIGIN}/`);
                 if (twTitleEl) twTitleEl.setAttribute('content', 'Sitenexs Blog - Artikel, Berita, Acara & Informasi');
-                if (twDescEl) twDescEl.setAttribute('content', 'Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.');
+                if (twDescEl) twTitleEl.setAttribute('content', 'Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.');
                 if (schemaEl) {
                     schemaEl.textContent = JSON.stringify({
                         "@context": "https://schema.org",
@@ -3263,8 +3280,8 @@
             const isLiked = liked.includes(Number(p.id));
             const isSaved = saved.includes(Number(p.id));
             document.getElementById('pageActions').innerHTML = `
-                <button type="button" onclick="event.stopPropagation(); toggleLike(${p.id})" class="action-link like-btn ${isLiked ? 'active' : ''}">
-                    <i class="${isLiked ? 'fas' : 'far'} fa-heart"></i> Suka (${p.likes})
+                <button type="button" data-like-id="${p.id}" aria-pressed="${isLiked ? 'true' : 'false'}" onclick="event.stopPropagation(); toggleLike(${p.id})" class="action-link like-btn ${isLiked ? 'active is-liked' : ''}">
+                    <i class="${isLiked ? 'fas' : 'far'} fa-heart" style="${isLiked ? 'color:#2563eb;' : ''}"></i> Suka (${p.likes})
                 </button>
                 <button type="button" onclick="event.stopPropagation(); toggleSave(${p.id})" class="action-link ${isSaved ? 'active' : ''}">
                     <i class="${isSaved ? 'fas' : 'far'} fa-bookmark"></i> ${isSaved ? 'Tersimpan' : 'Simpan'}
@@ -3408,8 +3425,8 @@
                                     ${renderClickableProfileChip(p.author, p.authorAvatar, p.authorUid || '', '', getAuthorBadgeForPost(p), 'post-author')}
                                 </span>
                                 <div class="post-actions" onclick="event.stopPropagation()">
-                                    <button type="button" onclick="event.stopPropagation(); toggleLike(${p.id})" class="action-link like-btn ${isLiked ? 'active' : ''}">
-                                        <i class="${isLiked ? 'fas' : 'far'} fa-heart"></i> ${p.likes}
+                                    <button type="button" data-like-id="${p.id}" aria-pressed="${isLiked ? 'true' : 'false'}" onclick="event.stopPropagation(); toggleLike(${p.id})" class="action-link like-btn ${isLiked ? 'active is-liked' : ''}">
+                                        <i class="${isLiked ? 'fas' : 'far'} fa-heart" style="${isLiked ? 'color:#2563eb;' : ''}"></i> ${p.likes}
                                     </button>
                                     <button type="button" onclick="event.stopPropagation(); toggleSave(${p.id})" class="action-link ${isSaved ? 'active' : ''}">
                                         <i class="${isSaved ? 'fas' : 'far'} fa-bookmark"></i> ${isSaved ? 'Tersimpan' : 'Simpan'}
@@ -3458,27 +3475,58 @@
             window.setChannel('Semua');
         };
 
+        function paintLikeIconOnly(btn, isLiked, count, includeLabel = false) {
+            if (!btn) return;
+            btn.classList.toggle('active', isLiked);
+            btn.classList.toggle('is-liked', isLiked);
+            btn.setAttribute('aria-pressed', isLiked ? 'true' : 'false');
+            btn.style.background = 'transparent';
+            btn.style.backgroundColor = 'transparent';
+            btn.style.border = 'none';
+            btn.style.boxShadow = 'none';
+
+            const icon = btn.querySelector('i');
+            if (icon) {
+                icon.classList.remove('far', 'fas');
+                icon.classList.add(isLiked ? 'fas' : 'far', 'fa-heart');
+                icon.style.color = isLiked ? '#2563eb' : '';
+            }
+
+            const textNodes = Array.from(btn.childNodes).filter(n => n.nodeType === Node.TEXT_NODE);
+            const labelStr = includeLabel ? ` Suka (${count})` : ` ${count}`;
+            if (textNodes.length) {
+                textNodes[textNodes.length - 1].nodeValue = labelStr;
+            } else {
+                btn.insertAdjacentText('beforeend', labelStr);
+            }
+        }
+
         window.toggleLike = function(id) {
             const numId = Number(id);
             const p = posts.find(x => Number(x.id) === numId);
             if (!p) return;
 
             const currentLikes = Number.isFinite(Number(p.likes)) ? Number(p.likes) : 0;
-            if (liked.includes(numId)) {
-                liked = liked.filter(x => Number(x) !== numId);
-                p.likes = Math.max(0, currentLikes - 1);
-                window.showToast('Suka dibatalkan');
-            } else {
+            const willLike = !liked.includes(numId);
+
+            if (willLike) {
                 liked.push(numId);
                 p.likes = currentLikes + 1;
                 window.showToast('Artikel disukai');
+            } else {
+                liked = liked.filter(x => Number(x) !== numId);
+                p.likes = Math.max(0, currentLikes - 1);
+                window.showToast('Suka dibatalkan');
             }
+
             saveState();
-            renderList();
+
+            document.querySelectorAll(`.like-btn[data-like-id="${numId}"]`).forEach(btn => {
+                const isArticleToolbar = Boolean(btn.closest('#pageActions'));
+                paintLikeIconOnly(btn, willLike, p.likes, isArticleToolbar);
+            });
+
             renderSidebar();
-            if (Number(activeArticleId) === numId) {
-                renderPageActions(p);
-            }
         };
 
         window.toggleSave = function(id) {
