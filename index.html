@@ -108,11 +108,11 @@
             vertical-align: middle;
         }
 
-        /* ==================== AVATAR PENULIS & KOMENTATOR ==================== */
+        /* ==================== AVATAR MELAYANG ==================== */
         .author-chip {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.52rem;
             line-height: 1.25;
         }
 
@@ -129,26 +129,41 @@
             font-weight: 700;
             color: #ffffff;
             background: var(--primary);
-            border: 1px solid rgba(15, 23, 42, 0.1);
+            border: 2px solid #ffffff;
+            box-shadow: 0 5px 12px rgba(15, 23, 42, 0.18), 0 1px 3px rgba(37, 99, 235, 0.22);
+            transform: translateY(-2px);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
             text-transform: uppercase;
+            position: relative;
+            z-index: 2;
+        }
+
+        .author-avatar:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 9px 18px rgba(15, 23, 42, 0.22), 0 2px 5px rgba(37, 99, 235, 0.28);
         }
 
         .author-avatar.lg {
-            width: 36px;
-            height: 36px;
-            font-size: 0.8rem;
+            width: 40px;
+            height: 40px;
+            font-size: 0.84rem;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.2), 0 2px 6px rgba(37, 99, 235, 0.25);
         }
 
         .author-avatar.md {
-            width: 32px;
-            height: 32px;
-            font-size: 0.74rem;
+            width: 34px;
+            height: 34px;
+            font-size: 0.76rem;
+            transform: translateY(-2px);
         }
 
         .author-avatar.sm {
             width: 20px;
             height: 20px;
-            font-size: 0.58rem;
+            font-size: 0.56rem;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 8px rgba(15, 23, 42, 0.16);
         }
 
         .author-avatar img {
@@ -166,7 +181,7 @@
             display: none;
         }
 
-        /* ==================== HEADER & NAVBAR ==================== */
+        /* ==================== HEADER & NAVBAR RAPI ==================== */
         .site-header {
             position: sticky;
             top: 0;
@@ -177,11 +192,11 @@
         }
 
         .header-row {
-            height: 70px;
+            height: 68px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 1.5rem;
+            gap: 1.25rem;
         }
 
         .brand {
@@ -189,13 +204,14 @@
             align-items: center;
             gap: 0.55rem;
             font-weight: 800;
-            font-size: 1.12rem;
+            font-size: 1.08rem;
             letter-spacing: -0.02em;
             cursor: pointer;
             background: none;
             border: none;
             color: var(--ink);
             flex-shrink: 0;
+            min-width: 0;
         }
 
         .brand img {
@@ -203,33 +219,37 @@
             height: 32px;
             border-radius: 50%;
             object-fit: cover;
-            border: 1px solid var(--line);
+            border: 2px solid #ffffff;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
+            flex-shrink: 0;
         }
 
         .brand-domain {
             font-weight: 600;
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             color: var(--primary);
             background: var(--primary-soft);
-            padding: 0.16rem 0.52rem;
+            padding: 0.18rem 0.55rem;
             border-radius: 999px;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .nav-list {
             display: flex;
             align-items: center;
-            gap: 1.5rem;
+            gap: 1.35rem;
             list-style: none;
         }
 
         .nav-item-btn {
             background: none;
             border: none;
-            font-size: 0.87rem;
+            font-size: 0.86rem;
             font-weight: 600;
             color: var(--ink-secondary);
             cursor: pointer;
-            padding: 0.45rem 0;
+            padding: 0.4rem 0;
             border-bottom: 2px solid transparent;
             transition: color 0.18s, border-color 0.18s;
             white-space: nowrap;
@@ -244,7 +264,7 @@
         .header-cta {
             display: flex;
             align-items: center;
-            gap: 0.55rem;
+            gap: 0.5rem;
             flex-shrink: 0;
         }
 
@@ -253,9 +273,9 @@
             align-items: center;
             justify-content: center;
             gap: 0.42rem;
-            padding: 0.52rem 0.92rem;
+            padding: 0.5rem 0.9rem;
             border-radius: var(--radius-sm);
-            font-size: 0.83rem;
+            font-size: 0.82rem;
             font-weight: 600;
             cursor: pointer;
             border: 1px solid transparent;
@@ -286,17 +306,23 @@
         }
 
         .btn-sm {
-            padding: 0.42rem 0.76rem;
+            padding: 0.42rem 0.78rem;
             font-size: 0.8rem;
         }
 
         .menu-toggle {
             display: none;
             background: none;
-            border: none;
-            font-size: 1.25rem;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-sm);
+            width: 38px;
+            height: 38px;
+            font-size: 1.05rem;
             color: var(--ink);
             cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
 
         /* ==================== MOBILE DRAWER ==================== */
@@ -512,19 +538,6 @@
             font-weight: 600;
         }
 
-        .png-badge {
-            font-size: 0.7rem;
-            font-weight: 700;
-            color: var(--primary);
-            background: var(--primary-soft);
-            border: 1px solid #bfdbfe;
-            padding: 0.05rem 0.42rem;
-            border-radius: 4px;
-            display: inline-flex;
-            align-items: center;
-            line-height: 1.25;
-        }
-
         .lead-title {
             font-size: 1.72rem;
             font-weight: 800;
@@ -695,8 +708,8 @@
         .article-author-bar {
             display: flex;
             align-items: center;
-            gap: 0.7rem;
-            padding: 0.8rem 0;
+            gap: 0.75rem;
+            padding: 0.85rem 0;
             border-top: 1px solid var(--line-soft);
             border-bottom: 1px solid var(--line-soft);
             margin-bottom: 1.65rem;
@@ -806,7 +819,7 @@
             color: var(--primary);
         }
 
-        /* ==================== KOMENTAR BERBENTUK PROFIL ==================== */
+        /* ==================== KOMENTAR PROFIL TANPA INPUT NAMA ==================== */
         .comment-area {
             margin-top: 2.25rem;
             padding-top: 1.75rem;
@@ -817,7 +830,7 @@
             background: var(--canvas-subtle);
             border: 1px solid var(--line);
             border-radius: var(--radius);
-            padding: 1rem 1.1rem;
+            padding: 1.1rem 1.15rem;
             margin-bottom: 1.25rem;
         }
 
@@ -835,22 +848,28 @@
             color: var(--ink-muted);
         }
 
+        .comment-compose-row {
+            display: flex;
+            gap: 0.6rem;
+            align-items: center;
+        }
+
         .comment-row {
-            padding: 0.9rem 0;
+            padding: 0.95rem 0;
             border-bottom: 1px solid var(--line-soft);
         }
 
         .comment-row-top {
             display: flex;
             align-items: center;
-            gap: 0.55rem;
+            gap: 0.6rem;
             margin-bottom: 0.35rem;
         }
 
         .comment-row-text {
             font-size: 0.9rem;
             color: var(--ink-secondary);
-            padding-left: 2.3rem;
+            padding-left: 2.5rem;
         }
 
         /* ==================== MODAL TULIS ARTIKEL ==================== */
@@ -1086,7 +1105,11 @@
                 display: none;
             }
             .menu-toggle {
-                display: block;
+                display: inline-flex;
+            }
+            .brand-domain {
+                font-size: 0.7rem;
+                padding: 0.14rem 0.45rem;
             }
             .news-mast h1,
             .article-page-title {
@@ -1231,14 +1254,13 @@
                     <div id="pageAuthorAvatar" class="author-avatar lg"></div>
                     <div class="article-author-meta">
                         <span class="name-with-badge">
-                            <span id="pageAuthor" style="font-weight:700; font-size:0.9rem; color:var(--ink);"></span>
+                            <span id="pageAuthor" style="font-weight:700; font-size:0.92rem; color:var(--ink);"></span>
                             <span id="pageAuthorBadge" class="name-with-badge"></span>
                         </span>
                         <div class="article-author-sub">
                             <span id="pageDate"></span>
                             <span>|</span>
                             <span id="pageRead"></span>
-                            <span id="pagePngStatus"></span>
                         </div>
                     </div>
                 </div>
@@ -1258,7 +1280,7 @@
                 </div>
 
                 <div class="meta-url-box">
-                    <strong>Tautan &amp; Pratinjau Bagikan (OG):</strong> <span id="pageCanonicalText"></span>
+                    <strong>Tautan Bagikan:</strong> <span id="pageCanonicalText"></span>
                 </div>
             </article>
 
@@ -1270,27 +1292,18 @@
                             <span id="commentFormAvatar" class="author-avatar md"></span>
                             <div>
                                 <div class="name-with-badge">
-                                    <span id="commentFormDisplayName" style="font-size:0.86rem; font-weight:700; color:var(--ink);">Pengunjung</span>
+                                    <span id="commentFormDisplayName" style="font-size:0.88rem; font-weight:700; color:var(--ink);">Pengunjung</span>
                                     <span id="commentFormBadge" class="name-with-badge"></span>
                                 </div>
-                                <div id="commentFormSub" class="comment-profile-sub">Otomatis dari profil akun Sitenexs</div>
+                                <div id="commentFormSub" class="comment-profile-sub">Profil akun Sitenexs</div>
                             </div>
                         </div>
                         <a href="https://sitenexs.com/profile/" id="commentProfileLink" class="btn btn-ghost btn-sm">Profil</a>
                     </div>
 
-                    <div class="field-grid" style="margin-bottom:0.75rem;">
-                        <div>
-                            <label for="commentAuthor" style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:0.3rem; color:var(--ink-secondary);">Nama Profil</label>
-                            <input type="text" id="commentAuthor" required class="input-ctrl" placeholder="Nama profil Anda">
-                        </div>
-                        <div>
-                            <label for="commentInput" style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:0.3rem; color:var(--ink-secondary);">Isi Komentar</label>
-                            <div style="display:flex; gap:0.5rem;">
-                                <input type="text" id="commentInput" required class="input-ctrl" placeholder="Tulis komentar...">
-                                <button type="submit" class="btn btn-primary btn-sm">Kirim</button>
-                            </div>
-                        </div>
+                    <div class="comment-compose-row">
+                        <input type="text" id="commentInput" required class="input-ctrl" placeholder="Tulis komentar...">
+                        <button type="submit" class="btn btn-primary btn-sm">Kirim</button>
                     </div>
                 </form>
                 <div id="pageComments"></div>
@@ -1376,7 +1389,7 @@
                 </div>
 
                 <div class="field">
-                    <label for="writeImageFile">Upload Gambar Sampul (Otomatis Jadi .PNG Ringan untuk OG Setelah 1 Menit)</label>
+                    <label for="writeImageFile">Upload Gambar Sampul</label>
                     <div class="file-upload-box">
                         <div class="file-upload-info">
                             <i class="fas fa-image" style="color:var(--primary);"></i>
@@ -1426,6 +1439,8 @@
         const PNG_DELAY_MS = 60 * 1000;
         const OG_WIDTH = 1200;
         const OG_HEIGHT = 630;
+        const DEFAULT_VERIFIED_BADGE = 'https://sitenexs.com/assets/logo/verified.png';
+        const DEFAULT_PRO_BADGE = 'https://sitenexs.com/assets/logo/lencana.png';
 
         const firebaseConfig = {
             apiKey: 'AIzaSyDuN4zlRaSnmcUSuXE_E84IE7d3Mz8E-N4',
@@ -1464,40 +1479,38 @@
             return `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(uid)}/profile-photo`;
         }
 
-        function getBadgeHtml(account) {
-            if (!account) return '';
-            let html = '';
-            if (account.isVerified) {
-                html += `<img src="https://sitenexs.com/assets/logo/verified.png" class="verified-icon" alt="Verified" title="Akun Terverifikasi">`;
+        function getBadgeHtml(account, fallbackVerified = true) {
+            if (account) {
+                let html = '';
+                if (account.isVerified) {
+                    html += `<img src="${DEFAULT_VERIFIED_BADGE}" class="verified-icon" alt="Verified" title="Akun Terverifikasi">`;
+                }
+                if (account.isPro) {
+                    html += `<img src="${DEFAULT_PRO_BADGE}" class="verified-icon" alt="Pro" title="Lencana Pro">`;
+                }
+                if (html) return html;
             }
-            if (account.isPro) {
-                html += `<img src="https://sitenexs.com/assets/logo/lencana.png" class="verified-icon" alt="Pro" title="Lencana Pro">`;
-            }
-            return html;
+            return fallbackVerified
+                ? `<img src="${DEFAULT_VERIFIED_BADGE}" class="verified-icon" alt="Verified" title="Terverifikasi">`
+                : '';
         }
 
         function syncCommentProfileForm() {
-            const commentAuthorInput = document.getElementById('commentAuthor');
             const displayNameEl = document.getElementById('commentFormDisplayName');
             const badgeEl = document.getElementById('commentFormBadge');
             const subEl = document.getElementById('commentFormSub');
             const profileLinkEl = document.getElementById('commentProfileLink');
             const avatarEl = document.getElementById('commentFormAvatar');
 
-            const currentName = (activeAccount && activeAccount.name)
-                ? activeAccount.name
-                : (commentAuthorInput?.value.trim() || 'Pengunjung');
+            const currentName = (activeAccount && activeAccount.name) ? activeAccount.name : 'Pengunjung';
             const currentAvatar = (activeAccount && activeAccount.avatarUrl) ? activeAccount.avatarUrl : '';
 
-            if (commentAuthorInput && activeAccount && activeAccount.name) {
-                commentAuthorInput.value = activeAccount.name;
-            }
             if (displayNameEl) displayNameEl.textContent = currentName;
-            if (badgeEl) badgeEl.innerHTML = getBadgeHtml(activeAccount);
+            if (badgeEl) badgeEl.innerHTML = activeAccount ? getBadgeHtml(activeAccount, false) : '';
             if (subEl) {
                 subEl.textContent = activeAccount && activeAccount.name
                     ? `${activeAccount.businessName || 'Profil Sitenexs'} | Terhubung ke /profile`
-                    : 'Isi nama profil atau masuk akun /profile';
+                    : 'Masuk akun /profile untuk memakai foto & nama profil';
             }
             if (profileLinkEl) {
                 profileLinkEl.href = activeAccount?.uid ? buildProfileUrl(activeAccount.uid) : getSignInRedirectUrl();
@@ -1518,7 +1531,7 @@
             if (activeAccount && activeAccount.name) {
                 const pUrl = buildProfileUrl(activeAccount.uid);
                 profileBtn.href = pUrl;
-                profileBtn.innerHTML = `<span class="author-chip">${window.renderAvatarHtml(activeAccount.name, activeAccount.avatarUrl, 'sm')} <span class="name-with-badge"><span>${activeAccount.name}</span> ${getBadgeHtml(activeAccount)}</span></span>`;
+                profileBtn.innerHTML = `<span class="author-chip">${window.renderAvatarHtml(activeAccount.name, activeAccount.avatarUrl, 'sm')} <span class="name-with-badge"><span>${activeAccount.name}</span> ${getBadgeHtml(activeAccount, false)}</span></span>`;
 
                 authActionBtn.href = '#logout';
                 authActionBtn.innerHTML = `<i class="fas fa-sign-out-alt"></i> <span>Keluar</span>`;
@@ -1559,6 +1572,12 @@
             }
 
             syncCommentProfileForm();
+            renderLead();
+            renderList();
+            if (activeArticleId) {
+                const currentPost = posts.find(x => x.id === activeArticleId);
+                if (currentPost) renderArticlePage(currentPost.id, false);
+            }
         }
 
         async function handleBlogLogout() {
@@ -1648,10 +1667,6 @@
             hydrateAccountFromUid(uidFromQuery, null);
         }
 
-        document.getElementById('commentAuthor')?.addEventListener('input', () => {
-            syncCommentProfileForm();
-        });
-
         window.getActiveWriterAccount = function() {
             return activeAccount;
         };
@@ -1689,7 +1704,6 @@
                         ctx.fillStyle = '#f8fafc';
                         ctx.fillRect(0, 0, OG_WIDTH, OG_HEIGHT);
 
-                        // Skala proporsional agar seluruh ukuran foto mudah dibaca & tidak terpotong kasar
                         const scale = Math.min(OG_WIDTH / natW, OG_HEIGHT / natH);
                         const drawW = Math.max(1, Math.round(natW * scale));
                         const drawH = Math.max(1, Math.round(natH * scale));
@@ -1742,11 +1756,7 @@
                     if (activePost) {
                         updateSeoMeta(activePost);
                         const pageImgEl = document.getElementById('pageImg');
-                        const pngBadgeEl = document.getElementById('pagePngStatus');
                         if (pageImgEl && activePost.image) pageImgEl.src = activePost.image;
-                        if (pngBadgeEl && activePost.isPngConverted) {
-                            pngBadgeEl.innerHTML = `| <span class="png-badge">PNG OG Ringan</span>`;
-                        }
                     }
                 }
             }
@@ -1809,7 +1819,7 @@
             const reader = new FileReader();
             reader.onload = (e) => {
                 uploadedCoverDataUrl = String(e.target?.result || '');
-                document.getElementById('writeImageFileName').textContent = `${file.name} - jadi .PNG OG 1 menit setelah terbit`;
+                document.getElementById('writeImageFileName').textContent = file.name;
                 document.getElementById('clearUploadedImageBtn').classList.remove('hidden');
                 const previewImg = document.getElementById('writeImagePreviewImg');
                 const previewWrap = document.getElementById('writeImagePreviewWrap');
@@ -1860,8 +1870,8 @@
                 slug: "peluncuran-blog-sitenexs-com-berita-acara-informasi-tulisan-pengguna",
                 title: "Peluncuran blog.sitenexs.com untuk Berita, Acara, Informasi & Tulisan Pengguna",
                 category: "#Berita",
-                summary: "Halaman blog.sitenexs.com kini hadir dengan tata letak terstruktur, rubrik kategori, serta konversi gambar otomatis ke format PNG ringan untuk OG.",
-                content: "Portal blog.sitenexs.com disiapkan untuk menyatukan informasi perkembangan Sitenexs, jadwal kegiatan, serta tulisan dari para pengguna dalam satu aliran artikel yang mudah dibaca.\n\nSetiap artikel dibuka pada halaman tersendiri agar pembaca dapat fokus pada isi tulisan, menyukai atau menyimpan artikel, serta berdiskusi melalui kolom komentar berbasis profil.\n\nGambar yang diunggah akan otomatis dikonversi menjadi format PNG berukuran ringan setelah satu menit agar mudah dibaca pratinjau WhatsApp, Instagram, maupun X/Twitter.",
+                summary: "Halaman blog.sitenexs.com kini hadir dengan tata letak terstruktur, rubrik kategori, serta gambar yang siap dibagikan ke media sosial.",
+                content: "Portal blog.sitenexs.com disiapkan untuk menyatukan informasi perkembangan Sitenexs, jadwal kegiatan, serta tulisan dari para pengguna dalam satu aliran artikel yang mudah dibaca.\n\nSetiap artikel dibuka pada halaman tersendiri agar pembaca dapat fokus pada isi tulisan, menyukai atau menyimpan artikel, serta berdiskusi melalui kolom komentar berbasis profil.\n\nBagikan tautan artikel langsung ke WhatsApp, Instagram, maupun X/Twitter dengan ringkasan dan gambar sampul yang rapi.",
                 author: "Sitenexs",
                 authorUid: "",
                 authorAvatar: "https://sitenexs.com/assets/logo/logo.png",
@@ -1972,6 +1982,13 @@
 
         function getArticleUrl(post) {
             return `${SITE_ORIGIN}/#artikel-${post.id}-${post.slug}`;
+        }
+
+        function getAuthorBadgeForPost(post) {
+            if (post.authorUid && activeAccount && activeAccount.uid === post.authorUid) {
+                return getBadgeHtml(activeAccount, true);
+            }
+            return getBadgeHtml(null, true);
         }
 
         function updateSeoMeta(post) {
@@ -2123,12 +2140,9 @@
             avatarContainer.outerHTML = window.renderAvatarHtml(p.author, p.authorAvatar, 'lg').replace('<span class="author-avatar', '<span id="pageAuthorAvatar" class="author-avatar');
 
             document.getElementById('pageAuthor').textContent = p.author;
-            document.getElementById('pageAuthorBadge').innerHTML = p.authorUid && activeAccount && activeAccount.uid === p.authorUid ? getBadgeHtml(activeAccount) : '';
+            document.getElementById('pageAuthorBadge').innerHTML = getAuthorBadgeForPost(p);
             document.getElementById('pageDate').textContent = p.date;
             document.getElementById('pageRead').textContent = p.readTime;
-            document.getElementById('pagePngStatus').innerHTML = p.isPngConverted
-                ? `| <span class="png-badge">PNG OG Ringan</span>`
-                : (p.image ? `| <span>Konversi PNG 1 menit</span>` : '');
             document.getElementById('pageCanonicalText').textContent = getArticleUrl(p);
 
             const imgEl = document.getElementById('pageImg');
@@ -2181,7 +2195,7 @@
             document.getElementById('pageComments').innerHTML = list.length
                 ? list.map(c => {
                     const cAvatar = c.avatar || (c.uid ? getSupabaseAvatarUrl(c.uid) : '');
-                    const cBadge = c.uid && activeAccount && activeAccount.uid === c.uid ? getBadgeHtml(activeAccount) : '';
+                    const cBadge = c.uid && activeAccount && activeAccount.uid === c.uid ? getBadgeHtml(activeAccount, false) : '';
                     return `
                         <div class="comment-row">
                             <div class="comment-row-top">
@@ -2207,7 +2221,7 @@
                         <span>| ${item.date}</span>
                         <span class="author-chip">
                             ${window.renderAvatarHtml(item.author, item.authorAvatar, 'sm')}
-                            <span>${item.author}</span>
+                            <span class="name-with-badge"><span>${item.author}</span> ${getAuthorBadgeForPost(item)}</span>
                         </span>
                     </div>
                     <div class="related-title">${item.title}</div>
@@ -2218,8 +2232,8 @@
         function renderLead() {
             const box = document.getElementById('leadContainer');
             const lead = posts.find(p => p.featured) || posts[0];
-            if (channel !== 'Semua' || query.trim() !== '' || !lead) {
-                box.innerHTML = '';
+            if (!box || channel !== 'Semua' || query.trim() !== '' || !lead) {
+                if (box) box.innerHTML = '';
                 return;
             }
             const activeImg = getEffectivePostImage(lead);
@@ -2234,14 +2248,13 @@
                             ${lead.isUser ? `<span class="user-tag">| Tulisan User</span>` : ''}
                             <span>| ${lead.date}</span>
                             <span>| ${lead.readTime}</span>
-                            ${lead.isPngConverted ? `<span class="png-badge">PNG</span>` : ''}
                         </div>
                         <h2 class="lead-title">${lead.title}</h2>
                         <p class="lead-excerpt">${lead.summary}</p>
                         <div class="post-foot">
                             <span class="author-chip">
                                 ${window.renderAvatarHtml(lead.author, lead.authorAvatar)}
-                                <span class="post-author">${lead.author}</span>
+                                <span class="name-with-badge"><span class="post-author">${lead.author}</span> ${getAuthorBadgeForPost(lead)}</span>
                             </span>
                             <span style="color:var(--primary); font-weight:600;">Buka halaman artikel -></span>
                         </div>
@@ -2254,6 +2267,7 @@
             const box = document.getElementById('listContainer');
             const empty = document.getElementById('emptyState');
             const counter = document.getElementById('resultCounter');
+            if (!box || !empty || !counter) return;
 
             let items = posts.filter(p => {
                 const tagClean = String(p.category || '').replace(/^#/, '').toLowerCase();
@@ -2291,14 +2305,13 @@
                                 <span class="cat-tag ${catClass(p.category)}">${formatHashtagCategory(p.category)}</span>
                                 ${p.isUser ? `<span class="user-tag">| User</span>` : ''}
                                 <span>| ${p.date}</span>
-                                ${p.isPngConverted ? `<span class="png-badge">PNG</span>` : ''}
                             </div>
                             <h3 class="post-row-title">${p.title}</h3>
                             <p class="post-row-excerpt">${p.summary}</p>
                             <div class="post-foot">
                                 <span class="author-chip">
                                     ${window.renderAvatarHtml(p.author, p.authorAvatar)}
-                                    <span class="post-author">${p.author}</span>
+                                    <span class="name-with-badge"><span class="post-author">${p.author}</span> ${getAuthorBadgeForPost(p)}</span>
                                 </span>
                                 <div class="post-actions" onclick="event.stopPropagation()">
                                     <button onclick="toggleLike(${p.id})" class="action-link ${isLiked ? 'active' : ''}">
@@ -2378,11 +2391,9 @@
             e.preventDefault();
             const p = posts.find(x => x.id === activeArticleId);
             if (!p) return;
-            const name = (activeAccount && activeAccount.name)
-                ? activeAccount.name
-                : document.getElementById('commentAuthor').value.trim();
+            const name = (activeAccount && activeAccount.name) ? activeAccount.name : 'Pengunjung';
             const text = document.getElementById('commentInput').value.trim();
-            if (!name || !text) return;
+            if (!text) return;
 
             p.comments = p.comments || [];
             p.comments.unshift({
@@ -2421,7 +2432,7 @@
             document.getElementById('writeAuthor').value = acc.name;
             document.getElementById('writeIdentityName').textContent = acc.name;
             document.getElementById('writeIdentityBusiness').textContent = acc.businessName || 'Akun Sitenexs';
-            document.getElementById('writeIdentityBadge').innerHTML = getBadgeHtml(acc);
+            document.getElementById('writeIdentityBadge').innerHTML = getBadgeHtml(acc, false);
 
             const avatarEl = document.getElementById('writeIdentityAvatar');
             avatarEl.outerHTML = window.renderAvatarHtml(acc.name, acc.avatarUrl, 'lg').replace('<span class="author-avatar', '<span id="writeIdentityAvatar" class="author-avatar');
@@ -2499,7 +2510,7 @@
             window.toggleEventInputs('');
             window.closeWrite();
             window.resetView();
-            window.showToast(image ? 'Artikel terbit - gambar jadi .PNG ringan dalam 1 menit' : 'Artikel diterbitkan');
+            window.showToast('Artikel diterbitkan');
             window.openArticlePage(newId);
         };
 
