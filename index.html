@@ -512,6 +512,125 @@
             border-color: #cbd5e1;
         }
 
+        /* ==================== SHARE MODAL ==================== */
+        .share-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(3px);
+            z-index: 350;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .share-backdrop.open {
+            display: flex;
+        }
+
+        .share-modal {
+            width: 100%;
+            max-width: 420px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.16);
+            overflow: hidden;
+            animation: sharePop 0.16s ease-out;
+        }
+
+        @keyframes sharePop {
+            from { opacity: 0; transform: translateY(8px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .share-modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.95rem 1.15rem;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .share-modal-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        .share-modal-body {
+            padding: 1.1rem 1.15rem;
+        }
+
+        .share-preview-box {
+            background: var(--canvas-subtle);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-sm);
+            padding: 0.7rem 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .share-preview-title {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.2rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .share-preview-url {
+            font-size: 0.74rem;
+            color: var(--ink-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .share-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.65rem;
+        }
+
+        .share-option-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.42rem;
+            padding: 0.8rem 0.5rem;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            color: var(--ink);
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .share-option-btn:hover {
+            border-color: #93c5fd;
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+        }
+
+        .share-option-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            color: #ffffff;
+            background: var(--primary);
+        }
+
         /* ==================== HALAMAN DAFTAR ARTIKEL (EDITORIAL FEED + SIDEBAR) ==================== */
         .news-mast {
             padding: 1.75rem 0 1.15rem 0;
@@ -738,11 +857,15 @@
             display: inline-flex;
             align-items: center;
             gap: 0.32rem;
+            padding: 0.15rem 0.25rem;
+            border-radius: 6px;
+            transition: color 0.15s ease, background-color 0.15s ease;
         }
 
         .action-link:hover,
         .action-link.active {
             color: var(--primary);
+            background: var(--primary-soft);
         }
 
         .post-list {
@@ -1607,6 +1730,9 @@
             .composer-section {
                 padding: 0.85rem;
             }
+            .share-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
     </style>
 </head>
@@ -1683,6 +1809,56 @@
             </a>
         </div>
     </aside>
+
+    <!-- MODAL BAGIKAN ARTIKEL -->
+    <div class="share-backdrop" id="shareBackdrop" onclick="closeShareModal(event)">
+        <div class="share-modal" onclick="event.stopPropagation()">
+            <div class="share-modal-head">
+                <span class="share-modal-title"><i class="fas fa-share-nodes" style="color:var(--primary); margin-right:0.35rem;"></i> Bagikan Artikel</span>
+                <button type="button" class="icon-close" onclick="closeShareModal()" aria-label="Tutup">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="share-modal-body">
+                <div class="share-preview-box">
+                    <div id="sharePreviewTitle" class="share-preview-title">Artikel Sitenexs</div>
+                    <div id="sharePreviewUrl" class="share-preview-url">https://blog.sitenexs.com/</div>
+                </div>
+
+                <div class="share-grid">
+                    <button type="button" class="share-option-btn" onclick="shareViaSystem()">
+                        <span class="share-option-icon" style="background:#2563eb;"><i class="fas fa-mobile-screen-button"></i></span>
+                        <span>Perangkat / BT</span>
+                    </button>
+
+                    <button type="button" class="share-option-btn" onclick="shareCopyLink()">
+                        <span class="share-option-icon" style="background:#0f172a;"><i class="fas fa-link"></i></span>
+                        <span>Salin Link</span>
+                    </button>
+
+                    <button type="button" class="share-option-btn" onclick="shareToWhatsApp()">
+                        <span class="share-option-icon" style="background:#16a34a;"><i class="fab fa-whatsapp"></i></span>
+                        <span>WhatsApp</span>
+                    </button>
+
+                    <button type="button" class="share-option-btn" onclick="shareToTelegram()">
+                        <span class="share-option-icon" style="background:#0284c7;"><i class="fab fa-telegram"></i></span>
+                        <span>Telegram</span>
+                    </button>
+
+                    <button type="button" class="share-option-btn" onclick="shareToFacebook()">
+                        <span class="share-option-icon" style="background:#1d4ed8;"><i class="fab fa-facebook-f"></i></span>
+                        <span>Facebook</span>
+                    </button>
+
+                    <button type="button" class="share-option-btn" onclick="shareToX()">
+                        <span class="share-option-icon" style="background:#1e293b;"><i class="fab fa-x-twitter"></i></span>
+                        <span>X / Twitter</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- HALAMAN 1: DAFTAR ARTIKEL -->
     <div id="homePage">
@@ -1799,8 +1975,10 @@
                 <div id="pageBody" class="article-page-body"></div>
 
                 <div class="article-page-toolbar">
-                    <div id="pageActions" style="display:flex; gap:1.1rem;"></div>
-                    <button onclick="sharePost()" class="action-link"><i class="fas fa-link"></i> Salin tautan artikel</button>
+                    <div id="pageActions" style="display:flex; gap:1.1rem; align-items:center;"></div>
+                    <button type="button" onclick="sharePost()" class="action-link">
+                        <i class="fas fa-share-nodes"></i> Bagikan artikel
+                    </button>
                 </div>
             </article>
 
@@ -2034,6 +2212,7 @@
         let activeAccount = null;
         let uploadedPhotos = [];
         let manualSummaryEdited = false;
+        let currentShareTarget = { title: '', url: '' };
 
         function escapeHtml(str) {
             return String(str || '')
@@ -2702,6 +2881,7 @@
         let posts = JSON.parse(localStorage.getItem('sitenexs_seo_posts') || 'null') || [...DEFAULT_POSTS];
         posts = posts.map(p => ({
             ...p,
+            id: Number(p.id),
             slug: p.slug || slugify(p.title),
             category: formatHashtagCategory(p.category),
             date: normalizeTimeSeparator(p.date),
@@ -2712,11 +2892,12 @@
             images: Array.isArray(p.images) ? p.images : [],
             imagePng: p.imagePng || '',
             isPngConverted: Boolean(p.isPngConverted),
-            pendingPngAt: Number(p.pendingPngAt || 0)
+            pendingPngAt: Number(p.pendingPngAt || 0),
+            likes: Number.isFinite(Number(p.likes)) ? Number(p.likes) : 0
         }));
 
-        let saved = JSON.parse(localStorage.getItem('sitenexs_seo_saved') || '[]');
-        let liked = JSON.parse(localStorage.getItem('sitenexs_seo_liked') || '[]');
+        let saved = (JSON.parse(localStorage.getItem('sitenexs_seo_saved') || '[]') || []).map(Number);
+        let liked = (JSON.parse(localStorage.getItem('sitenexs_seo_liked') || '[]') || []).map(Number);
 
         let channel = 'Semua';
         let query = '';
@@ -2747,6 +2928,7 @@
         }
 
         function getArticleUrl(post) {
+            if (!post) return window.location.href;
             return `${SITE_ORIGIN}/#artikel-${post.id}-${post.slug}`;
         }
 
@@ -2899,7 +3081,7 @@
         };
 
         window.openArticlePage = function(id) {
-            renderArticlePage(id, true);
+            renderArticlePage(Number(id), true);
         };
 
         function populateWritePageIdentity() {
@@ -2988,9 +3170,10 @@
         }
 
         function renderArticlePage(id, pushHash) {
-            const p = posts.find(x => x.id === id);
+            const numId = Number(id);
+            const p = posts.find(x => Number(x.id) === numId);
             if (!p) return;
-            activeArticleId = id;
+            activeArticleId = numId;
             isWritePageOpen = false;
 
             document.getElementById('homePage').classList.add('hidden');
@@ -2999,7 +3182,7 @@
             updateSeoMeta(p, 'article');
 
             if (pushHash) {
-                history.pushState(null, '', `#artikel-${id}-${p.slug}`);
+                history.pushState(null, '', `#artikel-${numId}-${p.slug}`);
             }
 
             const tagText = formatHashtagCategory(p.category);
@@ -3049,19 +3232,19 @@
             syncCommentProfileForm();
             renderPageActions(p);
             renderPageComments(p);
-            renderRelatedPosts(p.id);
+            renderRelatedPosts(numId);
             window.scrollTo({ top: 0, behavior: 'smooth' });
             setTimeout(updateReadingProgress, 60);
         }
 
         function renderPageActions(p) {
-            const isLiked = liked.includes(p.id);
-            const isSaved = saved.includes(p.id);
+            const isLiked = liked.includes(Number(p.id));
+            const isSaved = saved.includes(Number(p.id));
             document.getElementById('pageActions').innerHTML = `
-                <button onclick="toggleLike(${p.id})" class="action-link ${isLiked ? 'active' : ''}">
+                <button type="button" onclick="toggleLike(${p.id})" class="action-link ${isLiked ? 'active' : ''}">
                     <i class="${isLiked ? 'fas' : 'far'} fa-heart"></i> Suka (${p.likes})
                 </button>
-                <button onclick="toggleSave(${p.id})" class="action-link ${isSaved ? 'active' : ''}">
+                <button type="button" onclick="toggleSave(${p.id})" class="action-link ${isSaved ? 'active' : ''}">
                     <i class="${isSaved ? 'fas' : 'far'} fa-bookmark"></i> ${isSaved ? 'Tersimpan' : 'Simpan'}
                 </button>
             `;
@@ -3090,7 +3273,7 @@
         }
 
         function renderRelatedPosts(currentId) {
-            const others = posts.filter(x => x.id !== currentId).slice(0, 3);
+            const others = posts.filter(x => Number(x.id) !== Number(currentId)).slice(0, 3);
             document.getElementById('relatedPosts').innerHTML = others.map(item => `
                 <div class="related-item" onclick="openArticlePage(${item.id})">
                     <div class="post-meta" style="margin-bottom:0.25rem;">
@@ -3164,7 +3347,7 @@
             let items = posts.filter(p => {
                 const tagClean = String(p.category || '').replace(/^#/, '').toLowerCase();
                 const okCat = channel === 'Semua'
-                    || (channel === 'Tersimpan' ? saved.includes(p.id) : tagClean === channel.toLowerCase());
+                    || (channel === 'Tersimpan' ? saved.includes(Number(p.id)) : tagClean === channel.toLowerCase());
                 const q = query.toLowerCase().trim();
                 const okQ = !q || p.title.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q) || p.author.toLowerCase().includes(q) || String(p.category || '').toLowerCase().includes(q);
                 return okCat && okQ;
@@ -3184,8 +3367,8 @@
 
             empty.style.display = 'none';
             box.innerHTML = items.map(p => {
-                const isLiked = liked.includes(p.id);
-                const isSaved = saved.includes(p.id);
+                const isLiked = liked.includes(Number(p.id));
+                const isSaved = saved.includes(Number(p.id));
                 const activeImg = getEffectivePostImage(p);
                 return `
                     <article class="post-row" onclick="openArticlePage(${p.id})">
@@ -3203,11 +3386,14 @@
                                     ${renderClickableProfileChip(p.author, p.authorAvatar, p.authorUid || '', '', getAuthorBadgeForPost(p), 'post-author')}
                                 </span>
                                 <div class="post-actions" onclick="event.stopPropagation()">
-                                    <button onclick="toggleLike(${p.id})" class="action-link ${isLiked ? 'active' : ''}">
+                                    <button type="button" onclick="toggleLike(${p.id})" class="action-link ${isLiked ? 'active' : ''}">
                                         <i class="${isLiked ? 'fas' : 'far'} fa-heart"></i> ${p.likes}
                                     </button>
-                                    <button onclick="toggleSave(${p.id})" class="action-link ${isSaved ? 'active' : ''}">
+                                    <button type="button" onclick="toggleSave(${p.id})" class="action-link ${isSaved ? 'active' : ''}">
                                         <i class="${isSaved ? 'fas' : 'far'} fa-bookmark"></i> ${isSaved ? 'Tersimpan' : 'Simpan'}
+                                    </button>
+                                    <button type="button" onclick="sharePost(${p.id})" class="action-link" title="Bagikan">
+                                        <i class="fas fa-share-nodes"></i>
                                     </button>
                                 </div>
                             </div>
@@ -3251,40 +3437,143 @@
         };
 
         window.toggleLike = function(id) {
-            const p = posts.find(x => x.id === id);
+            const numId = Number(id);
+            const p = posts.find(x => Number(x.id) === numId);
             if (!p) return;
-            if (liked.includes(id)) {
-                liked = liked.filter(x => x !== id);
-                p.likes = Math.max(0, p.likes - 1);
+
+            const currentLikes = Number.isFinite(Number(p.likes)) ? Number(p.likes) : 0;
+            if (liked.includes(numId)) {
+                liked = liked.filter(x => Number(x) !== numId);
+                p.likes = Math.max(0, currentLikes - 1);
+                window.showToast('Suka dibatalkan');
             } else {
-                liked.push(id);
-                p.likes += 1;
+                liked.push(numId);
+                p.likes = currentLikes + 1;
+                window.showToast('Artikel disukai');
             }
             saveState();
             renderList();
             renderSidebar();
-            if (activeArticleId === id) renderPageActions(p);
+            if (Number(activeArticleId) === numId) {
+                renderPageActions(p);
+            }
         };
 
         window.toggleSave = function(id) {
-            if (saved.includes(id)) {
-                saved = saved.filter(x => x !== id);
+            const numId = Number(id);
+            if (saved.includes(numId)) {
+                saved = saved.filter(x => Number(x) !== numId);
                 window.showToast('Dihapus dari tersimpan');
             } else {
-                saved.push(id);
+                saved.push(numId);
                 window.showToast('Disimpan ke daftar bacaan');
             }
             saveState();
             renderList();
-            if (activeArticleId === id) {
-                const p = posts.find(x => x.id === id);
+            if (Number(activeArticleId) === numId) {
+                const p = posts.find(x => Number(x.id) === numId);
                 if (p) renderPageActions(p);
             }
         };
 
+        window.openShareModal = function(title, url) {
+            currentShareTarget = {
+                title: title || document.title,
+                url: url || window.location.href
+            };
+            document.getElementById('sharePreviewTitle').textContent = currentShareTarget.title;
+            document.getElementById('sharePreviewUrl').textContent = currentShareTarget.url;
+            document.getElementById('shareBackdrop').classList.add('open');
+        };
+
+        window.closeShareModal = function(e) {
+            if (e && e.target !== e.currentTarget) return;
+            document.getElementById('shareBackdrop').classList.remove('open');
+        };
+
+        window.shareViaSystem = async function() {
+            const { title, url } = currentShareTarget;
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title,
+                        text: title,
+                        url
+                    });
+                    window.showToast('Berhasil dibagikan');
+                    document.getElementById('shareBackdrop').classList.remove('open');
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+            window.showToast('Gunakan menu aplikasi atau salin link di bawah');
+        };
+
+        window.shareCopyLink = function() {
+            const url = currentShareTarget.url || window.location.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).catch(() => {});
+            } else {
+                const temp = document.createElement('input');
+                temp.value = url;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                temp.remove();
+            }
+            window.showToast('Tautan artikel disalin');
+            document.getElementById('shareBackdrop').classList.remove('open');
+        };
+
+        window.shareToWhatsApp = function() {
+            const text = encodeURIComponent(`${currentShareTarget.title}\n${currentShareTarget.url}`);
+            window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
+        };
+
+        window.shareToTelegram = function() {
+            const u = encodeURIComponent(currentShareTarget.url);
+            const t = encodeURIComponent(currentShareTarget.title);
+            window.open(`https://t.me/share/url?url=${u}&text=${t}`, '_blank', 'noopener,noreferrer');
+        };
+
+        window.shareToFacebook = function() {
+            const u = encodeURIComponent(currentShareTarget.url);
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${u}`, '_blank', 'noopener,noreferrer');
+        };
+
+        window.shareToX = function() {
+            const u = encodeURIComponent(currentShareTarget.url);
+            const t = encodeURIComponent(currentShareTarget.title);
+            window.open(`https://twitter.com/intent/tweet?url=${u}&text=${t}`, '_blank', 'noopener,noreferrer');
+        };
+
+        window.sharePost = async function(postId = null) {
+            const targetId = postId ? Number(postId) : Number(activeArticleId);
+            const p = posts.find(x => Number(x.id) === targetId);
+            const shareTitle = p ? p.title : document.title;
+            const shareUrl = p ? getArticleUrl(p) : window.location.href;
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: shareTitle,
+                        text: shareTitle,
+                        url: shareUrl
+                    });
+                    window.showToast('Berhasil dibagikan');
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+
+            window.openShareModal(shareTitle, shareUrl);
+        };
+
         window.addComment = function(e) {
             e.preventDefault();
-            const p = posts.find(x => x.id === activeArticleId);
+            const p = posts.find(x => Number(x.id) === Number(activeArticleId));
             if (!p) return;
             const name = (activeAccount && activeAccount.name) ? activeAccount.name : 'Pengunjung';
             const text = document.getElementById('commentInput').value.trim();
@@ -3307,13 +3596,6 @@
         window.confirmRSVP = function(btn) {
             btn.textContent = 'Tercatat Hadir';
             window.showToast('Kehadiran tercatat');
-        };
-
-        window.sharePost = function() {
-            const p = posts.find(x => x.id === activeArticleId);
-            const shareUrl = p ? getArticleUrl(p) : window.location.href;
-            navigator.clipboard?.writeText(shareUrl).catch(() => {});
-            window.showToast('Tautan artikel disalin');
         };
 
         window.toggleEventInputs = function(catVal) {
@@ -3397,6 +3679,12 @@
 
         window.addEventListener('hashchange', syncRouteFromHash);
         window.addEventListener('scroll', updateReadingProgress, { passive: true });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.getElementById('shareBackdrop').classList.remove('open');
+                window.toggleDrawer(false);
+            }
+        });
 
         document.addEventListener('DOMContentLoaded', () => {
             updateAuthUI();
