@@ -127,13 +127,6 @@
             border-bottom: 1px solid var(--line);
         }
 
-        .reading-progress-track {
-            position: absolute; left: 0; right: 0; bottom: -1px; height: 3px;
-            background: transparent; pointer-events: none; opacity: 0; transition: opacity 0.2s ease;
-        }
-        .reading-progress-track.active { opacity: 1; }
-        .reading-progress-bar { height: 100%; width: 0%; background: var(--primary); transition: width 0.08s linear; }
-
         .header-row { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 
         .brand {
@@ -322,46 +315,10 @@
 
         .empty-state { padding: 3rem 0; text-align: center; color: var(--ink-muted); display: none; }
 
-        .article-page { padding: 1.75rem 0 2.75rem 0; }
-        .article-page-inner { max-width: 68ch; margin: 0 auto; }
         .back-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; padding-bottom: 0.95rem; margin-bottom: 1.4rem; border-bottom: 1px solid var(--line); }
         .back-link { background: none; border: none; color: var(--ink-secondary); font-size: 0.84rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0; }
         .back-link:hover { color: var(--primary); }
         .back-bar-tags { display: inline-flex; align-items: center; gap: 0.35rem; }
-        .meta-pill-muted { font-size: 0.72rem; font-weight: 600; color: var(--ink-secondary); background: var(--canvas-subtle); border: 1px solid var(--line); padding: 0.14rem 0.48rem; border-radius: 6px; }
-
-        .article-page-title { font-size: 2rem; font-weight: 800; line-height: 1.24; letter-spacing: -0.025em; margin-bottom: 0.7rem; }
-        .article-page-summary { font-size: 1rem; color: var(--ink-secondary); margin-bottom: 1.15rem; }
-        .article-author-bar { display: flex; align-items: center; gap: 0.55rem; padding: 0.65rem 0; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); margin-bottom: 1.5rem; }
-        .article-author-meta { display: flex; flex-direction: column; gap: 0.08rem; }
-        .article-author-sub { font-size: 0.72rem; color: var(--ink-muted); display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
-
-        .article-page-cover { width: 100%; aspect-ratio: 16 / 9; max-height: 410px; object-fit: cover; border-radius: var(--radius); margin-bottom: 1.5rem; background: var(--line-soft); border: 1px solid var(--line); }
-        .inline-article-photo-wrap { margin: 1.65rem 0; text-align: center; }
-        .inline-article-photo-wrap img { width: 100%; max-height: 400px; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); background: var(--line-soft); }
-        .inline-article-photo-caption { margin-top: 0.45rem; font-size: 0.78rem; color: var(--ink-muted); }
-
-        .event-detail-bar { background: var(--canvas-subtle); border-left: 3px solid var(--primary); padding: 0.85rem 1.05rem; margin-bottom: 1.75rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.88rem; }
-        .article-page-body p { margin-bottom: 1.2rem; color: var(--ink); font-size: 1rem; line-height: 1.82; }
-        .article-page-toolbar { margin-top: 2rem; padding: 1.1rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
-
-        .related-section { margin-top: 2.25rem; }
-        .related-heading { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary-dark); margin-bottom: 0.85rem; padding-bottom: 0.45rem; border-bottom: 2px solid var(--primary-soft); }
-        .related-list { display: flex; flex-direction: column; gap: 0.7rem; }
-        .related-item { padding: 0.9rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); cursor: pointer; }
-        .related-item:hover { border-color: #93c5fd; background: var(--canvas-subtle); }
-        .related-title { font-size: 0.96rem; font-weight: 700; line-height: 1.4; color: var(--ink); margin-top: 0.3rem; }
-
-        .comment-area { margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
-        .comment-list { display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: 1.25rem; }
-        .comment-row { display: flex; align-items: flex-start; gap: 0.6rem; }
-        .comment-bubble-wrap { display: flex; flex-direction: column; gap: 0.26rem; max-width: calc(100% - 2.2rem); }
-        .comment-row-top { display: flex; align-items: center; gap: 0.4rem; }
-        .comment-bubble { display: inline-block; background: var(--canvas-subtle); border: 1px solid var(--line); border-radius: 0 12px 12px 12px; padding: 0.55rem 0.85rem; font-size: 0.86rem; color: var(--ink); line-height: 1.5; word-break: break-word; }
-        .comment-profile-form { background: var(--canvas-subtle); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.95rem 1.05rem; }
-        .comment-profile-header { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; margin-bottom: 0.7rem; flex-wrap: wrap; }
-        .comment-profile-sub { font-size: 0.7rem; color: var(--ink-muted); }
-        .comment-compose-row { display: flex; gap: 0.6rem; align-items: center; }
 
         .write-page { padding: 1.75rem 0 2.75rem 0; }
         .write-page-inner { max-width: 760px; margin: 0 auto; }
@@ -432,7 +389,7 @@
         }
         @media (max-width: 540px) {
             .brand-domain { display: none; }
-            .news-mast h1, .article-page-title, .write-page-title { font-size: 1.65rem; }
+            .news-mast h1, .write-page-title { font-size: 1.65rem; }
             .field-grid { grid-template-columns: 1fr; }
             .share-grid { grid-template-columns: repeat(2, 1fr); }
         }
@@ -479,10 +436,6 @@
                 </button>
                 <button class="menu-toggle" id="menuToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
             </div>
-        </div>
-
-        <div id="readingProgressTrack" class="reading-progress-track">
-            <div id="readingProgressBar" class="reading-progress-bar"></div>
         </div>
     </header>
 
@@ -627,90 +580,6 @@
             </div>
         </main>
     </div>
-
-    <main id="articlePage" class="article-page hidden">
-        <div class="container article-page-inner">
-            <div class="back-bar">
-                <button type="button" onclick="showHomePage(true)" class="back-link">
-                    <i class="fas fa-arrow-left"></i> <span>Kembali</span>
-                </button>
-                <div class="back-bar-tags">
-                    <span id="pageCategoryLabel" class="cat-tag"></span>
-                    <span id="pageUserBadge" class="meta-pill-muted hidden">Tulisan User</span>
-                </div>
-            </div>
-
-            <article>
-                <h1 id="pageTitle" class="article-page-title"></h1>
-                <p id="pageSummary" class="article-page-summary"></p>
-
-                <div class="article-author-bar">
-                    <a href="https://sitenexs.com/community/profile" id="pageAuthorProfileLink" class="profile-click-link" title="Buka Profil Komunitas">
-                        <div id="pageAuthorAvatar" class="author-avatar lg"></div>
-                        <div class="article-author-meta">
-                            <span class="name-with-badge">
-                                <span id="pageAuthor" class="profile-name-hover" style="font-weight:700; font-size:0.82rem; color:var(--ink);"></span>
-                                <span id="pageAuthorBadge" class="name-with-badge"></span>
-                            </span>
-                            <div class="article-author-sub">
-                                <span id="pageDate"></span>
-                                <span>-</span>
-                                <span id="pageRead"></span>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-
-                <img id="pageImg" src="" alt="" class="article-page-cover" onerror="this.style.display='none'">
-
-                <div id="pageEventBox" class="event-detail-bar hidden">
-                    <span id="pageEventText"></span>
-                    <button onclick="confirmRSVP(this)" class="btn btn-primary btn-sm">Konfirmasi Hadir</button>
-                </div>
-
-                <div id="pageBody" class="article-page-body"></div>
-
-                <div class="article-page-toolbar">
-                    <div id="pageActions" style="display:flex; gap:1.1rem; align-items:center;"></div>
-                    <button type="button" onclick="sharePost()" class="action-link">
-                        <i class="fas fa-share-nodes"></i> Bagikan artikel
-                    </button>
-                </div>
-            </article>
-
-            <section class="comment-area">
-                <h3 style="font-size:1rem; font-weight:700; margin-bottom:0.95rem;">Komentar (<span id="pageCommentCount">0</span>)</h3>
-
-                <div id="pageComments" class="comment-list"></div>
-
-                <form onsubmit="addComment(event)" class="comment-profile-form">
-                    <div class="comment-profile-header">
-                        <a href="https://sitenexs.com/community/profile" id="commentFormProfileLink" class="profile-click-link" title="Buka Profil Komunitas">
-                            <span id="commentFormAvatar" class="author-avatar md"></span>
-                            <div>
-                                <div class="name-with-badge">
-                                    <span id="commentFormDisplayName" class="profile-name-hover" style="font-size:0.78rem; font-weight:700; color:var(--ink);">Pengunjung</span>
-                                    <span id="commentFormBadge" class="name-with-badge"></span>
-                                </div>
-                                <div id="commentFormSub" class="comment-profile-sub">Profil komunitas Sitenexs</div>
-                            </div>
-                        </a>
-                        <a href="https://sitenexs.com/community/profile" id="commentProfileLink" class="btn btn-ghost btn-sm">Profil</a>
-                    </div>
-
-                    <div class="comment-compose-row">
-                        <input type="text" id="commentInput" required class="input-ctrl" placeholder="Tulis komentar...">
-                        <button type="submit" class="btn btn-primary btn-sm">Kirim</button>
-                    </div>
-                </form>
-            </section>
-
-            <section class="related-section">
-                <div class="related-heading">Artikel Lainnya</div>
-                <div id="relatedPosts" class="related-list"></div>
-            </section>
-        </div>
-    </main>
 
     <main id="writePage" class="write-page hidden">
         <div class="container write-page-inner">
@@ -874,11 +743,11 @@
         } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js';
 
         const SITE_ORIGIN = 'https://blog.sitenexs.com';
+        const ARTICLE_TEMPLATE_PATH = '/artikel-template.html';
         const SITENEXS_HOME_URL = 'https://sitenexs.com';
         const PROFILE_URL = 'https://sitenexs.com/community/profile';
         const SIGN_IN_URL = 'https://account.sitenexs.com/sign-in/';
-        // Ganti dengan URL API / Cloudflare Worker Anda (contoh: 'https://blog.sitenexs.com/api')
-        const API_BASE_URL = `${SITE_ORIGIN}/api`;
+        const API_BASE_URL = 'https://blog-sitenexs.sitenexs.workers.dev/api';
 
         const DEFAULT_VERIFIED_BADGE = 'https://sitenexs.com/assets/logo/verified.png';
         const DEFAULT_PRO_BADGE = 'https://sitenexs.com/assets/logo/lencana.png';
@@ -919,7 +788,6 @@
         let channel = 'Semua';
         let query = '';
         let sortBy = 'newest';
-        let activeArticleId = null;
         let isWritePageOpen = false;
 
         function getHeartSvg() {
@@ -1061,13 +929,8 @@
             return getBadgeHtml({ isVerified: post.authorVerified, isPro: post.authorPro }, false);
         }
 
-        function getArticlePath(post) {
-            return `/artikel/${post.id}-${post.slug}`;
-        }
-
-        function getArticleUrl(post) {
-            if (!post) return `${SITE_ORIGIN}/`;
-            return `${SITE_ORIGIN}${getArticlePath(post)}`;
+        function getArticleTemplateUrl(id) {
+            return `${SITE_ORIGIN}${ARTICLE_TEMPLATE_PATH}?id=${encodeURIComponent(Number(id))}`;
         }
 
         function saveLocalCache() {
@@ -1121,96 +984,6 @@
                     body: JSON.stringify({ liked: likedState, likes: likesCount, uid: activeAccount?.uid || '' })
                 });
             } catch (e) {}
-        }
-
-        async function persistCommentToApi(postId, commentObj) {
-            try {
-                await fetch(`${API_BASE_URL}/posts/${postId}/comments`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(commentObj)
-                });
-            } catch (e) {}
-        }
-
-        function updateSeoMeta(post, mode = 'home') {
-            const descEl = document.querySelector('meta[name="description"]');
-            const canonicalEl = document.getElementById('canonicalLink');
-            const ogTitleEl = document.getElementById('ogTitle');
-            const ogDescEl = document.getElementById('ogDesc');
-            const ogUrlEl = document.getElementById('ogUrl');
-            const ogImageEl = document.getElementById('ogImage');
-            const twTitleEl = document.getElementById('twitterTitle');
-            const twDescEl = document.getElementById('twitterDesc');
-            const twImageEl = document.getElementById('twitterImage');
-            const schemaEl = document.getElementById('jsonLdSchema');
-
-            if (post) {
-                const url = getArticleUrl(post);
-                const img = post.image || 'https://sitenexs.com/assets/logo/logo.png';
-                document.title = `${post.title} - blog.sitenexs.com`;
-                if (descEl) descEl.setAttribute('content', post.summary);
-                if (canonicalEl) canonicalEl.setAttribute('href', url);
-                if (ogTitleEl) ogTitleEl.setAttribute('content', post.title);
-                if (ogDescEl) ogDescEl.setAttribute('content', post.summary);
-                if (ogUrlEl) ogUrlEl.setAttribute('content', url);
-                if (ogImageEl) ogImageEl.setAttribute('content', img);
-                if (twTitleEl) twTitleEl.setAttribute('content', post.title);
-                if (twDescEl) twDescEl.setAttribute('content', post.summary);
-                if (twImageEl) twImageEl.setAttribute('content', img);
-                if (schemaEl) {
-                    schemaEl.textContent = JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "Article",
-                        "headline": post.title,
-                        "description": post.summary,
-                        "image": [img],
-                        "datePublished": post.isoDate,
-                        "author": { "@type": "Person", "name": post.author },
-                        "publisher": {
-                            "@type": "Organization",
-                            "name": "Sitenexs",
-                            "logo": { "@type": "ImageObject", "url": "https://sitenexs.com/assets/logo/logo.png" }
-                        },
-                        "mainEntityOfPage": url
-                    }, null, 2);
-                }
-            } else if (mode === 'write') {
-                document.title = 'Tulis Artikel Baru - blog.sitenexs.com';
-                if (canonicalEl) canonicalEl.setAttribute('href', `${SITE_ORIGIN}/tulis`);
-            } else {
-                document.title = 'Sitenexs Blog - Artikel, Berita, Acara & Informasi';
-                if (descEl) descEl.setAttribute('content', 'Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.');
-                if (canonicalEl) canonicalEl.setAttribute('href', `${SITE_ORIGIN}/`);
-                if (ogUrlEl) ogUrlEl.setAttribute('content', `${SITE_ORIGIN}/`);
-            }
-        }
-
-        function syncCommentProfileForm() {
-            const displayNameEl = document.getElementById('commentFormDisplayName');
-            const badgeEl = document.getElementById('commentFormBadge');
-            const subEl = document.getElementById('commentFormSub');
-            const profileLinkEl = document.getElementById('commentProfileLink');
-            const formProfileLinkEl = document.getElementById('commentFormProfileLink');
-            const avatarEl = document.getElementById('commentFormAvatar');
-
-            const currentName = (activeAccount && activeAccount.name) ? activeAccount.name : 'Pengunjung';
-            const currentAvatar = (activeAccount && activeAccount.avatarUrl) ? activeAccount.avatarUrl : '';
-            const profileHref = buildProfileUrl(activeAccount?.uid || '');
-
-            if (displayNameEl) displayNameEl.textContent = currentName;
-            if (badgeEl) badgeEl.innerHTML = activeAccount ? getBadgeHtml(activeAccount, false) : '';
-            if (subEl) {
-                subEl.textContent = activeAccount && activeAccount.name
-                    ? `${activeAccount.businessName || 'Profil Komunitas'} - /community/profile`
-                    : 'Klik untuk membuka profil komunitas Sitenexs';
-            }
-            if (profileLinkEl) profileLinkEl.href = profileHref;
-            if (formProfileLinkEl) formProfileLinkEl.href = profileHref;
-            if (avatarEl) {
-                avatarEl.outerHTML = window.renderAvatarHtml(currentName, currentAvatar, 'md')
-                    .replace('<span class="author-avatar', '<span id="commentFormAvatar" class="author-avatar');
-            }
         }
 
         function updateAuthUI() {
@@ -1267,15 +1040,10 @@
                 if (writeIdentityLink) writeIdentityLink.href = pUrl;
             }
 
-            syncCommentProfileForm();
             if (isWritePageOpen) populateWritePageIdentity();
             renderLead();
             renderList();
             renderSidebar();
-            if (activeArticleId) {
-                const currentPost = posts.find(x => Number(x.id) === Number(activeArticleId));
-                if (currentPost) renderArticlePage(currentPost.id, false);
-            }
         }
 
         async function handleBlogLogout() {
@@ -1522,20 +1290,6 @@
             </span>`;
         };
 
-        function updateReadingProgress() {
-            const track = document.getElementById('readingProgressTrack');
-            const bar = document.getElementById('readingProgressBar');
-            if (!track || !bar) return;
-            if (!activeArticleId) { track.classList.remove('active'); bar.style.width = '0%'; return; }
-            track.classList.add('active');
-            const articleEl = document.querySelector('#articlePage article');
-            if (!articleEl) return;
-            const rect = articleEl.getBoundingClientRect();
-            const totalHeight = Math.max(1, rect.height - window.innerHeight * 0.65);
-            const scrolled = Math.min(Math.max(-rect.top, 0), totalHeight);
-            bar.style.width = `${Math.round((scrolled / totalHeight) * 100)}%`;
-        }
-
         window.toggleDrawer = function(open) {
             document.getElementById('drawer').classList.toggle('open', open);
             document.getElementById('drawerBackdrop').classList.toggle('open', open);
@@ -1551,33 +1305,23 @@
 
         function syncRouteFromLocation() {
             const pathname = window.location.pathname || '/';
-            if (pathname === '/tulis' || pathname === '/tulis/') {
-                if (!activeAccount || !activeAccount.uid) {
-                    window.showHomePage(false);
-                    return;
-                }
-                window.openWritePage(false);
+            const articleMatch = pathname.match(/^\/artikel\/(\d+)(?:-[^/]+)?\/?$/);
+            if (articleMatch) {
+                window.location.replace(getArticleTemplateUrl(articleMatch[1]));
                 return;
             }
-            const match = pathname.match(/^\/artikel\/(\d+)(?:-[^/]+)?\/?$/);
-            if (match) {
-                const id = Number(match[1]);
-                if (posts.some(p => Number(p.id) === id)) {
-                    renderArticlePage(id, false);
-                    return;
+            if (pathname === '/tulis' || pathname === '/tulis/') {
+                if (activeAccount && activeAccount.uid) {
+                    window.openWritePage(false);
                 }
             }
-            window.showHomePage(false);
         }
 
         window.showHomePage = function(updatePath) {
-            activeArticleId = null;
             isWritePageOpen = false;
-            document.getElementById('articlePage').classList.add('hidden');
             document.getElementById('writePage').classList.add('hidden');
             document.getElementById('homePage').classList.remove('hidden');
-            updateSeoMeta(null, 'home');
-            updateReadingProgress();
+            document.title = 'Sitenexs Blog - Artikel, Berita, Acara & Informasi';
             if (updatePath && window.location.pathname !== '/') {
                 history.pushState(null, '', '/');
             }
@@ -1593,7 +1337,7 @@
         };
 
         window.openArticlePage = function(id) {
-            renderArticlePage(Number(id), true);
+            window.location.href = getArticleTemplateUrl(id);
         };
 
         function populateWritePageIdentity() {
@@ -1622,185 +1366,22 @@
                 return;
             }
 
-            activeArticleId = null;
             isWritePageOpen = true;
             manualSummaryEdited = false;
 
             document.getElementById('homePage').classList.add('hidden');
-            document.getElementById('articlePage').classList.add('hidden');
             document.getElementById('writePage').classList.remove('hidden');
 
             if (pushPath && window.location.pathname !== '/tulis') {
                 history.pushState(null, '', '/tulis');
             }
 
-            updateSeoMeta(null, 'write');
-            updateReadingProgress();
+            document.title = 'Tulis Artikel Baru - blog.sitenexs.com';
             window.switchComposerTab('write');
             populateWritePageIdentity();
             renderMultiPhotoGrid();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         };
-
-        function renderArticleBodyWithInlinePhotos(post) {
-            const gallery = Array.isArray(post.images) && post.images.length
-                ? post.images
-                : (post.image ? [post.image] : []);
-
-            const usedPhotoIndices = new Set();
-            const lines = String(post.content || '').split('\n').filter(Boolean);
-
-            const bodyHtml = lines.map(line => {
-                const trimmed = line.trim();
-                const markerMatch = trimmed.match(/^\[\[FOTO:(\d+)\]\]$/);
-                if (markerMatch) {
-                    const idx = Number(markerMatch[1]) - 1;
-                    const photoSrc = gallery[idx] || gallery[0] || '';
-                    if (photoSrc) {
-                        usedPhotoIndices.add(idx >= 0 && idx < gallery.length ? idx : 0);
-                        return `<div class="inline-article-photo-wrap">
-                            <img src="${escapeHtml(photoSrc)}" alt="Foto ${idx + 1} - ${escapeHtml(post.title)}" onerror="this.style.display='none'">
-                            <div class="inline-article-photo-caption">Foto ${idx + 1}</div>
-                        </div>`;
-                    }
-                    return '';
-                }
-                return `<p>${linkifyRichText(line)}</p>`;
-            }).join('');
-
-            const unplacedPhotosHtml = gallery
-                .map((src, i) => ({ src, i }))
-                .filter(({ i }) => i > 0 && !usedPhotoIndices.has(i))
-                .map(({ src, i }) => `
-                    <div class="inline-article-photo-wrap">
-                        <img src="${escapeHtml(src)}" alt="Foto ${i + 1} - ${escapeHtml(post.title)}" onerror="this.style.display='none'">
-                        <div class="inline-article-photo-caption">Foto ${i + 1}</div>
-                    </div>
-                `).join('');
-
-            return bodyHtml + unplacedPhotosHtml;
-        }
-
-        function renderArticlePage(id, pushPath) {
-            const numId = Number(id);
-            const p = posts.find(x => Number(x.id) === numId);
-            if (!p) return;
-            activeArticleId = numId;
-            isWritePageOpen = false;
-
-            document.getElementById('homePage').classList.add('hidden');
-            document.getElementById('writePage').classList.add('hidden');
-            document.getElementById('articlePage').classList.remove('hidden');
-            updateSeoMeta(p, 'article');
-
-            const targetPath = getArticlePath(p);
-            if (pushPath && window.location.pathname !== targetPath) {
-                history.pushState(null, '', targetPath);
-            }
-
-            const tagText = formatHashtagCategory(p.category);
-            const catEl = document.getElementById('pageCategoryLabel');
-            const userBadgeEl = document.getElementById('pageUserBadge');
-            catEl.className = `cat-tag ${catClass(tagText)}`;
-            catEl.textContent = tagText;
-            if (userBadgeEl) userBadgeEl.classList.toggle('hidden', !p.isUser);
-
-            document.getElementById('pageTitle').textContent = p.title;
-            document.getElementById('pageSummary').innerHTML = linkifyRichText(p.summary);
-
-            const authorLinkEl = document.getElementById('pageAuthorProfileLink');
-            if (authorLinkEl) authorLinkEl.href = buildProfileUrl(p.authorUid || '');
-
-            const avatarContainer = document.getElementById('pageAuthorAvatar');
-            avatarContainer.outerHTML = window.renderAvatarHtml(p.author, p.authorAvatar, 'lg').replace('<span class="author-avatar', '<span id="pageAuthorAvatar" class="author-avatar');
-
-            document.getElementById('pageAuthor').textContent = p.author;
-            document.getElementById('pageAuthorBadge').innerHTML = getAuthorBadgeForPost(p);
-            document.getElementById('pageDate').textContent = normalizeTimeSeparator(p.date);
-            document.getElementById('pageRead').textContent = p.readTime;
-
-            const imgEl = document.getElementById('pageImg');
-            if (p.image) {
-                imgEl.style.display = 'block';
-                imgEl.src = p.image;
-                imgEl.alt = p.title;
-            } else {
-                imgEl.style.display = 'none';
-            }
-
-            const evBox = document.getElementById('pageEventBox');
-            if (tagText.toLowerCase() === '#acara') {
-                evBox.classList.remove('hidden');
-                document.getElementById('pageEventText').innerHTML = linkifyRichText(`${normalizeTimeSeparator(p.eventDate || p.date)} - ${p.eventPlace || 'Online'}`);
-            } else {
-                evBox.classList.add('hidden');
-            }
-
-            document.getElementById('pageBody').innerHTML = renderArticleBodyWithInlinePhotos(p);
-
-            syncCommentProfileForm();
-            renderPageActions(p);
-            renderPageComments(p);
-            renderRelatedPosts(numId);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            setTimeout(updateReadingProgress, 60);
-        }
-
-        function renderPageActions(p) {
-            const isLiked = liked.includes(Number(p.id));
-            const isSaved = saved.includes(Number(p.id));
-            const count = parseInt(p.likes, 10) || 0;
-            document.getElementById('pageActions').innerHTML = `
-                <button type="button" data-like-id="${p.id}" aria-pressed="${isLiked ? 'true' : 'false'}" onclick="event.preventDefault(); event.stopPropagation(); toggleLike(${p.id})" class="action-link like-btn ${isLiked ? 'active is-liked' : ''}">
-                    ${getHeartSvg()}
-                    <span class="like-count-label">Suka (${count})</span>
-                </button>
-                <button type="button" onclick="event.preventDefault(); event.stopPropagation(); toggleSave(${p.id})" class="action-link ${isSaved ? 'active' : ''}">
-                    <i class="${isSaved ? 'fas' : 'far'} fa-bookmark"></i> ${isSaved ? 'Tersimpan' : 'Simpan'}
-                </button>
-            `;
-        }
-
-        function renderPageComments(p) {
-            const list = p.comments || [];
-            document.getElementById('pageCommentCount').textContent = list.length;
-            document.getElementById('pageComments').innerHTML = list.length
-                ? list.map(c => {
-                    const cAvatar = c.avatar || (c.uid ? getSupabaseAvatarUrl(c.uid) : '');
-                    const cBadge = c.uid && activeAccount && activeAccount.uid === c.uid ? getBadgeHtml(activeAccount, false) : '';
-                    return `
-                        <div class="comment-row">
-                            ${window.renderAvatarHtml(c.name, cAvatar, 'md')}
-                            <div class="comment-bubble-wrap">
-                                <div class="comment-row-top">
-                                    ${renderClickableProfileChip(c.name, '', c.uid || '', '', cBadge, 'post-author', false)}
-                                </div>
-                                <div class="comment-bubble">${linkifyRichText(c.text)}</div>
-                            </div>
-                        </div>
-                    `;
-                }).join('')
-                : `<p style="font-size:0.84rem; color:var(--ink-muted);">Belum ada komentar.</p>`;
-        }
-
-        function renderRelatedPosts(currentId) {
-            const others = posts.filter(x => Number(x.id) !== Number(currentId)).slice(0, 3);
-            const container = document.getElementById('relatedPosts');
-            if (!others.length) {
-                container.innerHTML = `<p style="font-size:0.84rem; color:var(--ink-muted);">Belum ada artikel lainnya.</p>`;
-                return;
-            }
-            container.innerHTML = others.map(item => `
-                <div class="related-item" onclick="openArticlePage(${item.id})">
-                    <div class="post-meta" style="margin-bottom:0.25rem;">
-                        <span class="cat-tag ${catClass(item.category)}">${escapeHtml(formatHashtagCategory(item.category))}</span>
-                        <span>- ${escapeHtml(normalizeTimeSeparator(item.date))}</span>
-                        <span>- ${escapeHtml(item.readTime)}</span>
-                    </div>
-                    <div class="related-title">${escapeHtml(item.title)}</div>
-                </div>
-            `).join('');
-        }
 
         function renderSidebar() {
             document.querySelectorAll('[data-topic]').forEach(btn => {
@@ -1935,7 +1516,7 @@
 
         window.handleSearch = function(val) {
             query = val;
-            if (activeArticleId || isWritePageOpen) { window.showHomePage(true); return; }
+            if (isWritePageOpen) { window.showHomePage(true); return; }
             renderLead();
             renderList();
         };
@@ -1951,14 +1532,13 @@
 
         function updateLikeButtonsDom(numId, isLiked, count) {
             document.querySelectorAll(`.like-btn[data-like-id="${numId}"]`).forEach(btn => {
-                const isArticleToolbar = Boolean(btn.closest('#pageActions'));
                 btn.classList.toggle('active', isLiked);
                 btn.classList.toggle('is-liked', isLiked);
                 btn.setAttribute('aria-pressed', isLiked ? 'true' : 'false');
                 const svg = btn.querySelector('.heart-svg');
                 if (svg) { svg.style.fill = isLiked ? '#2563eb' : 'none'; svg.style.stroke = isLiked ? '#2563eb' : 'currentColor'; }
                 const label = btn.querySelector('.like-count-label');
-                if (label) label.textContent = isArticleToolbar ? `Suka (${count})` : `${count}`;
+                if (label) label.textContent = `${count}`;
             });
         }
 
@@ -1998,10 +1578,6 @@
             }
             saveLocalCache();
             renderList();
-            if (Number(activeArticleId) === numId) {
-                const p = posts.find(x => Number(x.id) === numId);
-                if (p) renderPageActions(p);
-            }
         };
 
         window.openShareModal = function(title, url) {
@@ -2050,10 +1626,9 @@
         };
 
         window.sharePost = async function(postId = null) {
-            const targetId = postId ? Number(postId) : Number(activeArticleId);
-            const p = posts.find(x => Number(x.id) === targetId);
+            const p = postId ? posts.find(x => Number(x.id) === Number(postId)) : null;
             const shareTitle = p ? p.title : document.title;
-            const shareUrl = p ? getArticleUrl(p) : window.location.href;
+            const shareUrl = p ? getArticleTemplateUrl(p.id) : window.location.href;
 
             if (navigator.share) {
                 try {
@@ -2063,30 +1638,6 @@
                 } catch (err) { if (err && err.name === 'AbortError') return; }
             }
             window.openShareModal(shareTitle, shareUrl);
-        };
-
-        window.addComment = function(e) {
-            e.preventDefault();
-            const p = posts.find(x => Number(x.id) === Number(activeArticleId));
-            if (!p) return;
-            const name = (activeAccount && activeAccount.name) ? activeAccount.name : 'Pengunjung';
-            const text = document.getElementById('commentInput').value.trim();
-            if (!text) return;
-
-            const commentObj = { name, uid: activeAccount?.uid || '', avatar: activeAccount?.avatarUrl || '', text };
-            p.comments = p.comments || [];
-            p.comments.unshift(commentObj);
-            saveLocalCache();
-            document.getElementById('commentInput').value = '';
-            renderPageComments(p);
-            syncCommentProfileForm();
-            persistCommentToApi(p.id, commentObj);
-            window.showToast('Komentar ditambahkan');
-        };
-
-        window.confirmRSVP = function(btn) {
-            btn.textContent = 'Tercatat Hadir';
-            window.showToast('Kehadiran tercatat');
         };
 
         window.toggleEventInputs = function(catVal) {
@@ -2148,7 +1699,6 @@
             window.clearUploadedImage();
             manualSummaryEdited = false;
             window.toggleEventInputs('');
-            window.resetView();
             window.showToast('Artikel diterbitkan');
             window.openArticlePage(savedPost.id);
         };
@@ -2161,7 +1711,6 @@
         };
 
         window.addEventListener('popstate', syncRouteFromLocation);
-        window.addEventListener('scroll', updateReadingProgress, { passive: true });
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 document.getElementById('shareBackdrop').classList.remove('open');
