@@ -90,6 +90,40 @@
             display: none !important;
         }
 
+        /* ==================== TAUTAN TEKS & TOMBOL BUKA TAUTAN ==================== */
+        .sitenexs-text-link {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .sitenexs-text-link:hover {
+            color: var(--primary-dark);
+        }
+
+        .inline-open-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.18rem 0.58rem;
+            margin: 0 0.1rem;
+            border-radius: 6px;
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            border: 1px solid #bfdbfe;
+            font-size: 0.78rem;
+            font-weight: 700;
+            vertical-align: baseline;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .inline-open-link:hover {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
         /* ==================== NAMA & CENTANG BIRU SEJAJAR ==================== */
         .name-with-badge {
             display: inline-flex;
@@ -144,6 +178,7 @@
             font-weight: 700;
             color: #ffffff;
             background: var(--primary);
+            border: 1.5px solid #cbd5e1;
             text-transform: uppercase;
             position: relative;
         }
@@ -152,18 +187,21 @@
             width: 30px;
             height: 30px;
             font-size: 0.7rem;
+            border-width: 2px;
         }
 
         .author-avatar.md {
             width: 24px;
             height: 24px;
             font-size: 0.6rem;
+            border-width: 1.5px;
         }
 
         .author-avatar.sm {
             width: 16px;
             height: 16px;
             font-size: 0.48rem;
+            border-width: 1.5px;
         }
 
         .author-avatar .avatar-initials-text {
@@ -587,13 +625,13 @@
             margin-bottom: 0.5rem;
         }
 
-        .cat-tag {
+        /* Semua kategori dominan biru (tema Berita) */
+        .cat-tag,
+        .cat-tag.acara,
+        .cat-tag.informasi {
             font-weight: 700;
             color: var(--primary);
         }
-
-        .cat-tag.acara { color: #059669; }
-        .cat-tag.informasi { color: #0284c7; }
 
         .user-tag {
             color: var(--ink-secondary);
@@ -1429,7 +1467,7 @@
             <span>&copy; 2026 blog.sitenexs.com</span>
             <div style="display:flex; gap:1.25rem; align-items:center;">
                 <a href="https://sitenexs.com/community/profile" style="color:#cbd5e1;">Profil</a>
-                <a href="https://sitenexs.com" style="color:#cbd5e1;">sitenexs.com</a>
+                <a href="https://sitenexs.com" style="color:#cbd5e1;">Sitenexs</a>
             </div>
         </div>
     </footer>
@@ -1542,6 +1580,7 @@
         } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js';
 
         const SITE_ORIGIN = 'https://blog.sitenexs.com';
+        const SITENEXS_HOME_URL = 'https://sitenexs.com';
         const PROFILE_URL = 'https://sitenexs.com/community/profile';
         const SIGN_IN_URL = 'https://account.sitenexs.com/sign-in/';
         const PNG_DELAY_MS = 60 * 1000;
@@ -1572,6 +1611,30 @@
         let activeAccount = null;
         let uploadedCoverDataUrl = '';
         let manualSummaryEdited = false;
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // Mengubah https://... menjadi tombol "Buka tautan" dan teks sitenexs.com menjadi Sitenexs yang bisa diklik
+        function linkifyRichText(rawText) {
+            const safe = escapeHtml(rawText);
+            const tokenPattern = /(https:\/\/[^\s<]+|\b(?:blog\.)?sitenexs\.com\b)/gi;
+
+            return safe.replace(tokenPattern, (match) => {
+                if (/^https:\/\//i.test(match)) {
+                    const cleanUrl = match.replace(/[),.;!?]+$/, '');
+                    const trailing = match.slice(cleanUrl.length);
+                    return `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="inline-open-link" onclick="event.stopPropagation()"><i class="fas fa-arrow-up-right-from-square"></i> Buka tautan</a>${trailing}`;
+                }
+                const href = /^blog\./i.test(match) ? SITE_ORIGIN : SITENEXS_HOME_URL;
+                return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="sitenexs-text-link" onclick="event.stopPropagation()">Sitenexs</a>`;
+            });
+        }
 
         function getSignInRedirectUrl() {
             const returnUrl = encodeURIComponent(window.location.href);
@@ -1609,7 +1672,7 @@
             return `<a href="${targetUrl}" class="profile-click-link" onclick="event.stopPropagation()" title="Buka Profil Komunitas">
                 ${avatarEl}
                 <span class="name-with-badge">
-                    <span class="profile-name-hover ${extraNameClass}">${name}</span>
+                    <span class="profile-name-hover ${extraNameClass}">${escapeHtml(name)}</span>
                     ${badgeHtml ? `<span class="name-with-badge">${badgeHtml}</span>` : ''}
                 </span>
             </a>`;
@@ -1654,7 +1717,7 @@
             if (activeAccount && activeAccount.name) {
                 const pUrl = buildProfileUrl(activeAccount.uid);
                 profileBtn.href = pUrl;
-                profileBtn.innerHTML = `<span class="author-chip">${window.renderAvatarHtml(activeAccount.name, activeAccount.avatarUrl, 'sm')} <span class="name-with-badge"><span>${activeAccount.name}</span> ${getBadgeHtml(activeAccount, false)}</span></span>`;
+                profileBtn.innerHTML = `<span class="author-chip">${window.renderAvatarHtml(activeAccount.name, activeAccount.avatarUrl, 'sm')} <span class="name-with-badge"><span>${escapeHtml(activeAccount.name)}</span> ${getBadgeHtml(activeAccount, false)}</span></span>`;
 
                 mobileProfileLink.href = pUrl;
                 mobileProfileLink.innerHTML = `${window.renderAvatarHtml(activeAccount.name, activeAccount.avatarUrl, 'sm')} <span>Profil</span>`;
@@ -1667,7 +1730,7 @@
                 };
 
                 drawerProfileLink.href = pUrl;
-                drawerProfileLink.innerHTML = `<i class="fas fa-user"></i> ${activeAccount.name} (Profil)`;
+                drawerProfileLink.innerHTML = `<i class="fas fa-user"></i> ${escapeHtml(activeAccount.name)} (Profil)`;
 
                 drawerAuthLink.href = '#logout';
                 drawerAuthLink.innerHTML = `<i class="fas fa-sign-out-alt"></i> Keluar Akun`;
@@ -1981,7 +2044,7 @@
         }
 
         function getAvatarColor(name) {
-            const colors = ['#2563eb', '#0284c7', '#059669', '#4f46e5', '#0f766e', '#1d4ed8'];
+            const colors = ['#2563eb', '#0284c7', '#1d4ed8', '#3b82f6', '#0369a1', '#2563eb'];
             let hash = 0;
             const str = String(name || 'Sitenexs');
             for (let i = 0; i < str.length; i++) {
@@ -1996,7 +2059,7 @@
             const hasPhoto = Boolean(avatarUrl);
             return `<span class="author-avatar ${sizeClass} ${hasPhoto ? 'has-photo' : ''}" style="background:${hasPhoto ? 'transparent' : bg};">
                 <span class="avatar-initials-text">${initials}</span>
-                ${hasPhoto ? `<img src="${avatarUrl}" alt="${name}" onload="const p=this.closest('.author-avatar'); if(p){p.classList.add('has-photo'); p.style.background='transparent';}" onerror="const p=this.closest('.author-avatar'); this.remove(); if(p){p.classList.remove('has-photo'); p.style.background='${bg}';}">` : ''}
+                ${hasPhoto ? `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(name)}" onload="const p=this.closest('.author-avatar'); if(p){p.classList.add('has-photo'); p.style.background='transparent';}" onerror="const p=this.closest('.author-avatar'); this.remove(); if(p){p.classList.remove('has-photo'); p.style.background='${bg}';}">` : ''}
             </span>`;
         };
 
@@ -2007,7 +2070,7 @@
                 title: "Peluncuran blog.sitenexs.com untuk Berita, Acara, Informasi & Tulisan Pengguna",
                 category: "#Berita",
                 summary: "Halaman blog.sitenexs.com kini hadir dengan tata letak terstruktur, rubrik kategori, serta gambar yang siap dibagikan ke media sosial.",
-                content: "Portal blog.sitenexs.com disiapkan untuk menyatukan informasi perkembangan Sitenexs, jadwal kegiatan, serta tulisan dari para pengguna dalam satu aliran artikel yang mudah dibaca.\n\nSetiap artikel dibuka pada halaman tersendiri agar pembaca dapat fokus pada isi tulisan, menyukai atau menyimpan artikel, serta berdiskusi melalui kolom komentar berbasis profil.\n\nBagikan tautan artikel langsung ke WhatsApp, Instagram, maupun X/Twitter dengan ringkasan dan gambar sampul yang rapi.",
+                content: "Portal blog.sitenexs.com disiapkan untuk menyatukan informasi perkembangan Sitenexs, jadwal kegiatan, serta tulisan dari para pengguna dalam satu aliran artikel yang mudah dibaca.\n\nSetiap artikel dibuka pada halaman tersendiri agar pembaca dapat fokus pada isi tulisan, menyukai atau menyimpan artikel, serta berdiskusi melalui kolom komentar berbasis profil.\n\nKunjungi situs utama sitenexs.com atau buka tautan komunitas resmi: https://sitenexs.com/community/profile",
                 author: "Sitenexs",
                 authorUid: "",
                 authorAvatar: "https://sitenexs.com/assets/logo/logo.png",
@@ -2029,7 +2092,7 @@
                 title: "Sesi Berbagi - Menyusun Katalog Produk & Alur Pesanan Website UMKM",
                 category: "#Acara",
                 summary: "Catatan acara diskusi mengenai penataan informasi produk, foto, dan jalur kontak agar pengunjung website lebih mudah melakukan pemesanan.",
-                content: "Sesi ini membahas cara menyusun halaman produk yang ringkas namun jelas sehingga calon pelanggan tidak kebingungan saat mencari informasi harga, spesifikasi, atau cara memesan.\n\nTerbuka untuk siapa saja yang sedang mengelola atau merencanakan website usaha.",
+                content: "Sesi ini membahas cara menyusun halaman produk yang ringkas namun jelas sehingga calon pelanggan tidak kebingungan saat mencari informasi harga, spesifikasi, atau cara memesan.\n\nTerbuka untuk siapa saja yang sedang mengelola atau merencanakan website usaha di sitenexs.com.",
                 author: "Tim Acara",
                 authorUid: "",
                 authorAvatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
@@ -2272,7 +2335,7 @@
             catEl.textContent = tagText + (p.isUser ? ' - Tulisan User' : '');
 
             document.getElementById('pageTitle').textContent = p.title;
-            document.getElementById('pageSummary').textContent = p.summary;
+            document.getElementById('pageSummary').innerHTML = linkifyRichText(p.summary);
 
             const authorLinkEl = document.getElementById('pageAuthorProfileLink');
             if (authorLinkEl) authorLinkEl.href = buildProfileUrl(p.authorUid || '');
@@ -2298,7 +2361,7 @@
             const evBox = document.getElementById('pageEventBox');
             if (tagText.toLowerCase() === '#acara') {
                 evBox.classList.remove('hidden');
-                document.getElementById('pageEventText').textContent = `${normalizeTimeSeparator(p.eventDate || p.date)} - ${p.eventPlace || 'Online'}`;
+                document.getElementById('pageEventText').innerHTML = linkifyRichText(`${normalizeTimeSeparator(p.eventDate || p.date)} - ${p.eventPlace || 'Online'}`);
             } else {
                 evBox.classList.add('hidden');
             }
@@ -2306,7 +2369,7 @@
             document.getElementById('pageBody').innerHTML = p.content
                 .split('\n')
                 .filter(Boolean)
-                .map(line => `<p>${line}</p>`)
+                .map(line => `<p>${linkifyRichText(line)}</p>`)
                 .join('');
 
             syncCommentProfileForm();
@@ -2343,7 +2406,7 @@
                                 <div class="comment-row-top">
                                     ${renderClickableProfileChip(c.name, '', c.uid || '', '', cBadge, 'post-author', false)}
                                 </div>
-                                <div class="comment-bubble">${c.text}</div>
+                                <div class="comment-bubble">${linkifyRichText(c.text)}</div>
                             </div>
                         </div>
                     `;
@@ -2356,13 +2419,13 @@
             document.getElementById('relatedPosts').innerHTML = others.map(item => `
                 <div class="related-item" onclick="openArticlePage(${item.id})">
                     <div class="post-meta" style="margin-bottom:0.2rem;">
-                        <span class="cat-tag ${catClass(item.category)}">${formatHashtagCategory(item.category)}</span>
-                        <span>- ${normalizeTimeSeparator(item.date)}</span>
+                        <span class="cat-tag ${catClass(item.category)}">${escapeHtml(formatHashtagCategory(item.category))}</span>
+                        <span>- ${escapeHtml(normalizeTimeSeparator(item.date))}</span>
                         <span class="author-chip">
                             ${renderClickableProfileChip(item.author, item.authorAvatar, item.authorUid || '', 'sm', getAuthorBadgeForPost(item), 'post-author')}
                         </span>
                     </div>
-                    <div class="related-title">${item.title}</div>
+                    <div class="related-title">${escapeHtml(item.title)}</div>
                 </div>
             `).join('');
         }
@@ -2378,17 +2441,17 @@
             box.innerHTML = `
                 <article class="lead-post" onclick="openArticlePage(${lead.id})">
                     <div class="lead-img">
-                        ${activeImg ? `<img src="${activeImg}" alt="${lead.title}" onerror="this.style.display='none'">` : ''}
+                        ${activeImg ? `<img src="${escapeHtml(activeImg)}" alt="${escapeHtml(lead.title)}" onerror="this.style.display='none'">` : ''}
                     </div>
                     <div>
                         <div class="post-meta">
-                            <span class="cat-tag ${catClass(lead.category)}">${formatHashtagCategory(lead.category)}</span>
+                            <span class="cat-tag ${catClass(lead.category)}">${escapeHtml(formatHashtagCategory(lead.category))}</span>
                             ${lead.isUser ? `<span class="user-tag">- Tulisan User</span>` : ''}
-                            <span>- ${normalizeTimeSeparator(lead.date)}</span>
-                            <span>- ${lead.readTime}</span>
+                            <span>- ${escapeHtml(normalizeTimeSeparator(lead.date))}</span>
+                            <span>- ${escapeHtml(lead.readTime)}</span>
                         </div>
-                        <h2 class="lead-title">${lead.title}</h2>
-                        <p class="lead-excerpt">${lead.summary}</p>
+                        <h2 class="lead-title">${escapeHtml(lead.title)}</h2>
+                        <p class="lead-excerpt">${linkifyRichText(lead.summary)}</p>
                         <div class="post-foot">
                             <span class="author-chip">
                                 ${renderClickableProfileChip(lead.author, lead.authorAvatar, lead.authorUid || '', '', getAuthorBadgeForPost(lead), 'post-author')}
@@ -2435,16 +2498,16 @@
                 return `
                     <article class="post-row" onclick="openArticlePage(${p.id})">
                         <div class="post-thumb">
-                            ${activeImg ? `<img src="${activeImg}" alt="${p.title}" onerror="this.style.display='none'">` : ''}
+                            ${activeImg ? `<img src="${escapeHtml(activeImg)}" alt="${escapeHtml(p.title)}" onerror="this.style.display='none'">` : ''}
                         </div>
                         <div>
                             <div class="post-meta">
-                                <span class="cat-tag ${catClass(p.category)}">${formatHashtagCategory(p.category)}</span>
+                                <span class="cat-tag ${catClass(p.category)}">${escapeHtml(formatHashtagCategory(p.category))}</span>
                                 ${p.isUser ? `<span class="user-tag">- User</span>` : ''}
-                                <span>- ${normalizeTimeSeparator(p.date)}</span>
+                                <span>- ${escapeHtml(normalizeTimeSeparator(p.date))}</span>
                             </div>
-                            <h3 class="post-row-title">${p.title}</h3>
-                            <p class="post-row-excerpt">${p.summary}</p>
+                            <h3 class="post-row-title">${escapeHtml(p.title)}</h3>
+                            <p class="post-row-excerpt">${linkifyRichText(p.summary)}</p>
                             <div class="post-foot">
                                 <span class="author-chip">
                                     ${renderClickableProfileChip(p.author, p.authorAvatar, p.authorUid || '', '', getAuthorBadgeForPost(p), 'post-author')}
