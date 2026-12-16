@@ -90,7 +90,6 @@
             display: none !important;
         }
 
-        /* ==================== TAUTAN TEKS & TOMBOL BUKA TAUTAN ==================== */
         .sitenexs-text-link {
             color: var(--primary);
             font-weight: 600;
@@ -124,7 +123,6 @@
             border-color: var(--primary);
         }
 
-        /* ==================== NAMA & CENTANG BIRU SEJAJAR RAPI ==================== */
         .name-with-badge {
             display: inline-flex;
             align-items: center;
@@ -150,7 +148,6 @@
             transform: none;
         }
 
-        /* ==================== PROFIL USER BIASA ==================== */
         .author-chip {
             display: inline-flex;
             align-items: center;
@@ -240,7 +237,6 @@
             visibility: hidden;
         }
 
-        /* ==================== HEADER & READING PROGRESS BAR ==================== */
         .site-header {
             position: sticky;
             top: 0;
@@ -428,7 +424,6 @@
             border-color: #cbd5e1;
         }
 
-        /* ==================== PENCARIAN DI DALAM FILTER ROW ==================== */
         .search-box {
             position: relative;
             width: 100%;
@@ -460,7 +455,6 @@
             border-color: var(--primary);
         }
 
-        /* ==================== MOBILE DRAWER ==================== */
         .drawer-backdrop {
             position: fixed;
             inset: 0;
@@ -512,7 +506,6 @@
             border-color: #cbd5e1;
         }
 
-        /* ==================== SHARE MODAL ==================== */
         .share-backdrop {
             position: fixed;
             inset: 0;
@@ -631,7 +624,6 @@
             background: var(--primary);
         }
 
-        /* ==================== HALAMAN DAFTAR ARTIKEL (EDITORIAL FEED + SIDEBAR) ==================== */
         .news-mast {
             padding: 1.75rem 0 1.15rem 0;
             border-bottom: 1px solid var(--line);
@@ -833,6 +825,10 @@
             border-top: 1px solid var(--line-soft);
             font-size: 0.76rem;
             color: var(--ink-muted);
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .post-author {
@@ -847,6 +843,10 @@
             gap: 0.65rem;
             position: relative;
             z-index: 10;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .action-link {
@@ -920,6 +920,17 @@
             cursor: pointer;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
             position: relative;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .post-row,
+        .post-row * {
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
         }
 
         .post-row:hover {
@@ -971,7 +982,6 @@
             overflow: hidden;
         }
 
-        /* ==================== SIDEBAR BLOG ==================== */
         .blog-sidebar {
             display: flex;
             flex-direction: column;
@@ -1069,7 +1079,6 @@
             display: none;
         }
 
-        /* ==================== HALAMAN BACA ARTIKEL (LEBAR BACA 68CH) ==================== */
         .article-page {
             padding: 1.75rem 0 2.75rem 0;
         }
@@ -1235,7 +1244,6 @@
             gap: 1rem;
         }
 
-        /* ==================== ARTIKEL LAINNYA ==================== */
         .related-section {
             margin-top: 2.25rem;
         }
@@ -1283,7 +1291,6 @@
             color: var(--primary);
         }
 
-        /* ==================== KOMENTAR BUBBLE CHAT ==================== */
         .comment-area {
             margin-top: 2.25rem;
             padding-top: 1.75rem;
@@ -1355,7 +1362,6 @@
             align-items: center;
         }
 
-        /* ==================== HALAMAN TULIS ARTIKEL TERSENDIRI ==================== */
         .write-page {
             padding: 1.75rem 0 2.75rem 0;
         }
@@ -1681,7 +1687,6 @@
             transform: translateY(0);
         }
 
-        /* ==================== FOOTER ==================== */
         .site-footer {
             background: var(--footer-bg);
             color: #94a3b8;
@@ -1697,7 +1702,6 @@
             gap: 1rem;
         }
 
-        /* ==================== RESPONSIVE ==================== */
         @media (max-width: 960px) {
             .blog-layout-grid {
                 grid-template-columns: 1fr;
@@ -1846,7 +1850,6 @@
         </div>
     </aside>
 
-    <!-- MODAL BAGIKAN ARTIKEL -->
     <div class="share-backdrop" id="shareBackdrop" onclick="closeShareModal(event)">
         <div class="share-modal" onclick="event.stopPropagation()">
             <div class="share-modal-head">
@@ -1896,7 +1899,6 @@
         </div>
     </div>
 
-    <!-- HALAMAN 1: DAFTAR ARTIKEL -->
     <div id="homePage">
         <section class="news-mast">
             <div class="container">
@@ -1967,7 +1969,6 @@
         </main>
     </div>
 
-    <!-- HALAMAN 2: HALAMAN ARTIKEL TERPISAH -->
     <main id="articlePage" class="article-page hidden">
         <div class="container article-page-inner">
             <div class="back-bar">
@@ -2052,7 +2053,6 @@
         </div>
     </main>
 
-    <!-- HALAMAN 3: HALAMAN TULIS ARTIKEL TERSENDIRI -->
     <main id="writePage" class="write-page hidden">
         <div class="container write-page-inner">
             <div class="back-bar">
@@ -2077,7 +2077,6 @@
 
                 <form id="writeArticleForm" onsubmit="publishPost(event)">
                     <div class="composer-scroll-body">
-                        <!-- Tab 1: Fokus Mengetik -->
                         <div id="composerPanelWrite">
                             <div class="composer-section" style="margin-bottom:0.9rem;">
                                 <div class="field-grid">
@@ -2125,7 +2124,6 @@
                             </div>
                         </div>
 
-                        <!-- Tab 2: Foto, Ringkasan & Identitas Penulis -->
                         <div id="composerPanelMedia" class="hidden">
                             <div class="composer-section" style="margin-bottom:0.9rem;">
                                 <div class="composer-section-title">
@@ -3294,11 +3292,11 @@
             const isSaved = saved.includes(Number(p.id));
             const count = parseInt(p.likes, 10) || 0;
             document.getElementById('pageActions').innerHTML = `
-                <button type="button" data-like-id="${p.id}" aria-pressed="${isLiked ? 'true' : 'false'}" onclick="event.stopPropagation(); toggleLike(${p.id})" class="action-link like-btn ${isLiked ? 'active is-liked' : ''}">
+                <button type="button" data-like-id="${p.id}" aria-pressed="${isLiked ? 'true' : 'false'}" onselectstart="event.preventDefault(); return false;" onpointerdown="event.preventDefault(); event.stopPropagation()" onclick="event.preventDefault(); event.stopPropagation(); toggleLike(${p.id})" class="action-link like-btn ${isLiked ? 'active is-liked' : ''}">
                     ${getHeartSvg()}
                     <span class="like-count-label">Suka (${count})</span>
                 </button>
-                <button type="button" onclick="event.stopPropagation(); toggleSave(${p.id})" class="action-link ${isSaved ? 'active' : ''}">
+                <button type="button" onselectstart="event.preventDefault(); return false;" onpointerdown="event.preventDefault(); event.stopPropagation()" onclick="event.preventDefault(); event.stopPropagation(); toggleSave(${p.id})" class="action-link ${isSaved ? 'active' : ''}">
                     <i class="${isSaved ? 'fas' : 'far'} fa-bookmark"></i> ${isSaved ? 'Tersimpan' : 'Simpan'}
                 </button>
             `;
@@ -3440,15 +3438,15 @@
                                 <span class="author-chip">
                                     ${renderClickableProfileChip(p.author, p.authorAvatar, p.authorUid || '', '', getAuthorBadgeForPost(p), 'post-author')}
                                 </span>
-                                <div class="post-actions" onclick="event.stopPropagation()">
-                                    <button type="button" data-like-id="${p.id}" aria-pressed="${isLiked ? 'true' : 'false'}" onclick="event.stopPropagation(); toggleLike(${p.id})" class="action-link like-btn ${isLiked ? 'active is-liked' : ''}">
+                                <div class="post-actions" onselectstart="event.preventDefault(); return false;" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation()">
+                                    <button type="button" data-like-id="${p.id}" aria-pressed="${isLiked ? 'true' : 'false'}" onselectstart="event.preventDefault(); return false;" onpointerdown="event.preventDefault(); event.stopPropagation()" onclick="event.preventDefault(); event.stopPropagation(); toggleLike(${p.id})" class="action-link like-btn ${isLiked ? 'active is-liked' : ''}">
                                         ${getHeartSvg()}
                                         <span class="like-count-label">${count}</span>
                                     </button>
-                                    <button type="button" onclick="event.stopPropagation(); toggleSave(${p.id})" class="action-link ${isSaved ? 'active' : ''}">
+                                    <button type="button" onselectstart="event.preventDefault(); return false;" onpointerdown="event.preventDefault(); event.stopPropagation()" onclick="event.preventDefault(); event.stopPropagation(); toggleSave(${p.id})" class="action-link ${isSaved ? 'active' : ''}">
                                         <i class="${isSaved ? 'fas' : 'far'} fa-bookmark"></i> ${isSaved ? 'Tersimpan' : 'Simpan'}
                                     </button>
-                                    <button type="button" onclick="event.stopPropagation(); sharePost(${p.id})" class="action-link" title="Bagikan">
+                                    <button type="button" onselectstart="event.preventDefault(); return false;" onpointerdown="event.preventDefault(); event.stopPropagation()" onclick="event.preventDefault(); event.stopPropagation(); sharePost(${p.id})" class="action-link" title="Bagikan">
                                         <i class="fas fa-share-nodes"></i>
                                     </button>
                                 </div>
@@ -3513,6 +3511,10 @@
         }
 
         window.toggleLike = function(id) {
+            if (window.getSelection) {
+                const sel = window.getSelection();
+                if (sel && sel.rangeCount) sel.removeAllRanges();
+            }
             const numId = Number(id);
             const p = posts.find(x => Number(x.id) === numId);
             if (!p) return;
