@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitenexs Blog — Artikel, Berita, Acara & Informasi</title>
+    <meta name="description" content="Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#2563eb">
+
+    <link id="canonicalLink" rel="canonical" href="https://blog.sitenexs.com/">
+    <meta id="ogType" property="og:type" content="website">
+    <meta id="ogSiteName" property="og:site_name" content="Sitenexs Blog">
+    <meta id="ogTitle" property="og:title" content="Sitenexs Blog — Artikel, Berita, Acara & Informasi">
+    <meta id="ogDesc" property="og:description" content="Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.">
+    <meta id="ogUrl" property="og:url" content="https://blog.sitenexs.com/">
+    <meta id="ogImage" property="og:image" content="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80">
+
+    <script id="jsonLdSchema" type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "name": "Sitenexs Blog",
+      "url": "https://blog.sitenexs.com/",
+      "description": "Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com."
+    }
+    </script>
+
+    <link rel="icon" type="image/png" href="https://sitenexs.com/assets/favicon/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --ink: #0f172a;
+            --ink-secondary: #475569;
+            --ink-muted: #64748b;
+            --line: #e2e8f0;
+            --line-soft: #f1f5f9;
+            --surface: #ffffff;
+            --canvas: #ffffff;
+            --canvas-subtle: #f8fafc;
+            --footer-bg: #0b1329;
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--canvas);
+            color: var(--ink);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ==================== AVATAR PENULIS ==================== */
+        .author-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .author-avatar {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.62rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: var(--primary);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            text-transform: uppercase;
+        }
+
+        .author-avatar.lg {
+            width: 32px;
+            height: 32px;
+            font-size: 0.75rem;
+        }
+
+        .author-avatar.sm {
+            width: 18px;
+            height: 18px;
+            font-size: 0.56rem;
+        }
+
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .verified-icon {
+            width: 14px;
+            height: 14px;
+            object-fit: contain;
+            vertical-align: middle;
+        }
+
+        /* ==================== HEADER ==================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .header-row {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-weight: 800;
+            font-size: 1.12rem;
+            letter-spacing: -0.02em;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--ink);
+        }
+
+        .brand img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .brand-domain {
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+        }
+
+        .nav-list {
+            display: flex;
+            align-items: center;
+            gap: 1.6rem;
+            list-style: none;
+        }
+
+        .nav-item-btn {
+            background: none;
+            border: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--ink-secondary);
+            cursor: pointer;
+            padding: 0.35rem 0;
+            border-bottom: 2px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .nav-item-btn:hover,
+        .nav-item-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .header-cta {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.56rem 1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--ink-secondary);
+            border-color: var(--line);
+        }
+
+        .btn-ghost:hover {
+            color: var(--ink);
+            background: var(--canvas-subtle);
+        }
+
+        .btn-sm {
+            padding: 0.42rem 0.8rem;
+            font-size: 0.8rem;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            color: var(--ink);
+            cursor: pointer;
+        }
+
+        /* ==================== MOBILE DRAWER ==================== */
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            z-index: 200;
+            display: none;
+        }
+
+        .drawer-backdrop.open {
+            display: block;
+        }
+
+        .drawer {
+            position: fixed;
+            top: 0;
+            right: -280px;
+            width: 280px;
+            height: 100%;
+            background: var(--surface);
+            z-index: 201;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+            transition: right 0.25s ease;
+        }
+
+        .drawer.open {
+            right: 0;
+        }
+
+        /* ==================== HALAMAN DAFTAR ARTIKEL ==================== */
+        .blog-top {
+            padding: 3rem 0 1.75rem 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .blog-top-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .blog-top h1 {
+            font-size: 2.15rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+            margin-bottom: 0.4rem;
+        }
+
+        .blog-top p {
+            color: var(--ink-secondary);
+            font-size: 0.96rem;
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+            max-width: 310px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink-muted);
+            font-size: 0.85rem;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.6rem 0.85rem 0.6rem 2.25rem;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-sm);
+            font-size: 0.86rem;
+            background: var(--canvas-subtle);
+            color: var(--ink);
+            outline: none;
+        }
+
+        .search-box input:focus {
+            background: var(--surface);
+            border-color: var(--primary);
+        }
+
+        .filter-row {
+            margin-top: 1.75rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.4rem;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--ink-muted);
+            padding: 0.35rem 0;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .tab-btn:hover {
+            color: var(--ink);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .sort-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.84rem;
+            color: var(--ink-muted);
+        }
+
+        .sort-wrap select {
+            border: 1px solid var(--line);
+            border-radius: var(--radius-sm);
+            padding: 0.38rem 0.65rem;
+            font-size: 0.84rem;
+            color: var(--ink);
+            background: var(--surface);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .articles-section {
+            padding: 2.75rem 0 4.5rem 0;
+        }
+
+        .articles-column {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .lead-post {
+            padding-bottom: 2.5rem;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid var(--line);
+            cursor: pointer;
+        }
+
+        .lead-img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            max-height: 410px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-bottom: 1.25rem;
+            background: var(--line-soft);
+        }
+
+        .lead-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .lead-post:hover .lead-img img {
+            transform: scale(1.02);
+        }
+
+        .post-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.55rem;
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+            margin-bottom: 0.55rem;
+        }
+
+        .cat-tag {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .cat-tag.acara { color: #059669; }
+        .cat-tag.informasi { color: #d97706; }
+
+        .user-tag {
+            color: var(--ink-secondary);
+            font-weight: 500;
+        }
+
+        .lead-title {
+            font-size: 1.7rem;
+            font-weight: 800;
+            line-height: 1.26;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.6rem;
+            transition: color 0.2s;
+        }
+
+        .lead-post:hover .lead-title {
+            color: var(--primary);
+        }
+
+        .lead-excerpt {
+            color: var(--ink-secondary);
+            font-size: 0.96rem;
+            margin-bottom: 1rem;
+        }
+
+        .post-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.83rem;
+            color: var(--ink-muted);
+        }
+
+        .post-author {
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .post-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .action-link {
+            background: none;
+            border: none;
+            color: var(--ink-muted);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .action-link:hover,
+        .action-link.active {
+            color: var(--primary);
+        }
+
+        .post-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .post-row {
+            display: grid;
+            grid-template-columns: 190px minmax(0, 1fr);
+            gap: 1.5rem;
+            padding: 1.75rem 0;
+            border-bottom: 1px solid var(--line);
+            cursor: pointer;
+        }
+
+        .post-row:first-child {
+            padding-top: 0;
+        }
+
+        .post-thumb {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            background: var(--line-soft);
+        }
+
+        .post-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .post-row-title {
+            font-size: 1.18rem;
+            font-weight: 700;
+            line-height: 1.35;
+            margin-bottom: 0.38rem;
+            transition: color 0.2s;
+        }
+
+        .post-row:hover .post-row-title {
+            color: var(--primary);
+        }
+
+        .post-row-excerpt {
+            font-size: 0.9rem;
+            color: var(--ink-secondary);
+            margin-bottom: 0.85rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .empty-state {
+            padding: 3rem 0;
+            text-align: center;
+            color: var(--ink-muted);
+            display: none;
+        }
+
+        /* ==================== HALAMAN BACA ARTIKEL TERPISAH ==================== */
+        .article-page {
+            padding: 2.5rem 0 4.5rem 0;
+        }
+
+        .article-page-inner {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .back-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .back-link {
+            background: none;
+            border: none;
+            color: var(--ink-secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+        }
+
+        .article-page-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1.24;
+            letter-spacing: -0.025em;
+            margin-bottom: 0.85rem;
+        }
+
+        .article-page-summary {
+            font-size: 1.05rem;
+            color: var(--ink-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .article-author-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .article-author-meta {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.3;
+        }
+
+        .article-author-sub {
+            font-size: 0.78rem;
+            color: var(--ink-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .article-page-cover {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            max-height: 440px;
+            object-fit: cover;
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+            background: var(--line-soft);
+        }
+
+        .event-detail-bar {
+            background: var(--canvas-subtle);
+            border-left: 3px solid #059669;
+            padding: 0.9rem 1.1rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .article-page-body p {
+            margin-bottom: 1.25rem;
+            color: var(--ink);
+            font-size: 1.02rem;
+            line-height: 1.8;
+        }
+
+        .article-page-toolbar {
+            margin-top: 2.25rem;
+            padding: 1.25rem 0;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .seo-note {
+            margin-top: 1.25rem;
+            padding: 0.85rem 1rem;
+            background: var(--canvas-subtle);
+            border-radius: var(--radius-sm);
+            font-size: 0.82rem;
+            color: var(--ink-secondary);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .related-section {
+            margin-top: 2.75rem;
+        }
+
+        .related-heading {
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ink-muted);
+            margin-bottom: 1rem;
+        }
+
+        .related-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--line-soft);
+            cursor: pointer;
+        }
+
+        .related-item:last-child {
+            border-bottom: none;
+        }
+
+        .related-title {
+            font-size: 1.02rem;
+            font-weight: 700;
+            margin-top: 0.3rem;
+            transition: color 0.2s;
+        }
+
+        .related-item:hover .related-title {
+            color: var(--primary);
+        }
+
+        .comment-area {
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--line);
+        }
+
+        .comment-row {
+            padding: 0.85rem 0;
+            border-bottom: 1px solid var(--line-soft);
+        }
+
+        /* ==================== MODALS ==================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            z-index: 300;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 720px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 24px 48px rgba(15, 23, 42, 0.18);
+        }
+
+        .modal-top {
+            position: sticky;
+            top: 0;
+            background: var(--surface);
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 2;
+        }
+
+        .icon-close {
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            color: var(--ink-muted);
+            cursor: pointer;
+            padding: 0.3rem;
+        }
+
+        .icon-close:hover {
+            color: var(--ink);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .field-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .field {
+            margin-bottom: 1rem;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.84rem;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+        }
+
+        .input-ctrl {
+            width: 100%;
+            padding: 0.62rem 0.85rem;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            color: var(--ink);
+            background: var(--surface);
+            outline: none;
+        }
+
+        .input-ctrl:focus {
+            border-color: var(--primary);
+        }
+
+        .input-ctrl[readonly] {
+            background: var(--canvas-subtle);
+            color: var(--ink-secondary);
+        }
+
+        .writer-identity-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.75rem 0.95rem;
+            background: var(--canvas-subtle);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-sm);
+            margin-bottom: 1.1rem;
+        }
+
+        .code-box {
+            background: var(--canvas-subtle);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-sm);
+            padding: 0.9rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.78rem;
+            line-height: 1.55;
+            white-space: pre-wrap;
+            word-break: break-all;
+            color: var(--ink);
+            margin-bottom: 0.85rem;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: var(--ink);
+            color: #ffffff;
+            padding: 0.72rem 1.1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            z-index: 400;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.22s ease;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==================== FOOTER ==================== */
+        .site-footer {
+            background: var(--footer-bg);
+            color: #94a3b8;
+            padding: 2.5rem 0;
+            font-size: 0.85rem;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 760px) {
+            .nav-list,
+            .header-cta {
+                display: none;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .blog-top h1,
+            .article-page-title {
+                font-size: 1.75rem;
+            }
+            .post-row {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .post-thumb {
+                aspect-ratio: 16 / 10;
+            }
+            .field-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-row">
+            <button type="button" onclick="showHomePage(true)" class="brand">
+                <img src="https://sitenexs.com/assets/logo/logo.png" alt="Sitenexs" onerror="this.style.display='none'">
+                <span>Sitenexs</span>
+                <span class="brand-domain">blog.sitenexs.com</span>
+            </button>
+
+            <nav>
+                <ul class="nav-list">
+                    <li><button onclick="navigateChannel('Semua')" data-nav="Semua" class="nav-item-btn active">Semua</button></li>
+                    <li><button onclick="navigateChannel('Berita')" data-nav="Berita" class="nav-item-btn">Berita</button></li>
+                    <li><button onclick="navigateChannel('Acara')" data-nav="Acara" class="nav-item-btn">Acara</button></li>
+                    <li><button onclick="navigateChannel('Informasi')" data-nav="Informasi" class="nav-item-btn">Informasi</button></li>
+                    <li><button onclick="navigateChannel('Tersimpan')" data-nav="Tersimpan" class="nav-item-btn">Tersimpan</button></li>
+                </ul>
+            </nav>
+
+            <div class="header-cta">
+                <button onclick="openSeoModal()" class="btn btn-ghost">Sitemap & SEO</button>
+                <a href="https://sitenexs.com/profile/" id="profileBtn" class="btn btn-ghost">
+                    <i class="fas fa-user"></i> <span>Profil</span>
+                </a>
+                <a href="https://account.sitenexs.com/sign-in/" id="authActionBtn" class="btn btn-ghost">
+                    <i class="fas fa-sign-in-alt"></i> <span>Masuk</span>
+                </a>
+                <button onclick="handleWriteClick()" class="btn btn-primary">
+                    <i class="fas fa-pen"></i> Tulis Artikel
+                </button>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+
+    <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+    <aside class="drawer" id="drawer">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>blog.sitenexs.com</strong>
+            <button class="icon-close" onclick="toggleDrawer(false)"><i class="fas fa-times"></i></button>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.7rem;">
+            <button onclick="navigateChannel('Semua'); toggleDrawer(false)" class="nav-item-btn active" style="text-align:left;">Semua</button>
+            <button onclick="navigateChannel('Berita'); toggleDrawer(false)" class="nav-item-btn" style="text-align:left;">Berita</button>
+            <button onclick="navigateChannel('Acara'); toggleDrawer(false)" class="nav-item-btn" style="text-align:left;">Acara</button>
+            <button onclick="navigateChannel('Informasi'); toggleDrawer(false)" class="nav-item-btn" style="text-align:left;">Informasi</button>
+            <button onclick="navigateChannel('Tersimpan'); toggleDrawer(false)" class="nav-item-btn" style="text-align:left;">Tersimpan</button>
+        </div>
+        <div style="margin-top:auto; display:flex; flex-direction:column; gap:0.5rem;">
+            <button onclick="toggleDrawer(false); handleWriteClick()" class="btn btn-primary">
+                <i class="fas fa-pen"></i> Tulis Artikel
+            </button>
+            <a href="https://sitenexs.com/profile/" id="drawerProfileLink" class="btn btn-ghost">
+                <i class="fas fa-user"></i> Profil Akun
+            </a>
+            <a href="https://account.sitenexs.com/sign-in/" id="drawerAuthLink" class="btn btn-ghost">
+                <i class="fas fa-sign-in-alt"></i> Masuk
+            </a>
+            <button onclick="toggleDrawer(false); openSeoModal()" class="btn btn-ghost">Sitemap & SEO</button>
+        </div>
+    </aside>
+
+    <!-- HALAMAN 1: DAFTAR ARTIKEL -->
+    <div id="homePage">
+        <section class="blog-top">
+            <div class="container">
+                <div class="blog-top-row">
+                    <div>
+                        <h1>Artikel <span style="color:var(--primary);">blog.sitenexs.com</span></h1>
+                        <p>Berita, acara, informasi, dan tulisan dari pengguna akun Sitenexs.</p>
+                    </div>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="Cari artikel atau penulis...">
+                    </div>
+                </div>
+
+                <div class="filter-row">
+                    <div class="tabs">
+                        <button onclick="setChannel('Semua')" data-tab="Semua" class="tab-btn active">Semua</button>
+                        <button onclick="setChannel('Berita')" data-tab="Berita" class="tab-btn">Berita</button>
+                        <button onclick="setChannel('Acara')" data-tab="Acara" class="tab-btn">Acara</button>
+                        <button onclick="setChannel('Informasi')" data-tab="Informasi" class="tab-btn">Informasi</button>
+                        <button onclick="setChannel('Tersimpan')" data-tab="Tersimpan" class="tab-btn">Tersimpan</button>
+                    </div>
+
+                    <div class="sort-wrap">
+                        <span id="resultCounter">0 artikel</span>
+                        <select id="sortSelect" onchange="handleSort(this.value)">
+                            <option value="newest">Terbaru</option>
+                            <option value="popular">Terpopuler</option>
+                            <option value="user">Tulisan User</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <main class="articles-section">
+            <div class="container articles-column">
+                <div id="leadContainer"></div>
+                <div id="listContainer" class="post-list"></div>
+                <div id="emptyState" class="empty-state">
+                    <p style="margin-bottom:0.75rem;">Belum ada artikel yang cocok.</p>
+                    <button onclick="resetView()" class="btn btn-ghost btn-sm">Tampilkan Semua</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- HALAMAN 2: HALAMAN ARTIKEL TERPISAH -->
+    <main id="articlePage" class="article-page hidden">
+        <div class="container article-page-inner">
+            <div class="back-bar">
+                <button type="button" onclick="showHomePage(true)" class="back-link">
+                    <i class="fas fa-arrow-left"></i> Kembali ke Daftar Artikel
+                </button>
+                <span id="pageCategoryLabel" class="cat-tag"></span>
+            </div>
+
+            <article>
+                <h1 id="pageTitle" class="article-page-title"></h1>
+                <p id="pageSummary" class="article-page-summary"></p>
+
+                <div class="article-author-bar">
+                    <div id="pageAuthorAvatar" class="author-avatar lg"></div>
+                    <div class="article-author-meta">
+                        <span style="display:inline-flex; align-items:center; gap:0.25rem;">
+                            <span id="pageAuthor" style="font-weight:700; font-size:0.88rem; color:var(--ink);"></span>
+                            <span id="pageAuthorBadge"></span>
+                        </span>
+                        <div class="article-author-sub">
+                            <span id="pageDate"></span>
+                            <span>•</span>
+                            <span id="pageRead"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <img id="pageImg" src="" alt="" class="article-page-cover" onerror="this.style.display='none'">
+
+                <div id="pageEventBox" class="event-detail-bar hidden">
+                    <span id="pageEventText"></span>
+                    <button onclick="confirmRSVP(this)" class="btn btn-primary btn-sm">Konfirmasi Hadir</button>
+                </div>
+
+                <div id="pageBody" class="article-page-body"></div>
+
+                <div class="article-page-toolbar">
+                    <div id="pageActions" style="display:flex; gap:1.1rem;"></div>
+                    <button onclick="sharePost()" class="action-link"><i class="fas fa-link"></i> Salin tautan artikel</button>
+                </div>
+
+                <div class="seo-note">
+                    <span><strong>URL Artikel:</strong> <span id="pageCanonicalText"></span></span>
+                    <button type="button" onclick="openSeoModal()" class="btn btn-ghost btn-sm">Lihat Sitemap & JSON-LD</button>
+                </div>
+            </article>
+
+            <section class="comment-area">
+                <h3 style="font-size:1rem; font-weight:700; margin-bottom:0.9rem;">Komentar (<span id="pageCommentCount">0</span>)</h3>
+                <form onsubmit="addComment(event)" class="field-grid" style="margin-bottom:0.9rem;">
+                    <input type="text" id="commentAuthor" required class="input-ctrl" placeholder="Nama Anda">
+                    <div style="display:flex; gap:0.5rem;">
+                        <input type="text" id="commentInput" required class="input-ctrl" placeholder="Tulis komentar...">
+                        <button type="submit" class="btn btn-primary btn-sm">Kirim</button>
+                    </div>
+                </form>
+                <div id="pageComments"></div>
+            </section>
+
+            <section class="related-section">
+                <div class="related-heading">Artikel Lainnya</div>
+                <div id="relatedPosts"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>&copy; 2026 blog.sitenexs.com</span>
+            <div style="display:flex; gap:1.25rem; align-items:center;">
+                <button type="button" onclick="openSeoModal()" style="background:none; border:none; color:#cbd5e1; cursor:pointer; font-size:0.85rem;">Sitemap XML</button>
+                <a href="https://sitenexs.com/profile/" style="color:#cbd5e1;">Profil</a>
+                <a href="https://sitenexs.com" style="color:#cbd5e1;">sitenexs.com</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Sitemap & SEO -->
+    <div class="modal-overlay" id="seoModal" onclick="if(event.target===this) closeSeoModal()">
+        <div class="modal-card">
+            <div class="modal-top">
+                <strong>Sitemap XML & Data Terstruktur (JSON-LD)</strong>
+                <button class="icon-close" onclick="closeSeoModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size:0.88rem; color:var(--ink-secondary); margin-bottom:1rem;">
+                    Untuk memastikan Google mengindeks setiap artikel baru secara otomatis, simpan artikel ke database server dan hasilkan <code>sitemap.xml</code> beserta halaman SSR/PHP per artikel.
+                </p>
+
+                <div class="field">
+                    <label>XML Sitemap (<code>sitemap.xml</code>)</label>
+                    <div id="sitemapOutput" class="code-box"></div>
+                    <button type="button" onclick="copyText('sitemapOutput')" class="btn btn-primary btn-sm">Salin Sitemap XML</button>
+                </div>
+
+                <div class="field" style="margin-top:1.25rem;">
+                    <label>Schema JSON-LD Artikel Aktif</label>
+                    <div id="jsonLdOutput" class="code-box"></div>
+                    <button type="button" onclick="copyText('jsonLdOutput')" class="btn btn-ghost btn-sm">Salin JSON-LD</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Tulis Artikel (Mengikuti Akun /profile) -->
+    <div class="modal-overlay" id="writeModal" onclick="if(event.target===this) closeWrite()">
+        <div class="modal-card">
+            <div class="modal-top">
+                <strong>Tulis Artikel</strong>
+                <button class="icon-close" onclick="closeWrite()"><i class="fas fa-times"></i></button>
+            </div>
+            <form onsubmit="publishPost(event)" class="modal-body">
+                <div class="writer-identity-banner">
+                    <div class="author-chip">
+                        <span id="writeIdentityAvatar" class="author-avatar lg"></span>
+                        <div>
+                            <div style="font-size:0.86rem; font-weight:700; color:var(--ink); display:flex; align-items:center; gap:0.25rem;">
+                                <span id="writeIdentityName">Akun Sitenexs</span>
+                                <span id="writeIdentityBadge"></span>
+                            </div>
+                            <div id="writeIdentityBusiness" style="font-size:0.75rem; color:var(--ink-muted);">Terhubung dengan /profile</div>
+                        </div>
+                    </div>
+                    <a href="https://sitenexs.com/profile/" id="editProfileLink" class="btn btn-ghost btn-sm">Kelola /profile</a>
+                </div>
+
+                <div class="field-grid">
+                    <div class="field">
+                        <label>Penulis (Dari Akun)</label>
+                        <input type="text" id="writeAuthor" required readonly class="input-ctrl" placeholder="Nama akun Anda">
+                    </div>
+                    <div class="field">
+                        <label>Kategori *</label>
+                        <select id="writeCategory" onchange="toggleEventInputs(this.value)" class="input-ctrl">
+                            <option value="Berita">Berita</option>
+                            <option value="Acara">Acara</option>
+                            <option value="Informasi">Informasi</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="writeEventInputs" class="field-grid" style="display:none;">
+                    <div class="field">
+                        <label>Waktu Acara</label>
+                        <input type="text" id="writeEventDate" class="input-ctrl" placeholder="24 Des 2026 • 19:00 WIB">
+                    </div>
+                    <div class="field">
+                        <label>Lokasi / Tempat</label>
+                        <input type="text" id="writeEventPlace" class="input-ctrl" placeholder="Online / Kota">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Judul *</label>
+                    <input type="text" id="writeTitle" required class="input-ctrl" placeholder="Judul artikel">
+                </div>
+
+                <div class="field">
+                    <label>Ringkasan *</label>
+                    <input type="text" id="writeSummary" required maxlength="180" class="input-ctrl" placeholder="Ringkasan singkat isi artikel">
+                </div>
+
+                <div class="field-grid">
+                    <div class="field">
+                        <label>Gambar Sampul Bawaan</label>
+                        <select id="writePreset" onchange="document.getElementById('writeImage').value=this.value" class="input-ctrl">
+                            <option value="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80">Bisnis & Digital</option>
+                            <option value="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80">Acara & Pertemuan</option>
+                            <option value="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80">Tim & Komunitas</option>
+                            <option value="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=80">Berita & Catatan</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>URL Gambar Sampul (Opsional)</label>
+                        <input type="url" id="writeImage" class="input-ctrl" placeholder="https://...">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Isi Artikel *</label>
+                    <textarea id="writeContent" rows="6" required class="input-ctrl" placeholder="Tulis isi artikel di sini..."></textarea>
+                </div>
+
+                <div style="display:flex; justify-content:flex-end; gap:0.6rem;">
+                    <button type="button" onclick="closeWrite()" class="btn btn-ghost">Batal</button>
+                    <button type="submit" id="publishPostBtn" class="btn btn-primary">Publikasikan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js';
+        import {
+            getAuth,
+            onAuthStateChanged,
+            setPersistence,
+            browserLocalPersistence,
+            signOut
+        } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js';
+        import {
+            getFirestore,
+            doc,
+            getDoc
+        } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js';
+
+        const SITE_ORIGIN = 'https://blog.sitenexs.com';
+        const PROFILE_URL = 'https://sitenexs.com/profile/';
+        const SIGN_IN_URL = 'https://account.sitenexs.com/sign-in/';
+
+        const firebaseConfig = {
+            apiKey: 'AIzaSyDuN4zlRaSnmcUSuXE_E84IE7d3Mz8E-N4',
+            authDomain: 'sitenexs-62919.firebaseapp.com',
+            databaseURL: 'https://sitenexs-62919-default-rtdb.asia-southeast1.firebasedatabase.app',
+            projectId: 'sitenexs-62919',
+            storageBucket: 'sitenexs-62919.firebasestorage.app',
+            messagingSenderId: '1060348110644',
+            appId: '1:1060348110644:web:e45af14d5f26a9cf8e6761'
+        };
+
+        const supabaseUrl = 'https://xqcbyamxiekdxytntlno.supabase.co';
+        const avatarBucket = 'profile-photos';
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        setPersistence(auth, browserLocalPersistence).catch(() => {});
+
+        let activeAccount = null; // { uid, name, email, businessName, avatarUrl, isVerified, isPro }
+        let authChecked = false;
+
+        function getSignInRedirectUrl() {
+            const returnUrl = encodeURIComponent(window.location.href);
+            return `${SIGN_IN_URL}?redirect=${returnUrl}`;
+        }
+
+        function buildProfileUrl(uid) {
+            return uid ? `${PROFILE_URL}?uid=${encodeURIComponent(uid)}` : PROFILE_URL;
+        }
+
+        function getSupabaseAvatarUrl(uid) {
+            if (!uid) return '';
+            return `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(uid)}/profile-photo`;
+        }
+
+        function getBadgeHtml(account, isSmall = false) {
+            if (!account) return '';
+            const cls = isSmall ? 'verified-icon' : 'verified-icon';
+            let html = '';
+            if (account.isVerified) {
+                html += `<img src="https://sitenexs.com/assets/logo/verified.png" class="${cls}" alt="Verified" title="Akun Terverifikasi">`;
+            }
+            if (account.isPro) {
+                html += `<img src="https://sitenexs.com/assets/logo/lencana.png" class="${cls}" alt="Pro" title="Lencana Pro">`;
+            }
+            return html;
+        }
+
+        function updateAuthUI() {
+            const profileBtn = document.getElementById('profileBtn');
+            const authActionBtn = document.getElementById('authActionBtn');
+            const drawerProfileLink = document.getElementById('drawerProfileLink');
+            const drawerAuthLink = document.getElementById('drawerAuthLink');
+            const editProfileLink = document.getElementById('editProfileLink');
+            const commentAuthorInput = document.getElementById('commentAuthor');
+
+            if (activeAccount && activeAccount.name) {
+                const pUrl = buildProfileUrl(activeAccount.uid);
+                profileBtn.href = pUrl;
+                profileBtn.innerHTML = `${window.renderAvatarHtml(activeAccount.name, activeAccount.avatarUrl, 'sm')} <span>${activeAccount.name}</span> ${getBadgeHtml(activeAccount, true)}`;
+
+                authActionBtn.href = '#logout';
+                authActionBtn.innerHTML = `<i class="fas fa-sign-out-alt"></i> <span>Keluar</span>`;
+                authActionBtn.onclick = async (e) => {
+                    e.preventDefault();
+                    await handleBlogLogout();
+                };
+
+                drawerProfileLink.href = pUrl;
+                drawerProfileLink.innerHTML = `<i class="fas fa-user"></i> ${activeAccount.name} (/profile)`;
+
+                drawerAuthLink.href = '#logout';
+                drawerAuthLink.innerHTML = `<i class="fas fa-sign-out-alt"></i> Keluar Akun`;
+                drawerAuthLink.onclick = async (e) => {
+                    e.preventDefault();
+                    window.toggleDrawer(false);
+                    await handleBlogLogout();
+                };
+
+                if (editProfileLink) editProfileLink.href = pUrl;
+                if (commentAuthorInput && !commentAuthorInput.value.trim()) {
+                    commentAuthorInput.value = activeAccount.name;
+                }
+            } else {
+                const loginHref = getSignInRedirectUrl();
+                profileBtn.href = loginHref;
+                profileBtn.innerHTML = `<i class="fas fa-user"></i> <span>Profil</span>`;
+
+                authActionBtn.href = loginHref;
+                authActionBtn.innerHTML = `<i class="fas fa-sign-in-alt"></i> <span>Masuk</span>`;
+                authActionBtn.onclick = null;
+
+                drawerProfileLink.href = loginHref;
+                drawerProfileLink.innerHTML = `<i class="fas fa-user"></i> Profil Akun`;
+
+                drawerAuthLink.href = loginHref;
+                drawerAuthLink.innerHTML = `<i class="fas fa-sign-in-alt"></i> Masuk Akun`;
+                drawerAuthLink.onclick = null;
+
+                if (editProfileLink) editProfileLink.href = loginHref;
+            }
+        }
+
+        async function handleBlogLogout() {
+            localStorage.removeItem('sitenexs_uid');
+            localStorage.removeItem('sitenexs_logged_in');
+            localStorage.removeItem('sitenexs_show_welcome');
+            sessionStorage.clear();
+            try {
+                await signOut(auth);
+            } catch (e) {}
+            activeAccount = null;
+            updateAuthUI();
+            window.showToast('Anda telah keluar dari akun');
+        }
+
+        async function hydrateAccountFromUid(uid, fallbackUser = null) {
+            if (!uid) {
+                activeAccount = null;
+                updateAuthUI();
+                return;
+            }
+
+            let name = fallbackUser?.displayName || '';
+            let email = fallbackUser?.email || '';
+            let businessName = 'Akun Sitenexs';
+            let isVerified = false;
+            let isPro = false;
+
+            try {
+                const snap = await getDoc(doc(db, 'users', uid));
+                if (snap.exists()) {
+                    const d = snap.data();
+                    const fullFromParts = `${d.namaDepan || ''} ${d.namaBelakang || ''}`.trim();
+                    name = d.namaLengkap || fullFromParts || name || 'Mitra Sitenexs';
+                    email = d.email || email;
+                    if (d.bisnis && typeof d.bisnis === 'object') {
+                        businessName = d.bisnis.nama || businessName;
+                    } else if (d.bisnisNama) {
+                        businessName = d.bisnisNama;
+                    }
+                    isVerified = Boolean(d.isVerified);
+                    isPro = Boolean(d.isPro) || Boolean(d.lencanaKuning) || Boolean(d.isLencanaKuning);
+                } else if (!fallbackUser) {
+                    activeAccount = null;
+                    updateAuthUI();
+                    return;
+                }
+            } catch (err) {
+                console.error('Gagal memuat data profil /profile:', err);
+            }
+
+            activeAccount = {
+                uid,
+                name: name || 'Mitra Sitenexs',
+                email,
+                businessName,
+                avatarUrl: getSupabaseAvatarUrl(uid),
+                isVerified,
+                isPro
+            };
+
+            localStorage.setItem('sitenexs_uid', uid);
+            localStorage.setItem('sitenexs_logged_in', 'true');
+            updateAuthUI();
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            authChecked = true;
+            if (user) {
+                await hydrateAccountFromUid(user.uid, user);
+            } else {
+                const savedUid = localStorage.getItem('sitenexs_uid');
+                const isLogged = localStorage.getItem('sitenexs_logged_in') === 'true';
+                if (isLogged && savedUid) {
+                    await hydrateAccountFromUid(savedUid, null);
+                } else {
+                    activeAccount = null;
+                    updateAuthUI();
+                }
+            }
+        });
+
+        // Tangkap redirect kembali dari /sign-in bila membawa ?uid=...
+        const params = new URLSearchParams(window.location.search);
+        const uidFromQuery = params.get('uid');
+        if (uidFromQuery) {
+            localStorage.setItem('sitenexs_uid', uidFromQuery);
+            localStorage.setItem('sitenexs_logged_in', 'true');
+            hydrateAccountFromUid(uidFromQuery, null);
+        }
+
+        window.getActiveWriterAccount = function() {
+            return activeAccount;
+        };
+
+        window.handleWriteClick = function() {
+            if (!activeAccount || !activeAccount.uid) {
+                window.showToast('Silakan login terlebih dahulu untuk menulis artikel');
+                setTimeout(() => {
+                    window.location.assign(getSignInRedirectUrl());
+                }, 700);
+                return;
+            }
+            window.openWriteModal();
+        };
+
+        // ==================== LOGIKA BLOG & ARTIKEL ====================
+        function slugify(text) {
+            return String(text || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '') || 'artikel';
+        }
+
+        function getInitials(name) {
+            const parts = String(name || 'P').trim().split(/\s+/);
+            if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+            return (parts[0][0] + parts[1][0]).toUpperCase();
+        }
+
+        function getAvatarColor(name) {
+            const colors = ['#2563eb', '#059669', '#d97706', '#7c3aed', '#db2777', '#0891b2'];
+            let hash = 0;
+            const str = String(name || 'Sitenexs');
+            for (let i = 0; i < str.length; i++) {
+                hash = str.charCodeAt(i) + ((hash << 5) - hash);
+            }
+            return colors[Math.abs(hash) % colors.length];
+        }
+
+        window.renderAvatarHtml = function(name, avatarUrl, sizeClass = '') {
+            const initials = getInitials(name);
+            const bg = getAvatarColor(name);
+            if (avatarUrl) {
+                return `<span class="author-avatar ${sizeClass}" style="background:${bg};">
+                    <img src="${avatarUrl}" alt="${name}" onerror="this.remove()">
+                    <span>${initials}</span>
+                </span>`;
+            }
+            return `<span class="author-avatar ${sizeClass}" style="background:${bg};">${initials}</span>`;
+        };
+
+        const DEFAULT_POSTS = [
+            {
+                id: 1,
+                slug: "peluncuran-blog-sitenexs-com-berita-acara-informasi-tulisan-pengguna",
+                title: "Peluncuran blog.sitenexs.com untuk Berita, Acara, Informasi & Tulisan Pengguna",
+                category: "Berita",
+                summary: "Halaman blog.sitenexs.com kini tersedia sebagai ruang publikasi artikel berita, jadwal acara, informasi, dan tulisan yang ditulis langsung oleh pengguna.",
+                content: "Portal blog.sitenexs.com disiapkan untuk menyatukan informasi perkembangan Sitenexs, jadwal kegiatan, serta tulisan dari para pengguna dalam satu aliran artikel yang mudah dibaca.\n\nSetiap artikel dibuka di halaman tersendiri agar pembaca dapat fokus pada isi tulisan, menyukai atau menyimpan artikel, serta berdiskusi melalui kolom komentar.\n\nPembaca juga dapat menyaring artikel berdasarkan kategori Berita, Acara, atau Informasi, mencari kata kunci tertentu, maupun menulis artikel baru setelah masuk dengan akun /profile.",
+                author: "Sitenexs",
+                authorUid: "",
+                authorAvatar: "https://sitenexs.com/assets/logo/logo.png",
+                date: "16 Des 2026",
+                isoDate: "2026-12-16",
+                readTime: "3 mnt baca",
+                image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80",
+                featured: true,
+                isUser: false,
+                likes: 24,
+                comments: [{ name: "Raka", text: "Halaman artikelnya sekarang terpisah dan terasa jauh lebih lega." }]
+            },
+            {
+                id: 2,
+                slug: "sesi-berbagi-menyusun-katalog-produk-alur-pesanan-website-umkm",
+                title: "Sesi Berbagi: Menyusun Katalog Produk & Alur Pesanan Website UMKM",
+                category: "Acara",
+                summary: "Catatan acara diskusi mengenai penataan informasi produk, foto, dan jalur kontak agar pengunjung website lebih mudah melakukan pemesanan.",
+                content: "Sesi ini membahas cara menyusun halaman produk yang ringkas namun jelas sehingga calon pelanggan tidak kebingungan saat mencari informasi harga, spesifikasi, atau cara memesan.\n\nTerbuka untuk siapa saja yang sedang mengelola atau merencanakan website usaha.",
+                author: "Tim Acara",
+                authorUid: "",
+                authorAvatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
+                date: "15 Des 2026 • 19:30 WIB",
+                isoDate: "2026-12-15",
+                readTime: "3 mnt baca",
+                image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80",
+                featured: false,
+                isUser: false,
+                eventDate: "22 Des 2026 • 19:30 WIB",
+                eventPlace: "Online Meeting",
+                likes: 16,
+                comments: []
+            },
+            {
+                id: 3,
+                slug: "hal-yang-perlu-disiapkan-sebelum-memesan-website-usaha",
+                title: "Hal yang Perlu Disiapkan Sebelum Memesan Website Usaha",
+                category: "Informasi",
+                summary: "Informasi ringkas mengenai bahan teks, gambar, dan kebutuhan fitur dasar agar pengerjaan website berjalan lancar.",
+                content: "Menyiapkan bahan sejak awal membantu proses pembuatan website lebih terarah.\n\nSiapkan profil singkat usaha, daftar layanan atau produk utama, kontak yang aktif, serta contoh tampilan atau referensi yang Anda sukai.",
+                author: "Nadia Putri",
+                authorUid: "",
+                authorAvatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80",
+                date: "14 Des 2026",
+                isoDate: "2026-12-14",
+                readTime: "3 mnt baca",
+                image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80",
+                featured: false,
+                isUser: true,
+                likes: 14,
+                comments: []
+            },
+            {
+                id: 4,
+                slug: "pertemuan-komunitas-catatan-transaksi-laporan-kas-berbasis-web",
+                title: "Pertemuan Komunitas: Catatan Transaksi & Laporan Kas Berbasis Web",
+                category: "Acara",
+                summary: "Agenda berbagi pengalaman penggunaan pencatatan pemasukan, pengeluaran, dan rekap harian di browser.",
+                content: "Pertemuan ini membahas praktik pencatatan transaksi harian agar rekap keuangan tetap tertib tanpa bergantung pada catatan kertas terpisah.",
+                author: "Komunitas",
+                authorUid: "",
+                authorAvatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80",
+                date: "12 Des 2026 • 16:00 WIB",
+                isoDate: "2026-12-12",
+                readTime: "2 mnt baca",
+                image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
+                featured: false,
+                isUser: false,
+                eventDate: "28 Des 2026 • 16:00 WIB",
+                eventPlace: "Ruang Diskusi Online",
+                likes: 11,
+                comments: []
+            }
+        ];
+
+        let posts = JSON.parse(localStorage.getItem('sitenexs_seo_posts') || 'null') || [...DEFAULT_POSTS];
+        posts = posts.map(p => ({
+            ...p,
+            slug: p.slug || slugify(p.title),
+            isoDate: p.isoDate || '2026-12-16',
+            authorUid: p.authorUid || '',
+            authorAvatar: p.authorUid ? getSupabaseAvatarUrl(p.authorUid) : (p.authorAvatar || '')
+        }));
+
+        let saved = JSON.parse(localStorage.getItem('sitenexs_seo_saved') || '[]');
+        let liked = JSON.parse(localStorage.getItem('sitenexs_seo_liked') || '[]');
+
+        let channel = 'Semua';
+        let query = '';
+        let sortBy = 'newest';
+        let activeArticleId = null;
+
+        function getArticleUrl(post) {
+            return `${SITE_ORIGIN}/#artikel-${post.id}-${post.slug}`;
+        }
+
+        function updateSeoMeta(post) {
+            const descEl = document.querySelector('meta[name="description"]');
+            const canonicalEl = document.getElementById('canonicalLink');
+            const ogTitleEl = document.getElementById('ogTitle');
+            const ogDescEl = document.getElementById('ogDesc');
+            const ogUrlEl = document.getElementById('ogUrl');
+            const ogImageEl = document.getElementById('ogImage');
+            const schemaEl = document.getElementById('jsonLdSchema');
+
+            if (post) {
+                const url = getArticleUrl(post);
+                document.title = `${post.title} — blog.sitenexs.com`;
+                if (descEl) descEl.setAttribute('content', post.summary);
+                if (canonicalEl) canonicalEl.setAttribute('href', url);
+                if (ogTitleEl) ogTitleEl.setAttribute('content', post.title);
+                if (ogDescEl) ogDescEl.setAttribute('content', post.summary);
+                if (ogUrlEl) ogUrlEl.setAttribute('content', url);
+                if (ogImageEl) ogImageEl.setAttribute('content', post.image);
+                if (schemaEl) {
+                    schemaEl.textContent = JSON.stringify({
+                        "@context": "https://schema.org",
+                        "@type": "Article",
+                        "headline": post.title,
+                        "description": post.summary,
+                        "image": [post.image],
+                        "datePublished": post.isoDate || "2026-12-16",
+                        "author": {
+                            "@type": "Person",
+                            "name": post.author,
+                            ...(post.authorAvatar ? { "image": post.authorAvatar } : {})
+                        },
+                        "publisher": {
+                            "@type": "Organization",
+                            "name": "Sitenexs",
+                            "logo": {
+                                "@type": "ImageObject",
+                                "url": "https://sitenexs.com/assets/logo/logo.png"
+                            }
+                        },
+                        "mainEntityOfPage": url
+                    }, null, 2);
+                }
+            } else {
+                document.title = 'Sitenexs Blog — Artikel, Berita, Acara & Informasi';
+                if (descEl) descEl.setAttribute('content', 'Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.');
+                if (canonicalEl) canonicalEl.setAttribute('href', `${SITE_ORIGIN}/`);
+                if (ogTitleEl) ogTitleEl.setAttribute('content', 'Sitenexs Blog — Artikel, Berita, Acara & Informasi');
+                if (ogDescEl) ogDescEl.setAttribute('content', 'Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.');
+                if (ogUrlEl) ogUrlEl.setAttribute('content', `${SITE_ORIGIN}/`);
+                if (schemaEl) {
+                    schemaEl.textContent = JSON.stringify({
+                        "@context": "https://schema.org",
+                        "@type": "Blog",
+                        "name": "Sitenexs Blog",
+                        "url": `${SITE_ORIGIN}/`,
+                        "description": "Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com."
+                    }, null, 2);
+                }
+            }
+        }
+
+        function saveState() {
+            localStorage.setItem('sitenexs_seo_posts', JSON.stringify(posts));
+            localStorage.setItem('sitenexs_seo_saved', JSON.stringify(saved));
+            localStorage.setItem('sitenexs_seo_liked', JSON.stringify(liked));
+        }
+
+        window.toggleDrawer = function(open) {
+            document.getElementById('drawer').classList.toggle('open', open);
+            document.getElementById('drawerBackdrop').classList.toggle('open', open);
+        };
+        document.getElementById('menuToggle').addEventListener('click', () => window.toggleDrawer(true));
+
+        function catClass(cat) {
+            if (cat === 'Acara') return 'acara';
+            if (cat === 'Informasi') return 'informasi';
+            return '';
+        }
+
+        function syncRouteFromHash() {
+            const hash = window.location.hash || '';
+            const match = hash.match(/^#artikel-(\d+)/);
+            if (match) {
+                const id = Number(match[1]);
+                if (posts.some(p => p.id === id)) {
+                    renderArticlePage(id, false);
+                    return;
+                }
+            }
+            window.showHomePage(false);
+        }
+
+        window.showHomePage = function(updateHash) {
+            activeArticleId = null;
+            document.getElementById('articlePage').classList.add('hidden');
+            document.getElementById('homePage').classList.remove('hidden');
+            updateSeoMeta(null);
+            if (updateHash && window.location.hash.startsWith('#artikel-')) {
+                history.pushState(null, '', '#top');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderLead();
+            renderList();
+        };
+
+        window.navigateChannel = function(nextChannel) {
+            window.showHomePage(true);
+            window.setChannel(nextChannel);
+        };
+
+        window.openArticlePage = function(id) {
+            renderArticlePage(id, true);
+        };
+
+        function renderArticlePage(id, pushHash) {
+            const p = posts.find(x => x.id === id);
+            if (!p) return;
+            activeArticleId = id;
+
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('articlePage').classList.remove('hidden');
+            updateSeoMeta(p);
+
+            if (pushHash) {
+                history.pushState(null, '', `#artikel-${id}-${p.slug}`);
+            }
+
+            const catEl = document.getElementById('pageCategoryLabel');
+            catEl.className = `cat-tag ${catClass(p.category)}`;
+            catEl.textContent = p.category + (p.isUser ? ' • Tulisan User' : '');
+
+            document.getElementById('pageTitle').textContent = p.title;
+            document.getElementById('pageSummary').textContent = p.summary;
+
+            const avatarContainer = document.getElementById('pageAuthorAvatar');
+            avatarContainer.outerHTML = window.renderAvatarHtml(p.author, p.authorAvatar, 'lg').replace('<span class="author-avatar', '<span id="pageAuthorAvatar" class="author-avatar');
+
+            document.getElementById('pageAuthor').textContent = p.author;
+            document.getElementById('pageAuthorBadge').innerHTML = p.authorUid && activeAccount && activeAccount.uid === p.authorUid ? getBadgeHtml(activeAccount, true) : '';
+            document.getElementById('pageDate').textContent = p.date;
+            document.getElementById('pageRead').textContent = p.readTime;
+            document.getElementById('pageCanonicalText').textContent = getArticleUrl(p);
+
+            const imgEl = document.getElementById('pageImg');
+            imgEl.style.display = 'block';
+            imgEl.src = p.image;
+            imgEl.alt = p.title;
+
+            const evBox = document.getElementById('pageEventBox');
+            if (p.category === 'Acara') {
+                evBox.classList.remove('hidden');
+                document.getElementById('pageEventText').textContent = `${p.eventDate || p.date} — ${p.eventPlace || 'Online'}`;
+            } else {
+                evBox.classList.add('hidden');
+            }
+
+            document.getElementById('pageBody').innerHTML = p.content
+                .split('\n')
+                .filter(Boolean)
+                .map(line => `<p>${line}</p>`)
+                .join('');
+
+            if (activeAccount && activeAccount.name) {
+                document.getElementById('commentAuthor').value = activeAccount.name;
+            }
+
+            renderPageActions(p);
+            renderPageComments(p);
+            renderRelatedPosts(p.id);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderPageActions(p) {
+            const isLiked = liked.includes(p.id);
+            const isSaved = saved.includes(p.id);
+            document.getElementById('pageActions').innerHTML = `
+                <button onclick="toggleLike(${p.id})" class="action-link ${isLiked ? 'active' : ''}">
+                    <i class="${isLiked ? 'fas' : 'far'} fa-heart"></i> Suka (${p.likes})
+                </button>
+                <button onclick="toggleSave(${p.id})" class="action-link ${isSaved ? 'active' : ''}">
+                    <i class="${isSaved ? 'fas' : 'far'} fa-bookmark"></i> ${isSaved ? 'Tersimpan' : 'Simpan'}
+                </button>
+            `;
+        }
+
+        function renderPageComments(p) {
+            const list = p.comments || [];
+            document.getElementById('pageCommentCount').textContent = list.length;
+            document.getElementById('pageComments').innerHTML = list.length
+                ? list.map(c => `<div class="comment-row"><strong style="font-size:0.86rem;">${c.name}</strong><p style="font-size:0.92rem; color:var(--ink-secondary); margin-top:0.2rem;">${c.text}</p></div>`).join('')
+                : `<p style="font-size:0.86rem; color:var(--ink-muted);">Belum ada komentar.</p>`;
+        }
+
+        function renderRelatedPosts(currentId) {
+            const others = posts.filter(x => x.id !== currentId).slice(0, 3);
+            document.getElementById('relatedPosts').innerHTML = others.map(item => `
+                <div class="related-item" onclick="openArticlePage(${item.id})">
+                    <div class="post-meta" style="margin-bottom:0.2rem;">
+                        <span class="cat-tag ${catClass(item.category)}">${item.category}</span>
+                        <span>• ${item.date}</span>
+                        <span class="author-chip">
+                            ${window.renderAvatarHtml(item.author, item.authorAvatar, 'sm')}
+                            <span>${item.author}</span>
+                        </span>
+                    </div>
+                    <div class="related-title">${item.title}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderLead() {
+            const box = document.getElementById('leadContainer');
+            const lead = posts.find(p => p.featured) || posts[0];
+            if (channel !== 'Semua' || query.trim() !== '' || !lead) {
+                box.innerHTML = '';
+                return;
+            }
+            box.innerHTML = `
+                <article class="lead-post" onclick="openArticlePage(${lead.id})">
+                    <div class="lead-img">
+                        <img src="${lead.image}" alt="${lead.title}" onerror="this.style.display='none'">
+                    </div>
+                    <div class="post-meta">
+                        <span class="cat-tag ${catClass(lead.category)}">${lead.category}</span>
+                        ${lead.isUser ? `<span class="user-tag">• Tulisan User</span>` : ''}
+                        <span>• ${lead.date}</span>
+                        <span>• ${lead.readTime}</span>
+                    </div>
+                    <h2 class="lead-title">${lead.title}</h2>
+                    <p class="lead-excerpt">${lead.summary}</p>
+                    <div class="post-foot">
+                        <span class="author-chip">
+                            ${window.renderAvatarHtml(lead.author, lead.authorAvatar)}
+                            <span class="post-author">${lead.author}</span>
+                        </span>
+                        <span style="color:var(--primary); font-weight:600;">Buka halaman artikel →</span>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderList() {
+            const box = document.getElementById('listContainer');
+            const empty = document.getElementById('emptyState');
+            const counter = document.getElementById('resultCounter');
+
+            let items = posts.filter(p => {
+                const okCat = channel === 'Semua' || (channel === 'Tersimpan' ? saved.includes(p.id) : p.category === channel);
+                const q = query.toLowerCase().trim();
+                const okQ = !q || p.title.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q) || p.author.toLowerCase().includes(q);
+                return okCat && okQ;
+            });
+
+            if (sortBy === 'popular') items = [...items].sort((a, b) => b.likes - a.likes);
+            else if (sortBy === 'user') items = [...items].sort((a, b) => Number(b.isUser) - Number(a.isUser) || b.id - a.id);
+            else items = [...items].sort((a, b) => b.id - a.id);
+
+            counter.textContent = `${items.length} artikel`;
+
+            if (!items.length) {
+                box.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+
+            empty.style.display = 'none';
+            box.innerHTML = items.map(p => {
+                const isLiked = liked.includes(p.id);
+                const isSaved = saved.includes(p.id);
+                return `
+                    <article class="post-row" onclick="openArticlePage(${p.id})">
+                        <div class="post-thumb">
+                            <img src="${p.image}" alt="${p.title}" onerror="this.style.display='none'">
+                        </div>
+                        <div>
+                            <div class="post-meta">
+                                <span class="cat-tag ${catClass(p.category)}">${p.category}</span>
+                                ${p.isUser ? `<span class="user-tag">• Tulisan User</span>` : ''}
+                                <span>• ${p.date}</span>
+                                <span>• ${p.readTime}</span>
+                            </div>
+                            <h3 class="post-row-title">${p.title}</h3>
+                            <p class="post-row-excerpt">${p.summary}</p>
+                            <div class="post-foot">
+                                <span class="author-chip">
+                                    ${window.renderAvatarHtml(p.author, p.authorAvatar)}
+                                    <span class="post-author">${p.author}</span>
+                                </span>
+                                <div class="post-actions" onclick="event.stopPropagation()">
+                                    <button onclick="toggleLike(${p.id})" class="action-link ${isLiked ? 'active' : ''}">
+                                        <i class="${isLiked ? 'fas' : 'far'} fa-heart"></i> ${p.likes}
+                                    </button>
+                                    <button onclick="toggleSave(${p.id})" class="action-link ${isSaved ? 'active' : ''}">
+                                        <i class="${isSaved ? 'fas' : 'far'} fa-bookmark"></i> ${isSaved ? 'Tersimpan' : 'Simpan'}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        window.setChannel = function(nextChannel) {
+            channel = nextChannel;
+            document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === channel));
+            document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === channel));
+            renderLead();
+            renderList();
+        };
+
+        window.handleSearch = function(val) {
+            query = val;
+            renderLead();
+            renderList();
+        };
+
+        window.handleSort = function(val) {
+            sortBy = val;
+            renderList();
+        };
+
+        window.resetView = function() {
+            channel = 'Semua';
+            query = '';
+            sortBy = 'newest';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('sortSelect').value = 'newest';
+            window.setChannel('Semua');
+        };
+
+        window.toggleLike = function(id) {
+            const p = posts.find(x => x.id === id);
+            if (!p) return;
+            if (liked.includes(id)) {
+                liked = liked.filter(x => x !== id);
+                p.likes = Math.max(0, p.likes - 1);
+            } else {
+                liked.push(id);
+                p.likes += 1;
+            }
+            saveState();
+            renderList();
+            if (activeArticleId === id) renderPageActions(p);
+        };
+
+        window.toggleSave = function(id) {
+            if (saved.includes(id)) {
+                saved = saved.filter(x => x !== id);
+                window.showToast('Dihapus dari tersimpan');
+            } else {
+                saved.push(id);
+                window.showToast('Disimpan ke daftar bacaan');
+            }
+            saveState();
+            renderList();
+            if (activeArticleId === id) {
+                const p = posts.find(x => x.id === id);
+                if (p) renderPageActions(p);
+            }
+        };
+
+        window.addComment = function(e) {
+            e.preventDefault();
+            const p = posts.find(x => x.id === activeArticleId);
+            if (!p) return;
+            const name = document.getElementById('commentAuthor').value.trim();
+            const text = document.getElementById('commentInput').value.trim();
+            p.comments = p.comments || [];
+            p.comments.unshift({ name, text });
+            saveState();
+            document.getElementById('commentInput').value = '';
+            renderPageComments(p);
+            window.showToast('Komentar ditambahkan');
+        };
+
+        window.confirmRSVP = function(btn) {
+            btn.textContent = 'Tercatat Hadir';
+            window.showToast('Kehadiran tercatat');
+        };
+
+        window.sharePost = function() {
+            const p = posts.find(x => x.id === activeArticleId);
+            const shareUrl = p ? getArticleUrl(p) : window.location.href;
+            navigator.clipboard?.writeText(shareUrl).catch(() => {});
+            window.showToast('Tautan artikel disalin');
+        };
+
+        window.openSeoModal = function() {
+            const urls = [
+                `  <url>\n    <loc>${SITE_ORIGIN}/</loc>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>`,
+                ...posts.map(p => `  <url>\n    <loc>${getArticleUrl(p)}</loc>\n    <lastmod>${p.isoDate || '2026-12-16'}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`)
+            ].join('\n');
+
+            document.getElementById('sitemapOutput').textContent =
+`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls}
+</urlset>`;
+
+            document.getElementById('jsonLdOutput').textContent = document.getElementById('jsonLdSchema').textContent;
+            document.getElementById('seoModal').classList.add('open');
+        };
+
+        window.closeSeoModal = function() {
+            document.getElementById('seoModal').classList.remove('open');
+        };
+
+        window.copyText = function(elId) {
+            const txt = document.getElementById(elId)?.textContent || '';
+            navigator.clipboard?.writeText(txt).catch(() => {});
+            window.showToast('Disalin ke clipboard');
+        };
+
+        window.openWriteModal = function() {
+            const acc = window.getActiveWriterAccount();
+            if (!acc || !acc.uid) {
+                window.location.assign(getSignInRedirectUrl());
+                return;
+            }
+
+            document.getElementById('writeAuthor').value = acc.name;
+            document.getElementById('writeIdentityName').textContent = acc.name;
+            document.getElementById('writeIdentityBusiness').textContent = acc.businessName || 'Akun Sitenexs';
+            document.getElementById('writeIdentityBadge').innerHTML = getBadgeHtml(acc, true);
+
+            const avatarEl = document.getElementById('writeIdentityAvatar');
+            avatarEl.outerHTML = window.renderAvatarHtml(acc.name, acc.avatarUrl, 'lg').replace('<span class="author-avatar', '<span id="writeIdentityAvatar" class="author-avatar');
+
+            document.getElementById('writeModal').classList.add('open');
+        };
+
+        window.closeWrite = function() {
+            document.getElementById('writeModal').classList.remove('open');
+        };
+
+        window.toggleEventInputs = function(cat) {
+            document.getElementById('writeEventInputs').style.display = cat === 'Acara' ? 'grid' : 'none';
+        };
+
+        window.publishPost = function(e) {
+            e.preventDefault();
+            const acc = window.getActiveWriterAccount();
+            if (!acc || !acc.uid) {
+                window.showToast('Sesi login berakhir, silakan masuk kembali');
+                window.location.assign(getSignInRedirectUrl());
+                return;
+            }
+
+            const author = acc.name;
+            const authorUid = acc.uid;
+            const authorAvatar = acc.avatarUrl || '';
+            const category = document.getElementById('writeCategory').value;
+            const title = document.getElementById('writeTitle').value.trim();
+            const summary = document.getElementById('writeSummary').value.trim();
+            const content = document.getElementById('writeContent').value.trim();
+            const image = document.getElementById('writeImage').value.trim() || document.getElementById('writePreset').value;
+
+            const mins = Math.max(1, Math.ceil(content.split(/\s+/).filter(Boolean).length / 180));
+            const now = new Date();
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+            const date = `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+            const isoDate = now.toISOString().slice(0, 10);
+
+            const newId = Date.now();
+            posts.unshift({
+                id: newId,
+                slug: slugify(title),
+                title,
+                category,
+                summary,
+                content,
+                author,
+                authorUid,
+                authorAvatar,
+                date,
+                isoDate,
+                readTime: `${mins} mnt baca`,
+                image,
+                featured: false,
+                isUser: true,
+                eventDate: category === 'Acara' ? (document.getElementById('writeEventDate').value.trim() || date) : null,
+                eventPlace: category === 'Acara' ? (document.getElementById('writeEventPlace').value.trim() || 'Online') : null,
+                likes: 1,
+                comments: []
+            });
+
+            saveState();
+            e.target.reset();
+            window.toggleEventInputs('Berita');
+            window.closeWrite();
+            window.resetView();
+            window.showToast('Artikel diterbitkan');
+            window.openArticlePage(newId);
+        };
+
+        window.showToast = function(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            setTimeout(() => el.classList.remove('show'), 2600);
+        };
+
+        window.addEventListener('hashchange', syncRouteFromHash);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateAuthUI();
+            syncRouteFromHash();
+        });
+    </script>
+</body>
+</html>
