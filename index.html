@@ -15,7 +15,13 @@
     <meta id="ogTitle" property="og:title" content="Sitenexs Blog - Artikel, Berita, Acara & Informasi">
     <meta id="ogDesc" property="og:description" content="Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.">
     <meta id="ogUrl" property="og:url" content="https://blog.sitenexs.com/">
-    <meta id="ogImage" property="og:image" content="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80">
+    <meta id="ogImage" property="og:image" content="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80">
+    <meta id="ogImageWidth" property="og:image:width" content="1200">
+    <meta id="ogImageHeight" property="og:image:height" content="630">
+    <meta id="twitterCard" name="twitter:card" content="summary_large_image">
+    <meta id="twitterTitle" name="twitter:title" content="Sitenexs Blog - Artikel, Berita, Acara & Informasi">
+    <meta id="twitterDesc" name="twitter:description" content="Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.">
+    <meta id="twitterImage" name="twitter:image" content="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80">
 
     <script id="jsonLdSchema" type="application/ld+json">
     {
@@ -84,40 +90,65 @@
             display: none !important;
         }
 
-        /* ==================== AVATAR PENULIS ==================== */
+        /* ==================== NAMA & CENTANG BIRU SEJAJAR ==================== */
+        .name-with-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.28rem;
+            line-height: 1.25;
+            vertical-align: middle;
+        }
+
+        .verified-icon {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+            object-fit: contain;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        /* ==================== AVATAR PENULIS & KOMENTATOR ==================== */
         .author-chip {
             display: inline-flex;
             align-items: center;
-            gap: 0.45rem;
+            gap: 0.5rem;
+            line-height: 1.25;
         }
 
         .author-avatar {
-            width: 22px;
-            height: 22px;
+            width: 24px;
+            height: 24px;
             border-radius: 50%;
             overflow: hidden;
             flex-shrink: 0;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.62rem;
+            font-size: 0.64rem;
             font-weight: 700;
             color: #ffffff;
             background: var(--primary);
-            border: 1px solid rgba(15, 23, 42, 0.08);
+            border: 1px solid rgba(15, 23, 42, 0.1);
             text-transform: uppercase;
         }
 
         .author-avatar.lg {
-            width: 34px;
-            height: 34px;
-            font-size: 0.78rem;
+            width: 36px;
+            height: 36px;
+            font-size: 0.8rem;
+        }
+
+        .author-avatar.md {
+            width: 32px;
+            height: 32px;
+            font-size: 0.74rem;
         }
 
         .author-avatar.sm {
-            width: 18px;
-            height: 18px;
-            font-size: 0.56rem;
+            width: 20px;
+            height: 20px;
+            font-size: 0.58rem;
         }
 
         .author-avatar img {
@@ -135,19 +166,12 @@
             display: none;
         }
 
-        .verified-icon {
-            width: 14px;
-            height: 14px;
-            object-fit: contain;
-            vertical-align: middle;
-        }
-
-        /* ==================== HEADER ==================== */
+        /* ==================== HEADER & NAVBAR ==================== */
         .site-header {
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(255, 255, 255, 0.94);
+            background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--line);
         }
@@ -157,20 +181,21 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 1.25rem;
+            gap: 1.5rem;
         }
 
         .brand {
             display: inline-flex;
             align-items: center;
-            gap: 0.6rem;
+            gap: 0.55rem;
             font-weight: 800;
-            font-size: 1.14rem;
+            font-size: 1.12rem;
             letter-spacing: -0.02em;
             cursor: pointer;
             background: none;
             border: none;
             color: var(--ink);
+            flex-shrink: 0;
         }
 
         .brand img {
@@ -183,30 +208,31 @@
 
         .brand-domain {
             font-weight: 600;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             color: var(--primary);
             background: var(--primary-soft);
-            padding: 0.16rem 0.5rem;
-            border-radius: 6px;
+            padding: 0.16rem 0.52rem;
+            border-radius: 999px;
         }
 
         .nav-list {
             display: flex;
             align-items: center;
-            gap: 1.4rem;
+            gap: 1.5rem;
             list-style: none;
         }
 
         .nav-item-btn {
             background: none;
             border: none;
-            font-size: 0.88rem;
+            font-size: 0.87rem;
             font-weight: 600;
             color: var(--ink-secondary);
             cursor: pointer;
-            padding: 0.35rem 0;
+            padding: 0.45rem 0;
             border-bottom: 2px solid transparent;
             transition: color 0.18s, border-color 0.18s;
+            white-space: nowrap;
         }
 
         .nav-item-btn:hover,
@@ -219,6 +245,7 @@
             display: flex;
             align-items: center;
             gap: 0.55rem;
+            flex-shrink: 0;
         }
 
         .btn {
@@ -226,14 +253,15 @@
             align-items: center;
             justify-content: center;
             gap: 0.42rem;
-            padding: 0.54rem 0.95rem;
+            padding: 0.52rem 0.92rem;
             border-radius: var(--radius-sm);
-            font-size: 0.84rem;
+            font-size: 0.83rem;
             font-weight: 600;
             cursor: pointer;
             border: 1px solid transparent;
             transition: all 0.18s ease;
             white-space: nowrap;
+            line-height: 1.2;
         }
 
         .btn-primary {
@@ -258,7 +286,7 @@
         }
 
         .btn-sm {
-            padding: 0.4rem 0.75rem;
+            padding: 0.42rem 0.76rem;
             font-size: 0.8rem;
         }
 
@@ -490,8 +518,11 @@
             color: var(--primary);
             background: var(--primary-soft);
             border: 1px solid #bfdbfe;
-            padding: 0.05rem 0.4rem;
+            padding: 0.05rem 0.42rem;
             border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            line-height: 1.25;
         }
 
         .lead-title {
@@ -664,8 +695,8 @@
         .article-author-bar {
             display: flex;
             align-items: center;
-            gap: 0.65rem;
-            padding: 0.75rem 0;
+            gap: 0.7rem;
+            padding: 0.8rem 0;
             border-top: 1px solid var(--line-soft);
             border-bottom: 1px solid var(--line-soft);
             margin-bottom: 1.65rem;
@@ -674,7 +705,7 @@
         .article-author-meta {
             display: flex;
             flex-direction: column;
-            line-height: 1.35;
+            gap: 0.15rem;
         }
 
         .article-author-sub {
@@ -775,15 +806,51 @@
             color: var(--primary);
         }
 
+        /* ==================== KOMENTAR BERBENTUK PROFIL ==================== */
         .comment-area {
             margin-top: 2.25rem;
             padding-top: 1.75rem;
             border-top: 1px solid var(--line);
         }
 
+        .comment-profile-form {
+            background: var(--canvas-subtle);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 1rem 1.1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .comment-profile-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 0.85rem;
+            flex-wrap: wrap;
+        }
+
+        .comment-profile-sub {
+            font-size: 0.76rem;
+            color: var(--ink-muted);
+        }
+
         .comment-row {
-            padding: 0.8rem 0;
+            padding: 0.9rem 0;
             border-bottom: 1px solid var(--line-soft);
+        }
+
+        .comment-row-top {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .comment-row-text {
+            font-size: 0.9rem;
+            color: var(--ink-secondary);
+            padding-left: 2.3rem;
         }
 
         /* ==================== MODAL TULIS ARTIKEL ==================== */
@@ -1163,9 +1230,9 @@
                 <div class="article-author-bar">
                     <div id="pageAuthorAvatar" class="author-avatar lg"></div>
                     <div class="article-author-meta">
-                        <span style="display:inline-flex; align-items:center; gap:0.25rem;">
-                            <span id="pageAuthor" style="font-weight:700; font-size:0.88rem; color:var(--ink);"></span>
-                            <span id="pageAuthorBadge"></span>
+                        <span class="name-with-badge">
+                            <span id="pageAuthor" style="font-weight:700; font-size:0.9rem; color:var(--ink);"></span>
+                            <span id="pageAuthorBadge" class="name-with-badge"></span>
                         </span>
                         <div class="article-author-sub">
                             <span id="pageDate"></span>
@@ -1197,11 +1264,33 @@
 
             <section class="comment-area">
                 <h3 style="font-size:1rem; font-weight:700; margin-bottom:0.9rem;">Komentar (<span id="pageCommentCount">0</span>)</h3>
-                <form onsubmit="addComment(event)" class="field-grid" style="margin-bottom:0.9rem;">
-                    <input type="text" id="commentAuthor" required class="input-ctrl" placeholder="Nama Anda">
-                    <div style="display:flex; gap:0.5rem;">
-                        <input type="text" id="commentInput" required class="input-ctrl" placeholder="Tulis komentar...">
-                        <button type="submit" class="btn btn-primary btn-sm">Kirim</button>
+                <form onsubmit="addComment(event)" class="comment-profile-form">
+                    <div class="comment-profile-header">
+                        <div class="author-chip">
+                            <span id="commentFormAvatar" class="author-avatar md"></span>
+                            <div>
+                                <div class="name-with-badge">
+                                    <span id="commentFormDisplayName" style="font-size:0.86rem; font-weight:700; color:var(--ink);">Pengunjung</span>
+                                    <span id="commentFormBadge" class="name-with-badge"></span>
+                                </div>
+                                <div id="commentFormSub" class="comment-profile-sub">Otomatis dari profil akun Sitenexs</div>
+                            </div>
+                        </div>
+                        <a href="https://sitenexs.com/profile/" id="commentProfileLink" class="btn btn-ghost btn-sm">Profil</a>
+                    </div>
+
+                    <div class="field-grid" style="margin-bottom:0.75rem;">
+                        <div>
+                            <label for="commentAuthor" style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:0.3rem; color:var(--ink-secondary);">Nama Profil</label>
+                            <input type="text" id="commentAuthor" required class="input-ctrl" placeholder="Nama profil Anda">
+                        </div>
+                        <div>
+                            <label for="commentInput" style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:0.3rem; color:var(--ink-secondary);">Isi Komentar</label>
+                            <div style="display:flex; gap:0.5rem;">
+                                <input type="text" id="commentInput" required class="input-ctrl" placeholder="Tulis komentar...">
+                                <button type="submit" class="btn btn-primary btn-sm">Kirim</button>
+                            </div>
+                        </div>
                     </div>
                 </form>
                 <div id="pageComments"></div>
@@ -1236,9 +1325,9 @@
                     <div class="author-chip">
                         <span id="writeIdentityAvatar" class="author-avatar lg"></span>
                         <div>
-                            <div style="font-size:0.86rem; font-weight:700; color:var(--ink); display:flex; align-items:center; gap:0.25rem;">
-                                <span id="writeIdentityName">Akun Sitenexs</span>
-                                <span id="writeIdentityBadge"></span>
+                            <div class="name-with-badge">
+                                <span id="writeIdentityName" style="font-size:0.86rem; font-weight:700; color:var(--ink);">Akun Sitenexs</span>
+                                <span id="writeIdentityBadge" class="name-with-badge"></span>
                             </div>
                             <div id="writeIdentityBusiness" style="font-size:0.75rem; color:var(--ink-muted);">Terhubung dengan /profile</div>
                         </div>
@@ -1287,7 +1376,7 @@
                 </div>
 
                 <div class="field">
-                    <label for="writeImageFile">Upload Gambar Sampul (Otomatis Jadi .PNG Setelah 1 Menit)</label>
+                    <label for="writeImageFile">Upload Gambar Sampul (Otomatis Jadi .PNG Ringan untuk OG Setelah 1 Menit)</label>
                     <div class="file-upload-box">
                         <div class="file-upload-info">
                             <i class="fas fa-image" style="color:var(--primary);"></i>
@@ -1335,6 +1424,8 @@
         const PROFILE_URL = 'https://sitenexs.com/profile/';
         const SIGN_IN_URL = 'https://account.sitenexs.com/sign-in/';
         const PNG_DELAY_MS = 60 * 1000;
+        const OG_WIDTH = 1200;
+        const OG_HEIGHT = 630;
 
         const firebaseConfig = {
             apiKey: 'AIzaSyDuN4zlRaSnmcUSuXE_E84IE7d3Mz8E-N4',
@@ -1385,18 +1476,49 @@
             return html;
         }
 
+        function syncCommentProfileForm() {
+            const commentAuthorInput = document.getElementById('commentAuthor');
+            const displayNameEl = document.getElementById('commentFormDisplayName');
+            const badgeEl = document.getElementById('commentFormBadge');
+            const subEl = document.getElementById('commentFormSub');
+            const profileLinkEl = document.getElementById('commentProfileLink');
+            const avatarEl = document.getElementById('commentFormAvatar');
+
+            const currentName = (activeAccount && activeAccount.name)
+                ? activeAccount.name
+                : (commentAuthorInput?.value.trim() || 'Pengunjung');
+            const currentAvatar = (activeAccount && activeAccount.avatarUrl) ? activeAccount.avatarUrl : '';
+
+            if (commentAuthorInput && activeAccount && activeAccount.name) {
+                commentAuthorInput.value = activeAccount.name;
+            }
+            if (displayNameEl) displayNameEl.textContent = currentName;
+            if (badgeEl) badgeEl.innerHTML = getBadgeHtml(activeAccount);
+            if (subEl) {
+                subEl.textContent = activeAccount && activeAccount.name
+                    ? `${activeAccount.businessName || 'Profil Sitenexs'} | Terhubung ke /profile`
+                    : 'Isi nama profil atau masuk akun /profile';
+            }
+            if (profileLinkEl) {
+                profileLinkEl.href = activeAccount?.uid ? buildProfileUrl(activeAccount.uid) : getSignInRedirectUrl();
+            }
+            if (avatarEl) {
+                avatarEl.outerHTML = window.renderAvatarHtml(currentName, currentAvatar, 'md')
+                    .replace('<span class="author-avatar', '<span id="commentFormAvatar" class="author-avatar');
+            }
+        }
+
         function updateAuthUI() {
             const profileBtn = document.getElementById('profileBtn');
             const authActionBtn = document.getElementById('authActionBtn');
             const drawerProfileLink = document.getElementById('drawerProfileLink');
             const drawerAuthLink = document.getElementById('drawerAuthLink');
             const editProfileLink = document.getElementById('editProfileLink');
-            const commentAuthorInput = document.getElementById('commentAuthor');
 
             if (activeAccount && activeAccount.name) {
                 const pUrl = buildProfileUrl(activeAccount.uid);
                 profileBtn.href = pUrl;
-                profileBtn.innerHTML = `${window.renderAvatarHtml(activeAccount.name, activeAccount.avatarUrl, 'sm')} <span>${activeAccount.name}</span> ${getBadgeHtml(activeAccount)}`;
+                profileBtn.innerHTML = `<span class="author-chip">${window.renderAvatarHtml(activeAccount.name, activeAccount.avatarUrl, 'sm')} <span class="name-with-badge"><span>${activeAccount.name}</span> ${getBadgeHtml(activeAccount)}</span></span>`;
 
                 authActionBtn.href = '#logout';
                 authActionBtn.innerHTML = `<i class="fas fa-sign-out-alt"></i> <span>Keluar</span>`;
@@ -1417,9 +1539,6 @@
                 };
 
                 if (editProfileLink) editProfileLink.href = pUrl;
-                if (commentAuthorInput && !commentAuthorInput.value.trim()) {
-                    commentAuthorInput.value = activeAccount.name;
-                }
             } else {
                 const loginHref = getSignInRedirectUrl();
                 profileBtn.href = loginHref;
@@ -1438,6 +1557,8 @@
 
                 if (editProfileLink) editProfileLink.href = loginHref;
             }
+
+            syncCommentProfileForm();
         }
 
         async function handleBlogLogout() {
@@ -1527,6 +1648,10 @@
             hydrateAccountFromUid(uidFromQuery, null);
         }
 
+        document.getElementById('commentAuthor')?.addEventListener('input', () => {
+            syncCommentProfileForm();
+        });
+
         window.getActiveWriterAccount = function() {
             return activeAccount;
         };
@@ -1542,8 +1667,8 @@
             window.openWriteModal();
         };
 
-        // ==================== KONVERSI GAMBAR KE PNG (JEDA 1 MENIT) ====================
-        function convertImageSrcToPngDataUrl(src) {
+        // ==================== KONVERSI GAMBAR OG RINGAN .PNG (JEDA 1 MENIT) ====================
+        function convertImageSrcToLightweightOgPng(src) {
             return new Promise((resolve) => {
                 if (!src) {
                     resolve('');
@@ -1553,11 +1678,25 @@
                 img.crossOrigin = 'anonymous';
                 img.onload = () => {
                     try {
+                        const natW = img.naturalWidth || img.width || OG_WIDTH;
+                        const natH = img.naturalHeight || img.height || OG_HEIGHT;
+
                         const canvas = document.createElement('canvas');
-                        canvas.width = img.naturalWidth || img.width || 1200;
-                        canvas.height = img.naturalHeight || img.height || 675;
+                        canvas.width = OG_WIDTH;
+                        canvas.height = OG_HEIGHT;
                         const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0);
+
+                        ctx.fillStyle = '#f8fafc';
+                        ctx.fillRect(0, 0, OG_WIDTH, OG_HEIGHT);
+
+                        // Skala proporsional agar seluruh ukuran foto mudah dibaca & tidak terpotong kasar
+                        const scale = Math.min(OG_WIDTH / natW, OG_HEIGHT / natH);
+                        const drawW = Math.max(1, Math.round(natW * scale));
+                        const drawH = Math.max(1, Math.round(natH * scale));
+                        const offsetX = Math.round((OG_WIDTH - drawW) / 2);
+                        const offsetY = Math.round((OG_HEIGHT - drawH) / 2);
+
+                        ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
                         resolve(canvas.toDataURL('image/png'));
                     } catch {
                         resolve(src);
@@ -1583,7 +1722,7 @@
             for (const p of posts) {
                 if (!p.image) continue;
                 if (!p.isPngConverted && p.pendingPngAt && now >= Number(p.pendingPngAt)) {
-                    const pngData = await convertImageSrcToPngDataUrl(p.image);
+                    const pngData = await convertImageSrcToLightweightOgPng(p.image);
                     if (pngData && pngData.startsWith('data:image/png')) {
                         p.imagePng = pngData;
                         p.image = pngData;
@@ -1606,7 +1745,7 @@
                         const pngBadgeEl = document.getElementById('pagePngStatus');
                         if (pageImgEl && activePost.image) pageImgEl.src = activePost.image;
                         if (pngBadgeEl && activePost.isPngConverted) {
-                            pngBadgeEl.innerHTML = `| <span class="png-badge">PNG Siap OG</span>`;
+                            pngBadgeEl.innerHTML = `| <span class="png-badge">PNG OG Ringan</span>`;
                         }
                     }
                 }
@@ -1670,7 +1809,7 @@
             const reader = new FileReader();
             reader.onload = (e) => {
                 uploadedCoverDataUrl = String(e.target?.result || '');
-                document.getElementById('writeImageFileName').textContent = `${file.name} - akan jadi .PNG 1 menit setelah terbit`;
+                document.getElementById('writeImageFileName').textContent = `${file.name} - jadi .PNG OG 1 menit setelah terbit`;
                 document.getElementById('clearUploadedImageBtn').classList.remove('hidden');
                 const previewImg = document.getElementById('writeImagePreviewImg');
                 const previewWrap = document.getElementById('writeImagePreviewWrap');
@@ -1721,22 +1860,22 @@
                 slug: "peluncuran-blog-sitenexs-com-berita-acara-informasi-tulisan-pengguna",
                 title: "Peluncuran blog.sitenexs.com untuk Berita, Acara, Informasi & Tulisan Pengguna",
                 category: "#Berita",
-                summary: "Halaman blog.sitenexs.com kini hadir dengan tata letak terstruktur, rubrik kategori, serta konversi gambar otomatis ke format PNG setelah jeda satu menit.",
-                content: "Portal blog.sitenexs.com disiapkan untuk menyatukan informasi perkembangan Sitenexs, jadwal kegiatan, serta tulisan dari para pengguna dalam satu aliran artikel yang mudah dibaca.\n\nSetiap artikel dibuka pada halaman tersendiri agar pembaca dapat fokus pada isi tulisan, menyukai atau menyimpan artikel, serta berdiskusi melalui kolom komentar.\n\nGambar yang diunggah akan otomatis dikonversi menjadi format PNG setelah satu menit agar lebih konsisten saat diindeks dan dibagikan ke WhatsApp maupun Facebook.",
+                summary: "Halaman blog.sitenexs.com kini hadir dengan tata letak terstruktur, rubrik kategori, serta konversi gambar otomatis ke format PNG ringan untuk OG.",
+                content: "Portal blog.sitenexs.com disiapkan untuk menyatukan informasi perkembangan Sitenexs, jadwal kegiatan, serta tulisan dari para pengguna dalam satu aliran artikel yang mudah dibaca.\n\nSetiap artikel dibuka pada halaman tersendiri agar pembaca dapat fokus pada isi tulisan, menyukai atau menyimpan artikel, serta berdiskusi melalui kolom komentar berbasis profil.\n\nGambar yang diunggah akan otomatis dikonversi menjadi format PNG berukuran ringan setelah satu menit agar mudah dibaca pratinjau WhatsApp, Instagram, maupun X/Twitter.",
                 author: "Sitenexs",
                 authorUid: "",
                 authorAvatar: "https://sitenexs.com/assets/logo/logo.png",
                 date: "16 Des 2026",
                 isoDate: "2026-12-16",
                 readTime: "3 mnt baca",
-                image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80",
+                image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
                 imagePng: "",
                 isPngConverted: false,
                 pendingPngAt: 0,
                 featured: true,
                 isUser: false,
                 likes: 24,
-                comments: [{ name: "Raka", text: "Halaman artikelnya sekarang terpisah dan terasa jauh lebih lega." }]
+                comments: [{ name: "Raka", avatar: "", text: "Halaman artikelnya sekarang terpisah dan terasa jauh lebih lega." }]
             },
             {
                 id: 2,
@@ -1751,7 +1890,7 @@
                 date: "15 Des 2026 | 19:30 WIB",
                 isoDate: "2026-12-15",
                 readTime: "3 mnt baca",
-                image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80",
+                image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80",
                 imagePng: "",
                 isPngConverted: false,
                 pendingPngAt: 0,
@@ -1775,7 +1914,7 @@
                 date: "14 Des 2026",
                 isoDate: "2026-12-14",
                 readTime: "3 mnt baca",
-                image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80",
+                image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
                 imagePng: "",
                 isPngConverted: false,
                 pendingPngAt: 0,
@@ -1797,7 +1936,7 @@
                 date: "12 Des 2026 | 16:00 WIB",
                 isoDate: "2026-12-12",
                 readTime: "2 mnt baca",
-                image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
+                image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
                 imagePng: "",
                 isPngConverted: false,
                 pendingPngAt: 0,
@@ -1842,6 +1981,9 @@
             const ogDescEl = document.getElementById('ogDesc');
             const ogUrlEl = document.getElementById('ogUrl');
             const ogImageEl = document.getElementById('ogImage');
+            const twTitleEl = document.getElementById('twitterTitle');
+            const twDescEl = document.getElementById('twitterDesc');
+            const twImageEl = document.getElementById('twitterImage');
             const schemaEl = document.getElementById('jsonLdSchema');
 
             if (post) {
@@ -1854,6 +1996,9 @@
                 if (ogDescEl) ogDescEl.setAttribute('content', post.summary);
                 if (ogUrlEl) ogUrlEl.setAttribute('content', url);
                 if (ogImageEl && activeImg) ogImageEl.setAttribute('content', activeImg);
+                if (twTitleEl) twTitleEl.setAttribute('content', post.title);
+                if (twDescEl) twDescEl.setAttribute('content', post.summary);
+                if (twImageEl && activeImg) twImageEl.setAttribute('content', activeImg);
                 if (schemaEl) {
                     schemaEl.textContent = JSON.stringify({
                         "@context": "https://schema.org",
@@ -1885,6 +2030,8 @@
                 if (ogTitleEl) ogTitleEl.setAttribute('content', 'Sitenexs Blog - Artikel, Berita, Acara & Informasi');
                 if (ogDescEl) ogDescEl.setAttribute('content', 'Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.');
                 if (ogUrlEl) ogUrlEl.setAttribute('content', `${SITE_ORIGIN}/`);
+                if (twTitleEl) twTitleEl.setAttribute('content', 'Sitenexs Blog - Artikel, Berita, Acara & Informasi');
+                if (twDescEl) twDescEl.setAttribute('content', 'Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.');
                 if (schemaEl) {
                     schemaEl.textContent = JSON.stringify({
                         "@context": "https://schema.org",
@@ -1980,7 +2127,7 @@
             document.getElementById('pageDate').textContent = p.date;
             document.getElementById('pageRead').textContent = p.readTime;
             document.getElementById('pagePngStatus').innerHTML = p.isPngConverted
-                ? `| <span class="png-badge">PNG Siap OG</span>`
+                ? `| <span class="png-badge">PNG OG Ringan</span>`
                 : (p.image ? `| <span>Konversi PNG 1 menit</span>` : '');
             document.getElementById('pageCanonicalText').textContent = getArticleUrl(p);
 
@@ -2008,10 +2155,7 @@
                 .map(line => `<p>${line}</p>`)
                 .join('');
 
-            if (activeAccount && activeAccount.name) {
-                document.getElementById('commentAuthor').value = activeAccount.name;
-            }
-
+            syncCommentProfileForm();
             renderPageActions(p);
             renderPageComments(p);
             renderRelatedPosts(p.id);
@@ -2035,7 +2179,22 @@
             const list = p.comments || [];
             document.getElementById('pageCommentCount').textContent = list.length;
             document.getElementById('pageComments').innerHTML = list.length
-                ? list.map(c => `<div class="comment-row"><strong style="font-size:0.86rem;">${c.name}</strong><p style="font-size:0.9rem; color:var(--ink-secondary); margin-top:0.2rem;">${c.text}</p></div>`).join('')
+                ? list.map(c => {
+                    const cAvatar = c.avatar || (c.uid ? getSupabaseAvatarUrl(c.uid) : '');
+                    const cBadge = c.uid && activeAccount && activeAccount.uid === c.uid ? getBadgeHtml(activeAccount) : '';
+                    return `
+                        <div class="comment-row">
+                            <div class="comment-row-top">
+                                ${window.renderAvatarHtml(c.name, cAvatar, 'md')}
+                                <span class="name-with-badge">
+                                    <strong style="font-size:0.86rem; color:var(--ink);">${c.name}</strong>
+                                    <span class="name-with-badge">${cBadge}</span>
+                                </span>
+                            </div>
+                            <p class="comment-row-text">${c.text}</p>
+                        </div>
+                    `;
+                }).join('')
                 : `<p style="font-size:0.84rem; color:var(--ink-muted);">Belum ada komentar.</p>`;
         }
 
@@ -2219,13 +2378,23 @@
             e.preventDefault();
             const p = posts.find(x => x.id === activeArticleId);
             if (!p) return;
-            const name = document.getElementById('commentAuthor').value.trim();
+            const name = (activeAccount && activeAccount.name)
+                ? activeAccount.name
+                : document.getElementById('commentAuthor').value.trim();
             const text = document.getElementById('commentInput').value.trim();
+            if (!name || !text) return;
+
             p.comments = p.comments || [];
-            p.comments.unshift({ name, text });
+            p.comments.unshift({
+                name,
+                uid: activeAccount?.uid || '',
+                avatar: activeAccount?.avatarUrl || '',
+                text
+            });
             saveState();
             document.getElementById('commentInput').value = '';
             renderPageComments(p);
+            syncCommentProfileForm();
             window.showToast('Komentar ditambahkan');
         };
 
@@ -2330,7 +2499,7 @@
             window.toggleEventInputs('');
             window.closeWrite();
             window.resetView();
-            window.showToast(image ? 'Artikel terbit - gambar jadi .PNG dalam 1 menit' : 'Artikel diterbitkan');
+            window.showToast(image ? 'Artikel terbit - gambar jadi .PNG ringan dalam 1 menit' : 'Artikel diterbitkan');
             window.openArticlePage(newId);
         };
 
