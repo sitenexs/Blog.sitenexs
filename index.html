@@ -4,50 +4,51 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sitenexs News - Berita, Acara, Informasi & Tulisan Komunitas</title>
-    <meta name="description" content="Portal berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.">
+    <title>Sitenexs Blog - Artikel, Berita, Acara & Informasi</title>
+    <meta name="description" content="Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="theme-color" content="#b91c1c">
+    <meta name="theme-color" content="#2563eb">
 
     <link id="canonicalLink" rel="canonical" href="https://blog.sitenexs.com/">
     <meta id="ogType" property="og:type" content="website">
-    <meta id="ogSiteName" property="og:site_name" content="Sitenexs News">
-    <meta id="ogTitle" property="og:title" content="Sitenexs News - Berita, Acara, Informasi & Tulisan Komunitas">
-    <meta id="ogDesc" property="og:description" content="Portal berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.">
+    <meta id="ogSiteName" property="og:site_name" content="Sitenexs Blog">
+    <meta id="ogTitle" property="og:title" content="Sitenexs Blog - Artikel, Berita, Acara & Informasi">
+    <meta id="ogDesc" property="og:description" content="Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.">
     <meta id="ogUrl" property="og:url" content="https://blog.sitenexs.com/">
     <meta id="ogImage" property="og:image" content="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80">
 
     <script id="jsonLdSchema" type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "NewsMediaOrganization",
-      "name": "Sitenexs News",
+      "@type": "Blog",
+      "name": "Sitenexs Blog",
       "url": "https://blog.sitenexs.com/",
-      "description": "Portal berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com."
+      "description": "Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com."
     }
     </script>
 
     <link rel="icon" type="image/png" href="https://sitenexs.com/assets/favicon/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700;6..72,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
         :root {
-            --news-red: #b91c1c;
-            --news-red-dark: #991b1b;
-            --ink: #111827;
-            --ink-secondary: #4b5563;
-            --ink-muted: #6b7280;
-            --line: #e5e7eb;
-            --line-soft: #f3f4f6;
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-soft: #eff6ff;
+            --ink: #0f172a;
+            --ink-secondary: #475569;
+            --ink-muted: #64748b;
+            --line: #e2e8f0;
+            --line-soft: #f1f5f9;
             --surface: #ffffff;
             --canvas: #ffffff;
-            --canvas-subtle: #f9fafb;
-            --footer-bg: #111827;
-            --radius: 8px;
-            --radius-sm: 6px;
+            --canvas-subtle: #f8fafc;
+            --footer-bg: #0b1329;
+            --radius: 12px;
+            --radius-sm: 8px;
         }
 
         * {
@@ -64,17 +65,13 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        .font-serif-news {
-            font-family: 'Newsreader', Georgia, serif;
-        }
-
         a {
             color: inherit;
             text-decoration: none;
         }
 
         button, input, select, textarea {
-            font-family: inherit;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
         .container {
@@ -85,41 +82,6 @@
 
         .hidden {
             display: none !important;
-        }
-
-        /* ==================== TOP DISPATCH BAR ==================== */
-        .dispatch-bar {
-            background: var(--ink);
-            color: #e5e7eb;
-            font-size: 0.76rem;
-            border-bottom: 2px solid var(--news-red);
-        }
-
-        .dispatch-inner {
-            min-height: 36px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            flex-wrap: wrap;
-            padding: 0.35rem 0;
-        }
-
-        .dispatch-live {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: #fca5a5;
-        }
-
-        .dispatch-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #ef4444;
         }
 
         /* ==================== AVATAR PENULIS ==================== */
@@ -141,8 +103,8 @@
             font-size: 0.62rem;
             font-weight: 700;
             color: #ffffff;
-            background: var(--news-red);
-            border: 1px solid rgba(17, 24, 39, 0.12);
+            background: var(--primary);
+            border: 1px solid rgba(15, 23, 42, 0.08);
             text-transform: uppercase;
         }
 
@@ -185,13 +147,13 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--line);
         }
 
         .header-row {
-            height: 68px;
+            height: 70px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -202,9 +164,8 @@
             display: inline-flex;
             align-items: center;
             gap: 0.6rem;
-            font-family: 'Newsreader', Georgia, serif;
             font-weight: 800;
-            font-size: 1.38rem;
+            font-size: 1.14rem;
             letter-spacing: -0.02em;
             cursor: pointer;
             background: none;
@@ -221,28 +182,25 @@
         }
 
         .brand-domain {
-            font-family: 'Plus Jakarta Sans', sans-serif;
             font-weight: 600;
-            font-size: 0.72rem;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--news-red);
-            background: #fef2f2;
-            padding: 0.15rem 0.45rem;
-            border-radius: 4px;
+            font-size: 0.78rem;
+            color: var(--primary);
+            background: var(--primary-soft);
+            padding: 0.16rem 0.5rem;
+            border-radius: 6px;
         }
 
         .nav-list {
             display: flex;
             align-items: center;
-            gap: 1.35rem;
+            gap: 1.4rem;
             list-style: none;
         }
 
         .nav-item-btn {
             background: none;
             border: none;
-            font-size: 0.86rem;
+            font-size: 0.88rem;
             font-weight: 600;
             color: var(--ink-secondary);
             cursor: pointer;
@@ -253,8 +211,8 @@
 
         .nav-item-btn:hover,
         .nav-item-btn.active {
-            color: var(--news-red);
-            border-bottom-color: var(--news-red);
+            color: var(--primary);
+            border-bottom-color: var(--primary);
         }
 
         .header-cta {
@@ -270,7 +228,7 @@
             gap: 0.42rem;
             padding: 0.54rem 0.95rem;
             border-radius: var(--radius-sm);
-            font-size: 0.83rem;
+            font-size: 0.84rem;
             font-weight: 600;
             cursor: pointer;
             border: 1px solid transparent;
@@ -279,12 +237,12 @@
         }
 
         .btn-primary {
-            background: var(--news-red);
+            background: var(--primary);
             color: #ffffff;
         }
 
         .btn-primary:hover {
-            background: var(--news-red-dark);
+            background: var(--primary-dark);
         }
 
         .btn-ghost {
@@ -296,12 +254,12 @@
         .btn-ghost:hover {
             color: var(--ink);
             background: var(--canvas-subtle);
-            border-color: #d1d5db;
+            border-color: #cbd5e1;
         }
 
         .btn-sm {
             padding: 0.4rem 0.75rem;
-            font-size: 0.78rem;
+            font-size: 0.8rem;
         }
 
         .menu-toggle {
@@ -317,7 +275,7 @@
         .drawer-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(17, 24, 39, 0.45);
+            background: rgba(15, 23, 42, 0.45);
             z-index: 200;
             display: none;
         }
@@ -345,10 +303,10 @@
             right: 0;
         }
 
-        /* ==================== HALAMAN DAFTAR BERITA ==================== */
+        /* ==================== HALAMAN DAFTAR ARTIKEL ==================== */
         .news-mast {
-            padding: 2.25rem 0 1.4rem 0;
-            border-bottom: 2px solid var(--ink);
+            padding: 2.5rem 0 1.5rem 0;
+            border-bottom: 1px solid var(--line);
             background: var(--canvas-subtle);
         }
 
@@ -361,26 +319,25 @@
         }
 
         .news-kicker {
-            font-size: 0.74rem;
-            font-weight: 800;
+            font-size: 0.76rem;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--news-red);
-            margin-bottom: 0.3rem;
+            letter-spacing: 0.06em;
+            color: var(--primary);
+            margin-bottom: 0.35rem;
         }
 
         .news-mast h1 {
-            font-family: 'Newsreader', Georgia, serif;
-            font-size: 2.25rem;
+            font-size: 2.1rem;
             font-weight: 800;
-            letter-spacing: -0.02em;
-            line-height: 1.15;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
             margin-bottom: 0.35rem;
         }
 
         .news-mast p {
             color: var(--ink-secondary);
-            font-size: 0.92rem;
+            font-size: 0.94rem;
         }
 
         .search-box {
@@ -400,22 +357,22 @@
 
         .search-box input {
             width: 100%;
-            padding: 0.56rem 0.85rem 0.56rem 2.2rem;
+            padding: 0.58rem 0.85rem 0.58rem 2.2rem;
             border: 1px solid var(--line);
             border-radius: var(--radius-sm);
-            font-size: 0.84rem;
+            font-size: 0.85rem;
             background: var(--surface);
             color: var(--ink);
             outline: none;
         }
 
         .search-box input:focus {
-            border-color: var(--news-red);
+            border-color: var(--primary);
         }
 
         .filter-row {
             margin-top: 1.5rem;
-            padding-top: 0.85rem;
+            padding-top: 0.9rem;
             border-top: 1px solid var(--line);
             display: flex;
             flex-wrap: wrap;
@@ -433,8 +390,8 @@
         .tab-btn {
             background: none;
             border: none;
-            font-size: 0.85rem;
-            font-weight: 700;
+            font-size: 0.86rem;
+            font-weight: 600;
             color: var(--ink-muted);
             padding: 0.3rem 0;
             border-bottom: 2px solid transparent;
@@ -446,15 +403,15 @@
         }
 
         .tab-btn.active {
-            color: var(--news-red);
-            border-bottom-color: var(--news-red);
+            color: var(--primary);
+            border-bottom-color: var(--primary);
         }
 
         .sort-wrap {
             display: flex;
             align-items: center;
             gap: 0.65rem;
-            font-size: 0.82rem;
+            font-size: 0.83rem;
             color: var(--ink-muted);
         }
 
@@ -462,7 +419,7 @@
             border: 1px solid var(--line);
             border-radius: var(--radius-sm);
             padding: 0.36rem 0.6rem;
-            font-size: 0.82rem;
+            font-size: 0.83rem;
             color: var(--ink);
             background: var(--surface);
             outline: none;
@@ -509,20 +466,18 @@
             flex-wrap: wrap;
             align-items: center;
             gap: 0.45rem;
-            font-size: 0.78rem;
+            font-size: 0.79rem;
             color: var(--ink-muted);
             margin-bottom: 0.5rem;
         }
 
         .cat-tag {
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-            color: var(--news-red);
+            font-weight: 700;
+            color: var(--primary);
         }
 
-        .cat-tag.acara { color: #047857; }
-        .cat-tag.informasi { color: #b45309; }
+        .cat-tag.acara { color: #059669; }
+        .cat-tag.informasi { color: #0284c7; }
 
         .user-tag {
             color: var(--ink-secondary);
@@ -532,30 +487,29 @@
         .png-badge {
             font-size: 0.7rem;
             font-weight: 700;
-            color: #047857;
-            background: #ecfdf5;
-            border: 1px solid #a7f3d0;
-            padding: 0.05rem 0.35rem;
+            color: var(--primary);
+            background: var(--primary-soft);
+            border: 1px solid #bfdbfe;
+            padding: 0.05rem 0.4rem;
             border-radius: 4px;
         }
 
         .lead-title {
-            font-family: 'Newsreader', Georgia, serif;
-            font-size: 1.85rem;
+            font-size: 1.72rem;
             font-weight: 800;
-            line-height: 1.22;
+            line-height: 1.25;
             letter-spacing: -0.02em;
             margin-bottom: 0.65rem;
             transition: color 0.2s;
         }
 
         .lead-post:hover .lead-title {
-            color: var(--news-red);
+            color: var(--primary);
         }
 
         .lead-excerpt {
             color: var(--ink-secondary);
-            font-size: 0.92rem;
+            font-size: 0.93rem;
             margin-bottom: 1.1rem;
         }
 
@@ -564,12 +518,12 @@
             align-items: center;
             justify-content: space-between;
             gap: 0.75rem;
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             color: var(--ink-muted);
         }
 
         .post-author {
-            font-weight: 700;
+            font-weight: 600;
             color: var(--ink);
         }
 
@@ -583,7 +537,7 @@
             background: none;
             border: none;
             color: var(--ink-muted);
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
@@ -593,7 +547,7 @@
 
         .action-link:hover,
         .action-link.active {
-            color: var(--news-red);
+            color: var(--primary);
         }
 
         .post-list {
@@ -628,20 +582,19 @@
         }
 
         .post-row-title {
-            font-family: 'Newsreader', Georgia, serif;
-            font-size: 1.2rem;
+            font-size: 1.14rem;
             font-weight: 700;
-            line-height: 1.3;
+            line-height: 1.35;
             margin-bottom: 0.35rem;
             transition: color 0.2s;
         }
 
         .post-row:hover .post-row-title {
-            color: var(--news-red);
+            color: var(--primary);
         }
 
         .post-row-excerpt {
-            font-size: 0.86rem;
+            font-size: 0.88rem;
             color: var(--ink-secondary);
             margin-bottom: 0.7rem;
             display: -webkit-box;
@@ -691,15 +644,14 @@
         }
 
         .back-link:hover {
-            color: var(--news-red);
+            color: var(--primary);
         }
 
         .article-page-title {
-            font-family: 'Newsreader', Georgia, serif;
-            font-size: 2.3rem;
+            font-size: 2.15rem;
             font-weight: 800;
-            line-height: 1.2;
-            letter-spacing: -0.02em;
+            line-height: 1.24;
+            letter-spacing: -0.025em;
             margin-bottom: 0.8rem;
         }
 
@@ -747,7 +699,7 @@
 
         .event-detail-bar {
             background: var(--canvas-subtle);
-            border-left: 3px solid #047857;
+            border-left: 3px solid var(--primary);
             padding: 0.85rem 1.05rem;
             margin-bottom: 1.85rem;
             display: flex;
@@ -793,10 +745,10 @@
 
         .related-heading {
             font-size: 0.78rem;
-            font-weight: 800;
+            font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            color: var(--news-red);
+            color: var(--ink-muted);
             margin-bottom: 0.85rem;
             padding-bottom: 0.4rem;
             border-bottom: 1px solid var(--line);
@@ -813,15 +765,14 @@
         }
 
         .related-title {
-            font-family: 'Newsreader', Georgia, serif;
-            font-size: 1.08rem;
+            font-size: 1.04rem;
             font-weight: 700;
             margin-top: 0.25rem;
             transition: color 0.2s;
         }
 
         .related-item:hover .related-title {
-            color: var(--news-red);
+            color: var(--primary);
         }
 
         .comment-area {
@@ -839,7 +790,7 @@
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(17, 24, 39, 0.55);
+            background: rgba(15, 23, 42, 0.55);
             z-index: 300;
             display: none;
             align-items: center;
@@ -859,7 +810,7 @@
             max-width: 720px;
             max-height: 90vh;
             overflow-y: auto;
-            box-shadow: 0 24px 48px rgba(17, 24, 39, 0.2);
+            box-shadow: 0 24px 48px rgba(15, 23, 42, 0.18);
         }
 
         .modal-top {
@@ -923,7 +874,7 @@
         .mini-link-btn {
             background: none;
             border: none;
-            color: var(--news-red);
+            color: var(--primary);
             font-size: 0.76rem;
             font-weight: 600;
             cursor: pointer;
@@ -936,17 +887,17 @@
 
         .input-ctrl {
             width: 100%;
-            padding: 0.6rem 0.82rem;
+            padding: 0.62rem 0.85rem;
             border: 1px solid var(--line);
             border-radius: var(--radius-sm);
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             color: var(--ink);
             background: var(--surface);
             outline: none;
         }
 
         .input-ctrl:focus {
-            border-color: var(--news-red);
+            border-color: var(--primary);
         }
 
         .input-ctrl[readonly] {
@@ -1038,10 +989,9 @@
         /* ==================== FOOTER ==================== */
         .site-footer {
             background: var(--footer-bg);
-            color: #9ca3af;
-            padding: 2.25rem 0;
-            font-size: 0.84rem;
-            border-top: 3px solid var(--news-red);
+            color: #94a3b8;
+            padding: 2.5rem 0;
+            font-size: 0.85rem;
         }
 
         .footer-inner {
@@ -1087,22 +1037,12 @@
 </head>
 <body>
 
-    <div class="dispatch-bar">
-        <div class="container dispatch-inner">
-            <span class="dispatch-live">
-                <span class="dispatch-dot"></span>
-                Edisi Berita - blog.sitenexs.com
-            </span>
-            <span id="dispatchDate">Rabu, 16 Des 2026 | Konversi Gambar PNG Otomatis (Jeda 1 Menit)</span>
-        </div>
-    </div>
-
     <header class="site-header">
         <div class="container header-row">
             <button type="button" onclick="showHomePage(true)" class="brand">
                 <img src="https://sitenexs.com/assets/logo/logo.png" alt="Sitenexs" onerror="this.style.display='none'">
                 <span>Sitenexs</span>
-                <span class="brand-domain">News</span>
+                <span class="brand-domain">blog.sitenexs.com</span>
             </button>
 
             <nav>
@@ -1123,7 +1063,7 @@
                     <i class="fas fa-sign-in-alt"></i> <span>Masuk</span>
                 </a>
                 <button onclick="handleWriteClick()" class="btn btn-primary">
-                    <i class="fas fa-pen"></i> Tulis Berita
+                    <i class="fas fa-pen"></i> Tulis Artikel
                 </button>
             </div>
 
@@ -1146,7 +1086,7 @@
         </div>
         <div style="margin-top:auto; display:flex; flex-direction:column; gap:0.5rem;">
             <button onclick="toggleDrawer(false); handleWriteClick()" class="btn btn-primary">
-                <i class="fas fa-pen"></i> Tulis Berita
+                <i class="fas fa-pen"></i> Tulis Artikel
             </button>
             <a href="https://sitenexs.com/profile/" id="drawerProfileLink" class="btn btn-ghost">
                 <i class="fas fa-user"></i> Profil Akun
@@ -1157,19 +1097,19 @@
         </div>
     </aside>
 
-    <!-- HALAMAN 1: DAFTAR BERITA -->
+    <!-- HALAMAN 1: DAFTAR ARTIKEL -->
     <div id="homePage">
         <section class="news-mast">
             <div class="container">
                 <div class="news-mast-row">
                     <div>
                         <div class="news-kicker">Rubrik Utama | Berita | Acara | Informasi</div>
-                        <h1>Berita & Laporan Terkini</h1>
-                        <p>Kumpulan berita, agenda acara, informasi, dan tulisan komunitas di blog.sitenexs.com.</p>
+                        <h1>Artikel &amp; Berita Terkini</h1>
+                        <p>Kumpulan artikel berita, acara, informasi, dan tulisan dari pengguna akun Sitenexs.</p>
                     </div>
                     <div class="search-box">
                         <i class="fas fa-search"></i>
-                        <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="Cari judul, topik, atau penulis...">
+                        <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="Cari artikel atau penulis...">
                     </div>
                 </div>
 
@@ -1183,7 +1123,7 @@
                     </div>
 
                     <div class="sort-wrap">
-                        <span id="resultCounter">0 berita</span>
+                        <span id="resultCounter">0 artikel</span>
                         <select id="sortSelect" onchange="handleSort(this.value)">
                             <option value="newest">Terbaru</option>
                             <option value="popular">Terpopuler</option>
@@ -1199,7 +1139,7 @@
                 <div id="leadContainer"></div>
                 <div id="listContainer" class="post-list"></div>
                 <div id="emptyState" class="empty-state">
-                    <p style="margin-bottom:0.75rem;">Belum ada berita yang cocok.</p>
+                    <p style="margin-bottom:0.75rem;">Belum ada artikel yang cocok.</p>
                     <button onclick="resetView()" class="btn btn-ghost btn-sm">Tampilkan Semua</button>
                 </div>
             </div>
@@ -1211,7 +1151,7 @@
         <div class="container article-page-inner">
             <div class="back-bar">
                 <button type="button" onclick="showHomePage(true)" class="back-link">
-                    <i class="fas fa-arrow-left"></i> Kembali ke Daftar Berita
+                    <i class="fas fa-arrow-left"></i> Kembali ke Daftar Artikel
                 </button>
                 <span id="pageCategoryLabel" class="cat-tag"></span>
             </div>
@@ -1247,7 +1187,7 @@
 
                 <div class="article-page-toolbar">
                     <div id="pageActions" style="display:flex; gap:1.1rem;"></div>
-                    <button onclick="sharePost()" class="action-link"><i class="fas fa-link"></i> Salin tautan berita</button>
+                    <button onclick="sharePost()" class="action-link"><i class="fas fa-link"></i> Salin tautan artikel</button>
                 </div>
 
                 <div class="meta-url-box">
@@ -1268,7 +1208,7 @@
             </section>
 
             <section class="related-section">
-                <div class="related-heading">Berita Lainnya</div>
+                <div class="related-heading">Artikel Lainnya</div>
                 <div id="relatedPosts"></div>
             </section>
         </div>
@@ -1276,19 +1216,19 @@
 
     <footer class="site-footer">
         <div class="container footer-inner">
-            <span>&copy; 2026 blog.sitenexs.com - Sitenexs News</span>
+            <span>&copy; 2026 blog.sitenexs.com</span>
             <div style="display:flex; gap:1.25rem; align-items:center;">
-                <a href="https://sitenexs.com/profile/" style="color:#d1d5db;">Profil</a>
-                <a href="https://sitenexs.com" style="color:#d1d5db;">sitenexs.com</a>
+                <a href="https://sitenexs.com/profile/" style="color:#cbd5e1;">Profil</a>
+                <a href="https://sitenexs.com" style="color:#cbd5e1;">sitenexs.com</a>
             </div>
         </div>
     </footer>
 
-    <!-- Modal Tulis Berita -->
+    <!-- Modal Tulis Artikel -->
     <div class="modal-overlay" id="writeModal" onclick="if(event.target===this) closeWrite()">
         <div class="modal-card">
             <div class="modal-top">
-                <strong>Tulis Berita / Artikel</strong>
+                <strong>Tulis Artikel</strong>
                 <button class="icon-close" onclick="closeWrite()"><i class="fas fa-times"></i></button>
             </div>
             <form onsubmit="publishPost(event)" class="modal-body">
@@ -1330,27 +1270,27 @@
 
                 <div class="field">
                     <label for="writeTitle">Judul *</label>
-                    <input type="text" id="writeTitle" required class="input-ctrl" placeholder="Judul berita atau artikel">
+                    <input type="text" id="writeTitle" required class="input-ctrl" placeholder="Judul artikel">
                 </div>
 
                 <div class="field">
                     <div class="field-label-row">
-                        <label for="writeSummary">Ringkasan (Otomatis dari Isi)</label>
+                        <label for="writeSummary">Ringkasan (Otomatis dari Isi Artikel)</label>
                         <button type="button" class="mini-link-btn" onclick="resetAutoSummary()">Sinkronkan Otomatis</button>
                     </div>
-                    <input type="text" id="writeSummary" maxlength="180" oninput="handleManualSummaryInput()" class="input-ctrl" placeholder="Otomatis menyesuaikan isi...">
+                    <input type="text" id="writeSummary" maxlength="180" oninput="handleManualSummaryInput()" class="input-ctrl" placeholder="Otomatis menyesuaikan isi artikel...">
                 </div>
 
                 <div class="field">
-                    <label for="writeContent">Isi Berita *</label>
-                    <textarea id="writeContent" rows="6" required oninput="syncSummaryFromContent()" class="input-ctrl" placeholder="Tulis isi berita di sini..."></textarea>
+                    <label for="writeContent">Isi Artikel *</label>
+                    <textarea id="writeContent" rows="6" required oninput="syncSummaryFromContent()" class="input-ctrl" placeholder="Tulis isi artikel di sini..."></textarea>
                 </div>
 
                 <div class="field">
                     <label for="writeImageFile">Upload Gambar Sampul (Otomatis Jadi .PNG Setelah 1 Menit)</label>
                     <div class="file-upload-box">
                         <div class="file-upload-info">
-                            <i class="fas fa-image" style="color:var(--news-red);"></i>
+                            <i class="fas fa-image" style="color:var(--primary);"></i>
                             <span id="writeImageFileName" class="file-upload-name">Belum ada file dipilih</span>
                         </div>
                         <div style="display:flex; gap:0.45rem;">
@@ -1394,7 +1334,7 @@
         const SITE_ORIGIN = 'https://blog.sitenexs.com';
         const PROFILE_URL = 'https://sitenexs.com/profile/';
         const SIGN_IN_URL = 'https://account.sitenexs.com/sign-in/';
-        const PNG_DELAY_MS = 60 * 1000; // Jeda 1 menit sebelum berubah menjadi .png
+        const PNG_DELAY_MS = 60 * 1000;
 
         const firebaseConfig = {
             apiKey: 'AIzaSyDuN4zlRaSnmcUSuXE_E84IE7d3Mz8E-N4',
@@ -1593,7 +1533,7 @@
 
         window.handleWriteClick = function() {
             if (!activeAccount || !activeAccount.uid) {
-                window.showToast('Silakan login terlebih dahulu untuk menulis berita');
+                window.showToast('Silakan login terlebih dahulu untuk menulis artikel');
                 setTimeout(() => {
                     window.location.assign(getSignInRedirectUrl());
                 }, 700);
@@ -1648,7 +1588,7 @@
                         p.imagePng = pngData;
                         p.image = pngData;
                         p.isPngConverted = true;
-                        p.pngFileName = `${p.slug || 'gambar-berita'}.png`;
+                        p.pngFileName = `${p.slug || 'gambar-artikel'}.png`;
                         changed = true;
                     }
                 }
@@ -1680,7 +1620,7 @@
                 .normalize('NFD')
                 .replace(/[\u0300-\u036f]/g, '')
                 .replace(/[^a-z0-9]+/g, '-')
-                .replace(/^-+|-+$/g, '') || 'berita';
+                .replace(/^-+|-+$/g, '') || 'artikel';
         }
 
         function formatHashtagCategory(rawCat) {
@@ -1756,7 +1696,7 @@
         }
 
         function getAvatarColor(name) {
-            const colors = ['#b91c1c', '#047857', '#b45309', '#1d4ed8', '#6d28d9', '#0f766e'];
+            const colors = ['#2563eb', '#0284c7', '#059669', '#4f46e5', '#0f766e', '#1d4ed8'];
             let hash = 0;
             const str = String(name || 'Sitenexs');
             for (let i = 0; i < str.length; i++) {
@@ -1778,11 +1718,11 @@
         const DEFAULT_POSTS = [
             {
                 id: 1,
-                slug: "peluncuran-edisi-berita-blog-sitenexs-com",
-                title: "Peluncuran Edisi Berita blog.sitenexs.com untuk Berita, Acara & Informasi",
+                slug: "peluncuran-blog-sitenexs-com-berita-acara-informasi-tulisan-pengguna",
+                title: "Peluncuran blog.sitenexs.com untuk Berita, Acara, Informasi & Tulisan Pengguna",
                 category: "#Berita",
-                summary: "Halaman blog.sitenexs.com kini hadir dengan tata letak berita, rubrik kategori, serta konversi gambar otomatis ke format PNG setelah jeda satu menit.",
-                content: "Portal blog.sitenexs.com kini menggunakan tata letak berita yang terstruktur agar pembaca mudah memantau berita terbaru, jadwal acara, informasi penting, serta tulisan komunitas.\n\nSetiap berita dibuka pada halaman khusus dengan informasi penulis dari akun /profile, dukungan suka dan simpan, serta kolom komentar.\n\nGambar yang diunggah akan otomatis dikonversi menjadi format PNG setelah satu menit agar lebih konsisten saat diindeks dan dibagikan ke WhatsApp maupun Facebook.",
+                summary: "Halaman blog.sitenexs.com kini hadir dengan tata letak terstruktur, rubrik kategori, serta konversi gambar otomatis ke format PNG setelah jeda satu menit.",
+                content: "Portal blog.sitenexs.com disiapkan untuk menyatukan informasi perkembangan Sitenexs, jadwal kegiatan, serta tulisan dari para pengguna dalam satu aliran artikel yang mudah dibaca.\n\nSetiap artikel dibuka pada halaman tersendiri agar pembaca dapat fokus pada isi tulisan, menyukai atau menyimpan artikel, serta berdiskusi melalui kolom komentar.\n\nGambar yang diunggah akan otomatis dikonversi menjadi format PNG setelah satu menit agar lebih konsisten saat diindeks dan dibagikan ke WhatsApp maupun Facebook.",
                 author: "Sitenexs",
                 authorUid: "",
                 authorAvatar: "https://sitenexs.com/assets/logo/logo.png",
@@ -1796,7 +1736,7 @@
                 featured: true,
                 isUser: false,
                 likes: 24,
-                comments: [{ name: "Raka", text: "Tampilannya sekarang jauh lebih terasa seperti portal berita." }]
+                comments: [{ name: "Raka", text: "Halaman artikelnya sekarang terpisah dan terasa jauh lebih lega." }]
             },
             {
                 id: 2,
@@ -1917,7 +1857,7 @@
                 if (schemaEl) {
                     schemaEl.textContent = JSON.stringify({
                         "@context": "https://schema.org",
-                        "@type": "NewsArticle",
+                        "@type": "Article",
                         "headline": post.title,
                         "description": post.summary,
                         ...(activeImg ? { "image": [activeImg] } : {}),
@@ -1929,7 +1869,7 @@
                         },
                         "publisher": {
                             "@type": "Organization",
-                            "name": "Sitenexs News",
+                            "name": "Sitenexs",
                             "logo": {
                                 "@type": "ImageObject",
                                 "url": "https://sitenexs.com/assets/logo/logo.png"
@@ -1939,19 +1879,19 @@
                     }, null, 2);
                 }
             } else {
-                document.title = 'Sitenexs News - Berita, Acara, Informasi & Tulisan Komunitas';
-                if (descEl) descEl.setAttribute('content', 'Portal berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.');
+                document.title = 'Sitenexs Blog - Artikel, Berita, Acara & Informasi';
+                if (descEl) descEl.setAttribute('content', 'Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.');
                 if (canonicalEl) canonicalEl.setAttribute('href', `${SITE_ORIGIN}/`);
-                if (ogTitleEl) ogTitleEl.setAttribute('content', 'Sitenexs News - Berita, Acara, Informasi & Tulisan Komunitas');
-                if (ogDescEl) ogDescEl.setAttribute('content', 'Portal berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.');
+                if (ogTitleEl) ogTitleEl.setAttribute('content', 'Sitenexs Blog - Artikel, Berita, Acara & Informasi');
+                if (ogDescEl) ogDescEl.setAttribute('content', 'Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.');
                 if (ogUrlEl) ogUrlEl.setAttribute('content', `${SITE_ORIGIN}/`);
                 if (schemaEl) {
                     schemaEl.textContent = JSON.stringify({
                         "@context": "https://schema.org",
-                        "@type": "NewsMediaOrganization",
-                        "name": "Sitenexs News",
+                        "@type": "Blog",
+                        "name": "Sitenexs Blog",
                         "url": `${SITE_ORIGIN}/`,
-                        "description": "Portal berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com."
+                        "description": "Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com."
                     }, null, 2);
                 }
             }
@@ -2144,7 +2084,7 @@
                                 ${window.renderAvatarHtml(lead.author, lead.authorAvatar)}
                                 <span class="post-author">${lead.author}</span>
                             </span>
-                            <span style="color:var(--news-red); font-weight:700;">Baca selengkapnya -></span>
+                            <span style="color:var(--primary); font-weight:600;">Buka halaman artikel -></span>
                         </div>
                     </div>
                 </article>
@@ -2169,7 +2109,7 @@
             else if (sortBy === 'user') items = [...items].sort((a, b) => Number(b.isUser) - Number(a.isUser) || b.id - a.id);
             else items = [...items].sort((a, b) => b.id - a.id);
 
-            counter.textContent = `${items.length} berita`;
+            counter.textContent = `${items.length} artikel`;
 
             if (!items.length) {
                 box.innerHTML = '';
@@ -2298,7 +2238,7 @@
             const p = posts.find(x => x.id === activeArticleId);
             const shareUrl = p ? getArticleUrl(p) : window.location.href;
             navigator.clipboard?.writeText(shareUrl).catch(() => {});
-            window.showToast('Tautan berita disalin');
+            window.showToast('Tautan artikel disalin');
         };
 
         window.openWriteModal = function() {
@@ -2390,7 +2330,7 @@
             window.toggleEventInputs('');
             window.closeWrite();
             window.resetView();
-            window.showToast(image ? 'Berita terbit - gambar jadi .PNG dalam 1 menit' : 'Berita diterbitkan');
+            window.showToast(image ? 'Artikel terbit - gambar jadi .PNG dalam 1 menit' : 'Artikel diterbitkan');
             window.openArticlePage(newId);
         };
 
