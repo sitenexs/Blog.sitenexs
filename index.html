@@ -846,7 +846,7 @@
             align-items: center;
             gap: 0.65rem;
             position: relative;
-            z-index: 5;
+            z-index: 10;
         }
 
         .action-link {
@@ -860,7 +860,7 @@
             display: inline-flex;
             align-items: center;
             gap: 0.34rem;
-            padding: 0.2rem 0.3rem;
+            padding: 0.25rem 0.35rem;
             border-radius: 0;
             transition: color 0.15s ease;
             user-select: none;
@@ -868,11 +868,6 @@
             -webkit-touch-callout: none;
             -webkit-tap-highlight-color: transparent;
             touch-action: manipulation;
-        }
-
-        .action-link i {
-            color: inherit;
-            transition: color 0.15s ease, transform 0.15s ease;
         }
 
         .action-link:hover {
@@ -889,11 +884,23 @@
             font-weight: 600;
         }
 
-        .action-link.like-btn.active i,
-        .action-link.like-btn.is-liked i,
-        .action-link.like-btn[aria-pressed="true"] i {
-            color: #2563eb !important;
-            transform: scale(1.08);
+        .heart-svg {
+            width: 15px;
+            height: 15px;
+            display: inline-block;
+            flex-shrink: 0;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: transform 0.15s ease, fill 0.15s ease, stroke 0.15s ease;
+        }
+
+        .like-btn.is-liked .heart-svg {
+            fill: #2563eb !important;
+            stroke: #2563eb !important;
+            transform: scale(1.1);
         }
 
         .post-list {
@@ -2249,6 +2256,10 @@
         let manualSummaryEdited = false;
         let currentShareTarget = { title: '', url: '' };
 
+        function getHeartSvg() {
+            return `<svg class="heart-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`;
+        }
+
         function escapeHtml(str) {
             return String(str || '')
                 .replace(/&/g, '&amp;')
@@ -2848,7 +2859,7 @@
                 title: "Sesi Berbagi - Menyusun Katalog Produk & Alur Pesanan Website UMKM",
                 category: "#Acara",
                 summary: "Catatan acara diskusi mengenai penataan informasi produk, foto, dan jalur kontak agar pengunjung website lebih mudah melakukan pemesanan.",
-                content: "Sesi ini membahas cara menyusun halaman produk yang ringkas namun jelas sehingga calon pelanggan tidak kebingungan saat mencari informasi harga, spesifikasi, atau cara memesan.\n\nTerbuka untuk siapa saja yang sedang mengelola atau merencanakan website usaha di sitenexs.com.",
+                content: "Sesi ini membahas cara menyusun halaman produk yang ringkas namun jelas sehingga calon pelanggan tidak kebungungan saat mencari informasi harga, spesifikasi, atau cara memesan.\n\nTerbuka untuk siapa saja yang sedang mengelola atau merencanakan website usaha di sitenexs.com.",
                 author: "Tim Acara",
                 authorUid: "",
                 authorAvatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
@@ -2932,7 +2943,7 @@
             imagePng: p.imagePng || '',
             isPngConverted: Boolean(p.isPngConverted),
             pendingPngAt: Number(p.pendingPngAt || 0),
-            likes: Number.isFinite(Number(p.likes)) ? Number(p.likes) : 0
+            likes: Math.max(0, parseInt(p.likes, 10) || 0)
         }));
 
         let saved = (JSON.parse(localStorage.getItem('sitenexs_seo_saved') || '[]') || []).map(Number);
@@ -3044,7 +3055,7 @@
                 if (ogDescEl) ogDescEl.setAttribute('content', 'Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.');
                 if (ogUrlEl) ogUrlEl.setAttribute('content', `${SITE_ORIGIN}/`);
                 if (twTitleEl) twTitleEl.setAttribute('content', 'Sitenexs Blog - Artikel, Berita, Acara & Informasi');
-                if (twDescEl) twTitleEl.setAttribute('content', 'Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.');
+                if (twDescEl) twDescEl.setAttribute('content', 'Kumpulan artikel berita, acara, informasi, dan tulisan komunitas di blog.sitenexs.com.');
                 if (schemaEl) {
                     schemaEl.textContent = JSON.stringify({
                         "@context": "https://schema.org",
@@ -3058,9 +3069,11 @@
         }
 
         function saveState() {
-            localStorage.setItem('sitenexs_seo_posts', JSON.stringify(posts));
-            localStorage.setItem('sitenexs_seo_saved', JSON.stringify(saved));
-            localStorage.setItem('sitenexs_seo_liked', JSON.stringify(liked));
+            try {
+                localStorage.setItem('sitenexs_seo_posts', JSON.stringify(posts));
+                localStorage.setItem('sitenexs_seo_saved', JSON.stringify(saved));
+                localStorage.setItem('sitenexs_seo_liked', JSON.stringify(liked));
+            } catch (e) {}
         }
 
         window.toggleDrawer = function(open) {
@@ -3279,9 +3292,11 @@
         function renderPageActions(p) {
             const isLiked = liked.includes(Number(p.id));
             const isSaved = saved.includes(Number(p.id));
+            const count = parseInt(p.likes, 10) || 0;
             document.getElementById('pageActions').innerHTML = `
                 <button type="button" data-like-id="${p.id}" aria-pressed="${isLiked ? 'true' : 'false'}" onclick="event.stopPropagation(); toggleLike(${p.id})" class="action-link like-btn ${isLiked ? 'active is-liked' : ''}">
-                    <i class="${isLiked ? 'fas' : 'far'} fa-heart" style="${isLiked ? 'color:#2563eb;' : ''}"></i> Suka (${p.likes})
+                    ${getHeartSvg()}
+                    <span class="like-count-label">Suka (${count})</span>
                 </button>
                 <button type="button" onclick="event.stopPropagation(); toggleSave(${p.id})" class="action-link ${isSaved ? 'active' : ''}">
                     <i class="${isSaved ? 'fas' : 'far'} fa-bookmark"></i> ${isSaved ? 'Tersimpan' : 'Simpan'}
@@ -3333,13 +3348,13 @@
             const popularEl = document.getElementById('sidebarPopularList');
             if (!popularEl) return;
 
-            const topPosts = [...posts].sort((a, b) => b.likes - a.likes).slice(0, 4);
+            const topPosts = [...posts].sort((a, b) => (parseInt(b.likes, 10) || 0) - (parseInt(a.likes, 10) || 0)).slice(0, 4);
             popularEl.innerHTML = topPosts.map((item, idx) => `
                 <div class="popular-item" onclick="openArticlePage(${item.id})">
                     <span class="popular-rank">0${idx + 1}</span>
                     <div>
                         <div class="popular-item-title">${escapeHtml(item.title)}</div>
-                        <div class="popular-item-meta">${escapeHtml(formatHashtagCategory(item.category))} - ${item.likes} suka</div>
+                        <div class="popular-item-meta">${escapeHtml(formatHashtagCategory(item.category))} - ${parseInt(item.likes, 10) || 0} suka</div>
                     </div>
                 </div>
             `).join('');
@@ -3392,7 +3407,7 @@
                 return okCat && okQ;
             });
 
-            if (sortBy === 'popular') items = [...items].sort((a, b) => b.likes - a.likes);
+            if (sortBy === 'popular') items = [...items].sort((a, b) => (parseInt(b.likes, 10) || 0) - (parseInt(a.likes, 10) || 0));
             else if (sortBy === 'user') items = [...items].sort((a, b) => Number(b.isUser) - Number(a.isUser) || b.id - a.id);
             else items = [...items].sort((a, b) => b.id - a.id);
 
@@ -3409,6 +3424,7 @@
                 const isLiked = liked.includes(Number(p.id));
                 const isSaved = saved.includes(Number(p.id));
                 const activeImg = getEffectivePostImage(p);
+                const count = parseInt(p.likes, 10) || 0;
                 return `
                     <article class="post-row" onclick="openArticlePage(${p.id})">
                         ${activeImg ? `<div class="post-thumb"><img src="${escapeHtml(activeImg)}" alt="${escapeHtml(p.title)}" onerror="this.parentElement.style.display='none'"></div>` : ''}
@@ -3426,7 +3442,8 @@
                                 </span>
                                 <div class="post-actions" onclick="event.stopPropagation()">
                                     <button type="button" data-like-id="${p.id}" aria-pressed="${isLiked ? 'true' : 'false'}" onclick="event.stopPropagation(); toggleLike(${p.id})" class="action-link like-btn ${isLiked ? 'active is-liked' : ''}">
-                                        <i class="${isLiked ? 'fas' : 'far'} fa-heart" style="${isLiked ? 'color:#2563eb;' : ''}"></i> ${p.likes}
+                                        ${getHeartSvg()}
+                                        <span class="like-count-label">${count}</span>
                                     </button>
                                     <button type="button" onclick="event.stopPropagation(); toggleSave(${p.id})" class="action-link ${isSaved ? 'active' : ''}">
                                         <i class="${isSaved ? 'fas' : 'far'} fa-bookmark"></i> ${isSaved ? 'Tersimpan' : 'Simpan'}
@@ -3475,30 +3492,24 @@
             window.setChannel('Semua');
         };
 
-        function paintLikeIconOnly(btn, isLiked, count, includeLabel = false) {
-            if (!btn) return;
-            btn.classList.toggle('active', isLiked);
-            btn.classList.toggle('is-liked', isLiked);
-            btn.setAttribute('aria-pressed', isLiked ? 'true' : 'false');
-            btn.style.background = 'transparent';
-            btn.style.backgroundColor = 'transparent';
-            btn.style.border = 'none';
-            btn.style.boxShadow = 'none';
+        function updateLikeButtonsDom(numId, isLiked, count) {
+            document.querySelectorAll(`.like-btn[data-like-id="${numId}"]`).forEach(btn => {
+                const isArticleToolbar = Boolean(btn.closest('#pageActions'));
+                btn.classList.toggle('active', isLiked);
+                btn.classList.toggle('is-liked', isLiked);
+                btn.setAttribute('aria-pressed', isLiked ? 'true' : 'false');
 
-            const icon = btn.querySelector('i');
-            if (icon) {
-                icon.classList.remove('far', 'fas');
-                icon.classList.add(isLiked ? 'fas' : 'far', 'fa-heart');
-                icon.style.color = isLiked ? '#2563eb' : '';
-            }
+                const svg = btn.querySelector('.heart-svg');
+                if (svg) {
+                    svg.style.fill = isLiked ? '#2563eb' : 'none';
+                    svg.style.stroke = isLiked ? '#2563eb' : 'currentColor';
+                }
 
-            const textNodes = Array.from(btn.childNodes).filter(n => n.nodeType === Node.TEXT_NODE);
-            const labelStr = includeLabel ? ` Suka (${count})` : ` ${count}`;
-            if (textNodes.length) {
-                textNodes[textNodes.length - 1].nodeValue = labelStr;
-            } else {
-                btn.insertAdjacentText('beforeend', labelStr);
-            }
+                const label = btn.querySelector('.like-count-label');
+                if (label) {
+                    label.textContent = isArticleToolbar ? `Suka (${count})` : `${count}`;
+                }
+            });
         }
 
         window.toggleLike = function(id) {
@@ -3506,11 +3517,12 @@
             const p = posts.find(x => Number(x.id) === numId);
             if (!p) return;
 
-            const currentLikes = Number.isFinite(Number(p.likes)) ? Number(p.likes) : 0;
-            const willLike = !liked.includes(numId);
+            const currentLikes = Math.max(0, parseInt(p.likes, 10) || 0);
+            const alreadyLiked = liked.some(x => Number(x) === numId);
+            const willLike = !alreadyLiked;
 
             if (willLike) {
-                liked.push(numId);
+                liked = [...liked.filter(x => Number(x) !== numId), numId];
                 p.likes = currentLikes + 1;
                 window.showToast('Artikel disukai');
             } else {
@@ -3520,12 +3532,7 @@
             }
 
             saveState();
-
-            document.querySelectorAll(`.like-btn[data-like-id="${numId}"]`).forEach(btn => {
-                const isArticleToolbar = Boolean(btn.closest('#pageActions'));
-                paintLikeIconOnly(btn, willLike, p.likes, isArticleToolbar);
-            });
-
+            updateLikeButtonsDom(numId, willLike, p.likes);
             renderSidebar();
         };
 
@@ -3726,7 +3733,7 @@
                 isUser: true,
                 eventDate: isEvent ? normalizeTimeSeparator(document.getElementById('writeEventDate').value.trim() || date) : null,
                 eventPlace: isEvent ? (document.getElementById('writeEventPlace').value.trim() || 'Online') : null,
-                likes: 1,
+                likes: 0,
                 comments: []
             });
 
