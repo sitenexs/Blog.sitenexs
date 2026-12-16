@@ -50,6 +50,14 @@
 
         .container { max-width: 820px; margin: 0 auto; padding: 0 1.25rem; }
 
+        .sitenexs-text-link {
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .sitenexs-text-link:hover { color: var(--primary-dark); }
+
         .site-header {
             position: sticky; top: 0; z-index: 100;
             background: rgba(255, 255, 255, 0.98);
@@ -163,6 +171,12 @@
             display: flex; align-items: center; gap: 0.45rem;
         }
 
+        .comment-identity-hint {
+            font-size: 0.78rem;
+            color: var(--ink-muted);
+            margin-bottom: 0.6rem;
+        }
+
         .field-row { margin-bottom: 0.65rem; }
 
         .input-ctrl, .textarea-ctrl {
@@ -171,6 +185,7 @@
             background: var(--surface); outline: none;
         }
         .input-ctrl:focus, .textarea-ctrl:focus { border-color: var(--primary); }
+        .input-ctrl[readonly] { background: var(--canvas-subtle); color: var(--ink-secondary); }
         .textarea-ctrl { min-height: 88px; resize: vertical; }
 
         .comment-list { margin-top: 1rem; }
@@ -281,9 +296,12 @@
                     <i class="fas fa-comments" style="color:var(--primary);"></i>
                     Komentar (<span id="commentCount">0</span>)
                 </h2>
+                <p id="commentIdentityHint" class="comment-identity-hint">
+                    Mengomentari sebagai: <strong>pengunjung</strong>
+                </p>
                 <form id="commentForm" onsubmit="submitComment(event)">
                     <div class="field-row">
-                        <input type="text" id="commentName" class="input-ctrl" placeholder="Nama Anda (opsional)">
+                        <input type="text" id="commentName" class="input-ctrl" value="pengunjung" placeholder="Nama / nickname">
                     </div>
                     <div class="field-row">
                         <textarea id="commentText" class="textarea-ctrl" placeholder="Tulis komentar Anda..." required></textarea>
@@ -298,7 +316,7 @@
             <section id="readAlsoSection" class="section-card" style="display:none;">
                 <h2 class="section-title">
                     <i class="fas fa-book-open" style="color:var(--primary);"></i>
-                    Baca Juga
+                    Baca Juga Berita Lainnya
                 </h2>
                 <div id="readAlsoGrid" class="read-also-grid"></div>
             </section>
@@ -334,9 +352,38 @@
 
     <div id="toast" class="toast"></div>
 
-    <script>
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js';
+        import { getAuth, onAuthStateChanged, setPersistence, browserLocalPersistence } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js';
+        import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js';
+
         const API_BASE_URL = 'https://blog-sitenexs.sitenexs.workers.dev/api';
         const SITE_ORIGIN = 'https://blog.sitenexs.com';
+        const SITENEXS_HOME_URL = 'https://sitenexs.com';
+
+        const firebaseConfig = {
+            apiKey: 'AIzaSyDuN4zlRaSnmcUSuXE_E84IE7d3Mz8E-N4',
+            authDomain: 'sitenexs-62919.firebaseapp.com',
+            databaseURL: 'https://sitenexs-62919-default-rtdb.asia-southeast1.firebasedatabase.app',
+            projectId: 'sitenexs-62919',
+            storageBucket: 'sitenexs-62919.firebasestorage.app',
+            messagingSenderId: '1060348110644',
+            appId: '1:1060348110644:web:e45af14d5f26a9cf8e6761'
+        };
+
+        let auth = null;
+        let db = null;
+        let loggedInAccount = null;
+
+        try {
+            const app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+            setPersistence(auth, browserLocalPersistence).catch(() => {});
+        } catch (err) {
+            console.error('Firebase init error:', err);
+        }
+
         let currentPost = null;
         let isLiked = false;
 
@@ -348,12 +395,84 @@
                 .replace(/"/g, '&quot;');
         }
 
-        function showToast(msg) {
+        // Mengubah tautan / penyebutan sitenexs.com menjadi label "Sitenexs"
+        function formatTextWithSitenexsLabel(rawText) {
+            const safe = esc(rawText);
+            const pattern = /(https?:\/\/(?:www\.)?(?:blog\.)?sitenexs\.com[^\s<]*|\b(?:www\.)?(?:blog\.)?sitenexs\.com\b)/gi;
+            return safe.replace(pattern, (match) => {
+                const isBlog = /blog\.sitenexs\.com/i.test(match);
+                const href = isBlog ? SITE_ORIGIN : SITENEXS_HOME_URL;
+                return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="sitenexs-text-link" onclick="event.stopPropagation()">Sitenexs</a>`;
+            });
+        }
+
+        function updateCommentIdentityUI() {
+            const nameInput = document.getElementById('commentName');
+            const hintEl = document.getElementById('commentIdentityHint');
+            if (!nameInput || !hintEl) return;
+
+            if (loggedInAccount && loggedInAccount.name) {
+                nameInput.value = loggedInAccount.name;
+                nameInput.readOnly = true;
+                hintEl.innerHTML = `Mengomentari sebagai akun: <strong>${esc(loggedInAccount.name)}</strong>`;
+            } else {
+                nameInput.readOnly = false;
+                if (!nameInput.value || nameInput.value.trim().toLowerCase() === 'pengunjung') {
+                    nameInput.value = 'pengunjung';
+                }
+                hintEl.innerHTML = `Belum login — menggunakan nickname <strong>pengunjung</strong>`;
+            }
+        }
+
+        async function resolveAccountFromUid(uid, fallbackUser = null) {
+            if (!uid) {
+                loggedInAccount = null;
+                updateCommentIdentityUI();
+                return;
+            }
+
+            let name = fallbackUser?.displayName || '';
+            try {
+                if (db) {
+                    const snap = await getDoc(doc(db, 'users', uid));
+                    if (snap.exists()) {
+                        const d = snap.data();
+                        const fullFromParts = `${d.namaDepan || ''} ${d.namaBelakang || ''}`.trim();
+                        name = d.namaLengkap || fullFromParts || name || 'Mitra Sitenexs';
+                    }
+                }
+            } catch (e) {}
+
+            loggedInAccount = {
+                uid,
+                name: name || 'Mitra Sitenexs'
+            };
+            updateCommentIdentityUI();
+        }
+
+        if (auth) {
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    await resolveAccountFromUid(user.uid, user);
+                } else {
+                    const savedUid = localStorage.getItem('sitenexs_uid');
+                    const isLogged = localStorage.getItem('sitenexs_logged_in') === 'true';
+                    if (isLogged && savedUid) {
+                        await resolveAccountFromUid(savedUid, null);
+                    } else {
+                        loggedInAccount = null;
+                        updateCommentIdentityUI();
+                    }
+                }
+            });
+        }
+
+        window.showToast = function(msg) {
             const el = document.getElementById('toast');
             el.textContent = msg;
             el.classList.add('show');
             setTimeout(() => el.classList.remove('show'), 2500);
-        }
+        };
 
         function slugifyTitle(text) {
             return String(text || '')
@@ -409,7 +528,7 @@
                     }
                     return '';
                 }
-                return `<p>${esc(t)}</p>`;
+                return `<p>${formatTextWithSitenexsLabel(t)}</p>`;
             }).filter(Boolean).join('');
 
             const extraImgs = imgs
@@ -430,14 +549,14 @@
             }
             box.innerHTML = list.map(c => `
                 <div class="comment-item">
-                    <div class="comment-author">${esc(c.name || 'Pengunjung')}</div>
-                    <div class="comment-text">${esc(c.text || '')}</div>
+                    <div class="comment-author">${esc(c.name || 'pengunjung')}</div>
+                    <div class="comment-text">${formatTextWithSitenexsLabel(c.text || '')}</div>
                 </div>
             `).join('');
         }
 
         function renderReadAlso(current, allPosts) {
-            const others = (allPosts || []).filter(p => Number(p.id) !== Number(current.id)).slice(0, 3);
+            const others = (allPosts || []).filter(p => Number(p.id) !== Number(current.id)).slice(0, 4);
             const sec = document.getElementById('readAlsoSection');
             const grid = document.getElementById('readAlsoGrid');
             if (!others.length) {
@@ -454,7 +573,7 @@
             `).join('');
         }
 
-        async function toggleLike() {
+        window.toggleLike = async function() {
             if (!currentPost) return;
             const current = Math.max(0, Number(currentPost.likes) || 0);
             isLiked = !isLiked;
@@ -464,7 +583,7 @@
             const countEl = document.getElementById('likeCount');
             if (btn) btn.classList.toggle('liked', isLiked);
             if (countEl) countEl.textContent = currentPost.likes;
-            showToast(isLiked ? 'Artikel disukai' : 'Suka dibatalkan');
+            window.showToast(isLiked ? 'Artikel disukai' : 'Suka dibatalkan');
 
             try {
                 await fetch(`${API_BASE_URL}/posts/${currentPost.id}/like`, {
@@ -473,13 +592,13 @@
                     body: JSON.stringify({ liked: isLiked, likes: currentPost.likes })
                 });
             } catch (e) {}
-        }
+        };
 
-        function openShareModal() { document.getElementById('shareBackdrop').classList.add('open'); }
-        function closeShareModal(e) {
+        window.openShareModal = function() { document.getElementById('shareBackdrop').classList.add('open'); };
+        window.closeShareModal = function(e) {
             if (e && e.target !== e.currentTarget) return;
             document.getElementById('shareBackdrop').classList.remove('open');
-        }
+        };
 
         function getShareTarget() {
             return {
@@ -488,58 +607,60 @@
             };
         }
 
-        async function shareNative() {
+        window.shareNative = async function() {
             const { title, url } = getShareTarget();
             if (navigator.share) {
                 try {
                     await navigator.share({ title, text: title, url });
-                    closeShareModal();
+                    window.closeShareModal();
                     return;
                 } catch (e) {}
             }
-            copyShareLink();
-        }
+            window.copyShareLink();
+        };
 
-        function copyShareLink() {
+        window.copyShareLink = function() {
             const { url } = getShareTarget();
             if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).catch(() => {});
-            showToast('Link artikel disalin');
-            closeShareModal();
-        }
+            window.showToast('Link artikel disalin');
+            window.closeShareModal();
+        };
 
-        function shareWhatsApp() {
+        window.shareWhatsApp = function() {
             const { title, url } = getShareTarget();
             window.open(`https://wa.me/?text=${encodeURIComponent(`${title}\n${url}`)}`, '_blank', 'noopener,noreferrer');
-        }
+        };
 
-        function shareTelegram() {
+        window.shareTelegram = function() {
             const { title, url } = getShareTarget();
             window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`, '_blank', 'noopener,noreferrer');
-        }
+        };
 
-        function shareFacebook() {
+        window.shareFacebook = function() {
             const { url } = getShareTarget();
             window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank', 'noopener,noreferrer');
-        }
+        };
 
-        function shareX() {
+        window.shareX = function() {
             const { title, url } = getShareTarget();
             window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`, '_blank', 'noopener,noreferrer');
-        }
+        };
 
-        async function submitComment(e) {
+        window.submitComment = async function(e) {
             e.preventDefault();
             if (!currentPost) return;
 
             const nameInput = document.getElementById('commentName');
             const textInput = document.getElementById('commentText');
-            const name = nameInput.value.trim() || 'Pengunjung';
+            const finalName = (loggedInAccount && loggedInAccount.name)
+                ? loggedInAccount.name
+                : (nameInput.value.trim() || 'pengunjung');
             const text = textInput.value.trim();
             if (!text) return;
 
             const payload = {
-                name,
-                uid: localStorage.getItem('sitenexs_uid') || '',
+                name: finalName,
+                uid: loggedInAccount?.uid || localStorage.getItem('sitenexs_uid') || '',
                 text
             };
 
@@ -560,11 +681,13 @@
             }
 
             textInput.value = '';
+            updateCommentIdentityUI();
             renderComments(currentPost.comments);
-            showToast('Komentar terkirim');
-        }
+            window.showToast('Komentar terkirim');
+        };
 
         document.addEventListener('DOMContentLoaded', async () => {
+            updateCommentIdentityUI();
             const target = getRouteTarget();
             const card = document.getElementById('articleBodyCard');
 
@@ -615,6 +738,7 @@
                 `;
 
                 document.getElementById('commentsSection').style.display = 'block';
+                updateCommentIdentityUI();
                 renderComments(post.comments);
                 renderReadAlso(post, list);
             } catch (err) {
