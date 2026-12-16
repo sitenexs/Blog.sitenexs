@@ -844,28 +844,49 @@
         .post-actions {
             display: flex;
             align-items: center;
-            gap: 0.85rem;
+            gap: 0.65rem;
+            position: relative;
+            z-index: 5;
         }
 
         .action-link {
             background: none;
             border: none;
             color: var(--ink-muted);
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 0.32rem;
-            padding: 0.15rem 0.25rem;
+            gap: 0.34rem;
+            padding: 0.24rem 0.45rem;
             border-radius: 6px;
             transition: color 0.15s ease, background-color 0.15s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        .action-link:hover,
-        .action-link.active {
+        .action-link i {
+            color: inherit;
+            transition: color 0.15s ease, transform 0.15s ease;
+        }
+
+        .action-link:hover {
             color: var(--primary);
             background: var(--primary-soft);
+        }
+
+        .action-link.active,
+        .action-link.active i,
+        .action-link.like-btn.active,
+        .action-link.like-btn.active i {
+            color: #2563eb !important;
+            background: #eff6ff;
+            font-weight: 700;
+        }
+
+        .action-link.like-btn.active i {
+            transform: scale(1.08);
         }
 
         .post-list {
@@ -884,6 +905,7 @@
             border-radius: var(--radius);
             cursor: pointer;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
         }
 
         .post-row:hover {
@@ -2375,7 +2397,7 @@
             renderList();
             renderSidebar();
             if (activeArticleId) {
-                const currentPost = posts.find(x => x.id === activeArticleId);
+                const currentPost = posts.find(x => Number(x.id) === Number(activeArticleId));
                 if (currentPost) renderArticlePage(currentPost.id, false);
             }
         }
@@ -2564,7 +2586,7 @@
                 renderList();
                 renderSidebar();
                 if (activeArticleId) {
-                    const activePost = posts.find(x => x.id === activeArticleId);
+                    const activePost = posts.find(x => Number(x.id) === Number(activeArticleId));
                     if (activePost) {
                         updateSeoMeta(activePost);
                         const pageImgEl = document.getElementById('pageImg');
@@ -3050,7 +3072,7 @@
             const match = hash.match(/^#artikel-(\d+)/);
             if (match) {
                 const id = Number(match[1]);
-                if (posts.some(p => p.id === id)) {
+                if (posts.some(p => Number(p.id) === id)) {
                     renderArticlePage(id, false);
                     return;
                 }
@@ -3241,10 +3263,10 @@
             const isLiked = liked.includes(Number(p.id));
             const isSaved = saved.includes(Number(p.id));
             document.getElementById('pageActions').innerHTML = `
-                <button type="button" onclick="toggleLike(${p.id})" class="action-link ${isLiked ? 'active' : ''}">
+                <button type="button" onclick="event.stopPropagation(); toggleLike(${p.id})" class="action-link like-btn ${isLiked ? 'active' : ''}">
                     <i class="${isLiked ? 'fas' : 'far'} fa-heart"></i> Suka (${p.likes})
                 </button>
-                <button type="button" onclick="toggleSave(${p.id})" class="action-link ${isSaved ? 'active' : ''}">
+                <button type="button" onclick="event.stopPropagation(); toggleSave(${p.id})" class="action-link ${isSaved ? 'active' : ''}">
                     <i class="${isSaved ? 'fas' : 'far'} fa-bookmark"></i> ${isSaved ? 'Tersimpan' : 'Simpan'}
                 </button>
             `;
@@ -3386,13 +3408,13 @@
                                     ${renderClickableProfileChip(p.author, p.authorAvatar, p.authorUid || '', '', getAuthorBadgeForPost(p), 'post-author')}
                                 </span>
                                 <div class="post-actions" onclick="event.stopPropagation()">
-                                    <button type="button" onclick="toggleLike(${p.id})" class="action-link ${isLiked ? 'active' : ''}">
+                                    <button type="button" onclick="event.stopPropagation(); toggleLike(${p.id})" class="action-link like-btn ${isLiked ? 'active' : ''}">
                                         <i class="${isLiked ? 'fas' : 'far'} fa-heart"></i> ${p.likes}
                                     </button>
-                                    <button type="button" onclick="toggleSave(${p.id})" class="action-link ${isSaved ? 'active' : ''}">
+                                    <button type="button" onclick="event.stopPropagation(); toggleSave(${p.id})" class="action-link ${isSaved ? 'active' : ''}">
                                         <i class="${isSaved ? 'fas' : 'far'} fa-bookmark"></i> ${isSaved ? 'Tersimpan' : 'Simpan'}
                                     </button>
-                                    <button type="button" onclick="sharePost(${p.id})" class="action-link" title="Bagikan">
+                                    <button type="button" onclick="event.stopPropagation(); sharePost(${p.id})" class="action-link" title="Bagikan">
                                         <i class="fas fa-share-nodes"></i>
                                     </button>
                                 </div>
