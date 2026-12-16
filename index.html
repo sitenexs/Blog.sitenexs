@@ -150,7 +150,7 @@
             transform: none;
         }
 
-        /* ==================== PROFIL USER BIASA (RINGKAS, KECIL & BORDER TIPIS) ==================== */
+        /* ==================== PROFIL USER BIASA ==================== */
         .author-chip {
             display: inline-flex;
             align-items: center;
@@ -240,7 +240,7 @@
             visibility: hidden;
         }
 
-        /* ==================== HEADER & LOGO SITENEXS TEGAK LURUS ==================== */
+        /* ==================== HEADER & READING PROGRESS BAR ==================== */
         .site-header {
             position: sticky;
             top: 0;
@@ -248,6 +248,29 @@
             background: rgba(255, 255, 255, 0.98);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--line);
+        }
+
+        .reading-progress-track {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 3px;
+            background: transparent;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .reading-progress-track.active {
+            opacity: 1;
+        }
+
+        .reading-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--primary);
+            transition: width 0.08s linear;
         }
 
         .header-row {
@@ -405,60 +428,36 @@
             border-color: #cbd5e1;
         }
 
-        /* ==================== STICKY SEARCH BAR DI BAWAH NAVBAR ==================== */
-        .sticky-search-bar {
-            position: sticky;
-            top: 64px;
-            z-index: 90;
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--line);
-            padding: 0.55rem 0;
-        }
-
-        .sticky-search-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-        }
-
+        /* ==================== PENCARIAN DI DALAM FILTER ROW ==================== */
         .search-box {
             position: relative;
             width: 100%;
-            max-width: 420px;
+            max-width: 280px;
         }
 
         .search-box i {
             position: absolute;
-            left: 0.85rem;
+            left: 0.8rem;
             top: 50%;
             transform: translateY(-50%);
             color: var(--ink-muted);
-            font-size: 0.84rem;
+            font-size: 0.8rem;
         }
 
         .search-box input {
             width: 100%;
-            padding: 0.52rem 0.85rem 0.52rem 2.2rem;
+            padding: 0.42rem 0.8rem 0.42rem 2.05rem;
             border: 1px solid var(--line);
             border-radius: var(--radius-sm);
-            font-size: 0.85rem;
-            background: var(--canvas-subtle);
+            font-size: 0.82rem;
+            background: var(--surface);
             color: var(--ink);
             outline: none;
-            transition: border-color 0.18s, background-color 0.18s;
+            transition: border-color 0.18s;
         }
 
         .search-box input:focus {
             border-color: var(--primary);
-            background: var(--surface);
-        }
-
-        .sticky-search-meta {
-            font-size: 0.76rem;
-            color: var(--ink-muted);
-            white-space: nowrap;
         }
 
         /* ==================== MOBILE DRAWER ==================== */
@@ -493,67 +492,59 @@
             right: 0;
         }
 
-        /* ==================== HALAMAN DAFTAR ARTIKEL ==================== */
+        /* ==================== HALAMAN DAFTAR ARTIKEL (EDITORIAL FEED + SIDEBAR) ==================== */
         .news-mast {
-            padding: 2rem 0 1.35rem 0;
+            padding: 1.75rem 0 1.15rem 0;
             border-bottom: 1px solid var(--line);
             background: var(--canvas-subtle);
         }
 
-        .news-mast-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 1.25rem;
-        }
-
         .news-kicker {
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.06em;
             color: var(--primary);
-            margin-bottom: 0.35rem;
+            margin-bottom: 0.3rem;
         }
 
         .news-mast h1 {
-            font-size: 2rem;
+            font-size: 1.85rem;
             font-weight: 800;
             letter-spacing: -0.025em;
             line-height: 1.2;
-            margin-bottom: 0.35rem;
+            margin-bottom: 0.25rem;
         }
 
         .news-mast p {
             color: var(--ink-secondary);
-            font-size: 0.92rem;
+            font-size: 0.9rem;
         }
 
         .filter-row {
-            margin-top: 1.25rem;
-            padding-top: 0.85rem;
+            margin-top: 1.15rem;
+            padding-top: 0.8rem;
             border-top: 1px solid var(--line);
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 1rem;
+            gap: 0.85rem;
         }
 
         .tabs {
             display: flex;
             flex-wrap: wrap;
-            gap: 1.25rem;
+            gap: 1.15rem;
         }
 
         .tab-btn {
             background: none;
             border: none;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 600;
             color: var(--ink-muted);
-            padding: 0.3rem 0;
+            padding: 0.28rem 0;
             border-bottom: 2px solid transparent;
             cursor: pointer;
         }
@@ -567,19 +558,26 @@
             border-bottom-color: var(--primary);
         }
 
+        .filter-controls-right {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
         .sort-wrap {
             display: flex;
             align-items: center;
-            gap: 0.65rem;
-            font-size: 0.82rem;
+            gap: 0.5rem;
+            font-size: 0.8rem;
             color: var(--ink-muted);
         }
 
         .sort-wrap select {
             border: 1px solid var(--line);
             border-radius: var(--radius-sm);
-            padding: 0.36rem 0.6rem;
-            font-size: 0.82rem;
+            padding: 0.38rem 0.6rem;
+            font-size: 0.8rem;
             color: var(--ink);
             background: var(--surface);
             outline: none;
@@ -587,15 +585,22 @@
         }
 
         .articles-section {
-            padding: 2rem 0 2.5rem 0;
+            padding: 2rem 0 2.75rem 0;
+        }
+
+        .blog-layout-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 290px;
+            gap: 2.25rem;
+            align-items: start;
         }
 
         .lead-post {
             display: grid;
-            grid-template-columns: 1.15fr 1fr;
-            gap: 2rem;
+            grid-template-columns: 240px minmax(0, 1fr);
+            gap: 1.35rem;
             align-items: center;
-            padding: 1.5rem;
+            padding: 1.15rem;
             margin-bottom: 1.5rem;
             background: var(--surface);
             border: 1px solid var(--line);
@@ -606,12 +611,13 @@
 
         .lead-post:hover {
             border-color: #93c5fd;
-            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
         }
 
         .lead-img {
             width: 100%;
             aspect-ratio: 16 / 10;
+            max-height: 155px;
             border-radius: var(--radius-sm);
             overflow: hidden;
             background: var(--line-soft);
@@ -636,7 +642,7 @@
             gap: 0.42rem;
             font-size: 0.76rem;
             color: var(--ink-muted);
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.4rem;
         }
 
         .cat-tag,
@@ -655,11 +661,11 @@
         }
 
         .lead-title {
-            font-size: 1.65rem;
+            font-size: 1.28rem;
             font-weight: 800;
-            line-height: 1.25;
+            line-height: 1.3;
             letter-spacing: -0.02em;
-            margin-bottom: 0.65rem;
+            margin-bottom: 0.45rem;
             transition: color 0.2s;
         }
 
@@ -669,8 +675,12 @@
 
         .lead-excerpt {
             color: var(--ink-secondary);
-            font-size: 0.92rem;
-            margin-bottom: 1.1rem;
+            font-size: 0.88rem;
+            margin-bottom: 0.75rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
         .post-foot {
@@ -679,8 +689,8 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 0.65rem;
-            padding-top: 0.6rem;
-            margin-top: auto;
+            padding-top: 0.55rem;
+            margin-top: 0.5rem;
             border-top: 1px solid var(--line-soft);
             font-size: 0.76rem;
             color: var(--ink-muted);
@@ -715,54 +725,54 @@
             color: var(--primary);
         }
 
+        /* Editorial single-column feed */
         .post-list {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1.15rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
         }
 
         .post-row {
-            display: grid;
-            grid-template-columns: 124px minmax(0, 1fr);
-            gap: 1rem;
-            padding: 1rem;
+            display: flex;
+            gap: 1.15rem;
+            align-items: flex-start;
+            padding: 1.1rem 1.2rem;
             background: var(--surface);
             border: 1px solid var(--line);
             border-radius: var(--radius);
             cursor: pointer;
-            align-items: stretch;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .post-row:hover {
             border-color: #93c5fd;
-            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
-        }
-
-        .post-row-content {
-            display: flex;
-            flex-direction: column;
-            min-height: 100%;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
         }
 
         .post-thumb {
-            width: 100%;
-            aspect-ratio: 4 / 3;
+            width: 156px;
+            aspect-ratio: 16 / 10;
+            flex-shrink: 0;
             border-radius: var(--radius-sm);
             overflow: hidden;
             background: var(--line-soft);
             border: 1px solid var(--line);
-            align-self: start;
         }
 
         .post-thumb img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
+        }
+
+        .post-row-body {
+            flex: 1;
+            min-width: 0;
         }
 
         .post-row-title {
-            font-size: 1.04rem;
+            font-size: 1.08rem;
             font-weight: 700;
             line-height: 1.35;
             margin-bottom: 0.32rem;
@@ -774,13 +784,104 @@
         }
 
         .post-row-excerpt {
-            font-size: 0.85rem;
+            font-size: 0.87rem;
             color: var(--ink-secondary);
-            margin-bottom: 0.65rem;
+            margin-bottom: 0.45rem;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
+        }
+
+        /* ==================== SIDEBAR BLOG ==================== */
+        .blog-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            position: sticky;
+            top: 84px;
+        }
+
+        .sidebar-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 1.05rem;
+        }
+
+        .sidebar-title {
+            font-size: 0.76rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--ink);
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid var(--line-soft);
+        }
+
+        .sidebar-topic-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .sidebar-topic-btn {
+            padding: 0.32rem 0.68rem;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: var(--canvas-subtle);
+            color: var(--ink-secondary);
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .sidebar-topic-btn:hover,
+        .sidebar-topic-btn.active {
+            background: var(--primary-soft);
+            border-color: #93c5fd;
+            color: var(--primary-dark);
+        }
+
+        .popular-item {
+            display: flex;
+            gap: 0.65rem;
+            align-items: flex-start;
+            padding: 0.55rem 0;
+            border-bottom: 1px solid var(--line-soft);
+            cursor: pointer;
+        }
+
+        .popular-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .popular-rank {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--primary);
+            min-width: 18px;
+            padding-top: 0.05rem;
+        }
+
+        .popular-item-title {
+            font-size: 0.84rem;
+            font-weight: 700;
+            line-height: 1.35;
+            color: var(--ink);
+            margin-bottom: 0.18rem;
+        }
+
+        .popular-item:hover .popular-item-title {
+            color: var(--primary);
+        }
+
+        .popular-item-meta {
+            font-size: 0.72rem;
+            color: var(--ink-muted);
         }
 
         .empty-state {
@@ -790,13 +891,13 @@
             display: none;
         }
 
-        /* ==================== HALAMAN BACA ARTIKEL TERPISAH ==================== */
+        /* ==================== HALAMAN BACA ARTIKEL (LEBAR BACA 68CH) ==================== */
         .article-page {
-            padding: 2rem 0 2.5rem 0;
+            padding: 2rem 0 2.75rem 0;
         }
 
         .article-page-inner {
-            max-width: 780px;
+            max-width: 68ch;
             margin: 0 auto;
         }
 
@@ -805,8 +906,8 @@
             align-items: center;
             justify-content: space-between;
             gap: 1rem;
-            padding-bottom: 1.15rem;
-            margin-bottom: 1.65rem;
+            padding-bottom: 1.1rem;
+            margin-bottom: 1.5rem;
             border-bottom: 1px solid var(--line);
         }
 
@@ -829,17 +930,17 @@
         }
 
         .article-page-title {
-            font-size: 2.05rem;
+            font-size: 2rem;
             font-weight: 800;
             line-height: 1.24;
             letter-spacing: -0.025em;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.7rem;
         }
 
         .article-page-summary {
-            font-size: 1.02rem;
+            font-size: 1rem;
             color: var(--ink-secondary);
-            margin-bottom: 1.25rem;
+            margin-bottom: 1.15rem;
         }
 
         .article-author-bar {
@@ -849,7 +950,7 @@
             padding: 0.65rem 0;
             border-top: 1px solid var(--line-soft);
             border-bottom: 1px solid var(--line-soft);
-            margin-bottom: 1.65rem;
+            margin-bottom: 1.5rem;
         }
 
         .article-author-meta {
@@ -870,38 +971,22 @@
         .article-page-cover {
             width: 100%;
             aspect-ratio: 16 / 9;
-            max-height: 440px;
+            max-height: 410px;
             object-fit: cover;
             border-radius: var(--radius);
-            margin-bottom: 1.25rem;
+            margin-bottom: 1.5rem;
             background: var(--line-soft);
             border: 1px solid var(--line);
-        }
-
-        .article-gallery-strip {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 0.75rem;
-            margin-bottom: 1.85rem;
-        }
-
-        .article-gallery-strip img {
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            object-fit: cover;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--line);
-            background: var(--line-soft);
         }
 
         .inline-article-photo-wrap {
-            margin: 1.6rem 0;
+            margin: 1.65rem 0;
             text-align: center;
         }
 
         .inline-article-photo-wrap img {
             width: 100%;
-            max-height: 420px;
+            max-height: 400px;
             object-fit: cover;
             border-radius: var(--radius);
             border: 1px solid var(--line);
@@ -918,7 +1003,7 @@
             background: var(--canvas-subtle);
             border-left: 3px solid var(--primary);
             padding: 0.85rem 1.05rem;
-            margin-bottom: 1.85rem;
+            margin-bottom: 1.75rem;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
@@ -931,12 +1016,12 @@
             margin-bottom: 1.2rem;
             color: var(--ink);
             font-size: 1rem;
-            line-height: 1.8;
+            line-height: 1.82;
         }
 
         .article-page-toolbar {
             margin-top: 2rem;
-            padding: 1.15rem 0;
+            padding: 1.1rem 0;
             border-top: 1px solid var(--line);
             border-bottom: 1px solid var(--line);
             display: flex;
@@ -946,57 +1031,55 @@
             gap: 1rem;
         }
 
-        /* ==================== ARTIKEL LAINNYA RAPI ==================== */
+        /* ==================== ARTIKEL LAINNYA ==================== */
         .related-section {
-            margin-top: 2.5rem;
+            margin-top: 2.25rem;
         }
 
         .related-heading {
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.08em;
             color: var(--primary-dark);
-            margin-bottom: 0.95rem;
-            padding-bottom: 0.5rem;
+            margin-bottom: 0.85rem;
+            padding-bottom: 0.45rem;
             border-bottom: 2px solid var(--primary-soft);
         }
 
         .related-list {
             display: flex;
             flex-direction: column;
-            gap: 0.75rem;
+            gap: 0.7rem;
         }
 
         .related-item {
-            padding: 0.95rem 1.05rem;
+            padding: 0.9rem 1rem;
             background: var(--surface);
             border: 1px solid var(--line);
             border-radius: var(--radius-sm);
             cursor: pointer;
-            transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+            transition: border-color 0.18s ease, background-color 0.18s ease;
         }
 
         .related-item:hover {
             border-color: #93c5fd;
             background: var(--canvas-subtle);
-            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
         }
 
         .related-title {
-            font-size: 0.98rem;
+            font-size: 0.96rem;
             font-weight: 700;
             line-height: 1.4;
             color: var(--ink);
-            margin-top: 0.35rem;
-            transition: color 0.18s ease;
+            margin-top: 0.3rem;
         }
 
         .related-item:hover .related-title {
             color: var(--primary);
         }
 
-        /* ==================== KOMENTAR BUBBLE CHAT (DI ATAS FORM TULIS KOMENTAR) ==================== */
+        /* ==================== KOMENTAR BUBBLE CHAT ==================== */
         .comment-area {
             margin-top: 2.25rem;
             padding-top: 1.75rem;
@@ -1068,7 +1151,7 @@
             align-items: center;
         }
 
-        /* ==================== HALAMAN TEMPAT MENGETIK ARTIKEL YANG RAPI ==================== */
+        /* ==================== MODAL TULIS ARTIKEL (2 TAB: TULIS & MEDIA) ==================== */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -1091,8 +1174,8 @@
             border: 1px solid var(--line);
             border-radius: var(--radius);
             width: 100%;
-            max-width: 760px;
-            max-height: 92vh;
+            max-width: 720px;
+            max-height: 90vh;
             display: flex;
             flex-direction: column;
             overflow: hidden;
@@ -1101,7 +1184,7 @@
 
         .modal-top {
             background: var(--surface);
-            padding: 0.95rem 1.35rem;
+            padding: 0.9rem 1.3rem;
             border-bottom: 1px solid var(--line);
             display: flex;
             align-items: center;
@@ -1113,7 +1196,7 @@
         .modal-title-group {
             display: flex;
             flex-direction: column;
-            gap: 0.1rem;
+            gap: 0.08rem;
         }
 
         .modal-title-group strong {
@@ -1125,6 +1208,31 @@
         .modal-subtitle {
             font-size: 0.74rem;
             color: var(--ink-muted);
+        }
+
+        .composer-tabs {
+            display: flex;
+            background: var(--surface);
+            border-bottom: 1px solid var(--line);
+            padding: 0 1.3rem;
+            gap: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .composer-tab-btn {
+            background: none;
+            border: none;
+            padding: 0.65rem 0;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--ink-muted);
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .composer-tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
         }
 
         .icon-close {
@@ -1148,11 +1256,11 @@
         }
 
         .composer-scroll-body {
-            padding: 1.25rem 1.35rem;
+            padding: 1.15rem 1.3rem;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: 0.95rem;
             flex: 1;
         }
 
@@ -1160,7 +1268,7 @@
             background: var(--surface);
             border: 1px solid var(--line);
             border-radius: var(--radius-sm);
-            padding: 1rem 1.1rem;
+            padding: 0.95rem 1.05rem;
         }
 
         .composer-section-title {
@@ -1169,7 +1277,7 @@
             text-transform: uppercase;
             letter-spacing: 0.06em;
             color: var(--primary-dark);
-            margin-bottom: 0.8rem;
+            margin-bottom: 0.75rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -1179,11 +1287,11 @@
         .field-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 0.9rem;
+            gap: 0.85rem;
         }
 
         .field {
-            margin-bottom: 0.9rem;
+            margin-bottom: 0.85rem;
         }
 
         .field:last-child {
@@ -1196,7 +1304,7 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 0.5rem;
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.35rem;
         }
 
         .field label {
@@ -1204,7 +1312,7 @@
             font-size: 0.82rem;
             font-weight: 700;
             color: var(--ink);
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.35rem;
         }
 
         .field-label-row label {
@@ -1230,7 +1338,6 @@
             border-radius: var(--radius-sm);
             overflow: hidden;
             background: var(--surface);
-            transition: border-color 0.18s ease;
         }
 
         .editor-box:focus-within {
@@ -1243,7 +1350,7 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 0.5rem;
-            padding: 0.55rem 0.75rem;
+            padding: 0.5rem 0.7rem;
             background: var(--canvas-subtle);
             border-bottom: 1px solid var(--line);
         }
@@ -1262,7 +1369,7 @@
 
         .editor-textarea {
             width: 100%;
-            min-height: 195px;
+            min-height: 210px;
             padding: 0.8rem 0.9rem;
             border: none;
             font-size: 0.92rem;
@@ -1276,14 +1383,13 @@
 
         .input-ctrl {
             width: 100%;
-            padding: 0.58rem 0.8rem;
+            padding: 0.55rem 0.78rem;
             border: 1px solid var(--line);
             border-radius: var(--radius-sm);
             font-size: 0.88rem;
             color: var(--ink);
             background: var(--surface);
             outline: none;
-            transition: border-color 0.18s ease;
         }
 
         .input-ctrl:focus {
@@ -1300,7 +1406,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 0.65rem;
-            padding: 0.65rem 0.85rem;
+            padding: 0.6rem 0.8rem;
             background: var(--canvas-subtle);
             border: 1px solid var(--line);
             border-radius: var(--radius-sm);
@@ -1309,7 +1415,7 @@
         .file-upload-box {
             border: 1.5px dashed #cbd5e1;
             border-radius: var(--radius-sm);
-            padding: 0.8rem 0.95rem;
+            padding: 0.75rem 0.9rem;
             background: var(--canvas-subtle);
             display: flex;
             align-items: center;
@@ -1390,7 +1496,7 @@
 
         .composer-footer {
             background: var(--surface);
-            padding: 0.85rem 1.35rem;
+            padding: 0.85rem 1.3rem;
             border-top: 1px solid var(--line);
             display: flex;
             align-items: center;
@@ -1437,13 +1543,13 @@
         }
 
         /* ==================== RESPONSIVE ==================== */
-        @media (max-width: 860px) {
-            .lead-post {
+        @media (max-width: 960px) {
+            .blog-layout-grid {
                 grid-template-columns: 1fr;
-                gap: 1.25rem;
+                gap: 1.75rem;
             }
-            .post-list {
-                grid-template-columns: 1fr;
+            .blog-sidebar {
+                position: static;
             }
         }
 
@@ -1457,23 +1563,34 @@
             }
         }
 
-        @media (max-width: 540px) {
-            .brand-domain {
-                display: none;
+        @media (max-width: 640px) {
+            .lead-post {
+                grid-template-columns: 1fr;
+                gap: 1rem;
             }
-            .sticky-search-meta {
-                display: none;
+            .lead-img {
+                max-height: none;
+            }
+            .post-row {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            .post-thumb {
+                width: 100%;
+                max-height: 185px;
             }
             .search-box {
                 max-width: 100%;
             }
+        }
+
+        @media (max-width: 540px) {
+            .brand-domain {
+                display: none;
+            }
             .news-mast h1,
             .article-page-title {
-                font-size: 1.7rem;
-            }
-            .post-row {
-                grid-template-columns: 112px minmax(0, 1fr);
-                gap: 0.85rem;
+                font-size: 1.65rem;
             }
             .field-grid {
                 grid-template-columns: 1fr;
@@ -1529,17 +1646,11 @@
                 <button class="menu-toggle" id="menuToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
             </div>
         </div>
-    </header>
 
-    <div class="sticky-search-bar">
-        <div class="container sticky-search-inner">
-            <div class="search-box">
-                <i class="fas fa-search"></i>
-                <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="Cari artikel atau penulis...">
-            </div>
-            <span class="sticky-search-meta">blog.sitenexs.com</span>
+        <div id="readingProgressTrack" class="reading-progress-track">
+            <div id="readingProgressBar" class="reading-progress-bar"></div>
         </div>
-    </div>
+    </header>
 
     <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
     <aside class="drawer" id="drawer">
@@ -1571,12 +1682,10 @@
     <div id="homePage">
         <section class="news-mast">
             <div class="container">
-                <div class="news-mast-row">
-                    <div>
-                        <div class="news-kicker">Rubrik Utama - Berita - Acara - Informasi</div>
-                        <h1>Artikel &amp; Berita Terkini</h1>
-                        <p>Kumpulan artikel berita, acara, informasi, dan tulisan dari pengguna akun Sitenexs.</p>
-                    </div>
+                <div>
+                    <div class="news-kicker">Rubrik Utama - Berita - Acara - Informasi</div>
+                    <h1>Artikel &amp; Berita Terkini</h1>
+                    <p>Kumpulan artikel berita, acara, informasi, dan tulisan dari pengguna akun Sitenexs.</p>
                 </div>
 
                 <div class="filter-row">
@@ -1588,13 +1697,19 @@
                         <button onclick="setChannel('Tersimpan')" data-tab="Tersimpan" class="tab-btn">Tersimpan</button>
                     </div>
 
-                    <div class="sort-wrap">
-                        <span id="resultCounter">0 artikel</span>
-                        <select id="sortSelect" onchange="handleSort(this.value)">
-                            <option value="newest">Terbaru</option>
-                            <option value="popular">Terpopuler</option>
-                            <option value="user">Tulisan User</option>
-                        </select>
+                    <div class="filter-controls-right">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="Cari artikel atau penulis...">
+                        </div>
+                        <div class="sort-wrap">
+                            <span id="resultCounter">0 artikel</span>
+                            <select id="sortSelect" onchange="handleSort(this.value)">
+                                <option value="newest">Terbaru</option>
+                                <option value="popular">Terpopuler</option>
+                                <option value="user">Tulisan User</option>
+                            </select>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1602,11 +1717,33 @@
 
         <main class="articles-section">
             <div class="container">
-                <div id="leadContainer"></div>
-                <div id="listContainer" class="post-list"></div>
-                <div id="emptyState" class="empty-state">
-                    <p style="margin-bottom:0.75rem;">Belum ada artikel yang cocok.</p>
-                    <button onclick="resetView()" class="btn btn-ghost btn-sm">Tampilkan Semua</button>
+                <div class="blog-layout-grid">
+                    <div>
+                        <div id="leadContainer"></div>
+                        <div id="listContainer" class="post-list"></div>
+                        <div id="emptyState" class="empty-state">
+                            <p style="margin-bottom:0.75rem;">Belum ada artikel yang cocok.</p>
+                            <button onclick="resetView()" class="btn btn-ghost btn-sm">Tampilkan Semua</button>
+                        </div>
+                    </div>
+
+                    <aside class="blog-sidebar">
+                        <div class="sidebar-card">
+                            <div class="sidebar-title">Topik &amp; Kategori</div>
+                            <div class="sidebar-topic-list" id="sidebarTopics">
+                                <button type="button" onclick="setChannel('Semua')" data-topic="Semua" class="sidebar-topic-btn active">Semua</button>
+                                <button type="button" onclick="setChannel('Berita')" data-topic="Berita" class="sidebar-topic-btn">#Berita</button>
+                                <button type="button" onclick="setChannel('Acara')" data-topic="Acara" class="sidebar-topic-btn">#Acara</button>
+                                <button type="button" onclick="setChannel('Informasi')" data-topic="Informasi" class="sidebar-topic-btn">#Informasi</button>
+                                <button type="button" onclick="setChannel('Tersimpan')" data-topic="Tersimpan" class="sidebar-topic-btn">Tersimpan</button>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-card">
+                            <div class="sidebar-title">Artikel Terpopuler</div>
+                            <div id="sidebarPopularList"></div>
+                        </div>
+                    </aside>
                 </div>
             </div>
         </main>
@@ -1644,7 +1781,6 @@
                 </div>
 
                 <img id="pageImg" src="" alt="" class="article-page-cover" onerror="this.style.display='none'">
-                <div id="pageGallery" class="article-gallery-strip hidden"></div>
 
                 <div id="pageEventBox" class="event-detail-bar hidden">
                     <span id="pageEventText"></span>
@@ -1703,7 +1839,7 @@
         </div>
     </footer>
 
-    <!-- Modal Tempat Mengetik Artikel -->
+    <!-- Modal Tempat Mengetik Artikel (2 Bagian: Tulis Artikel & Foto/Ringkasan) -->
     <div class="modal-overlay" id="writeModal" onclick="if(event.target===this) closeWrite()">
         <div class="modal-card">
             <div class="modal-top">
@@ -1714,107 +1850,111 @@
                 <button type="button" class="icon-close" onclick="closeWrite()" aria-label="Tutup"><i class="fas fa-times"></i></button>
             </div>
 
+            <div class="composer-tabs">
+                <button type="button" id="composerTabWrite" class="composer-tab-btn active" onclick="switchComposerTab('write')">1. Tulis Artikel</button>
+                <button type="button" id="composerTabMedia" class="composer-tab-btn" onclick="switchComposerTab('media')">2. Foto &amp; Ringkasan</button>
+            </div>
+
             <form id="writeArticleForm" onsubmit="publishPost(event)" style="display:flex; flex-direction:column; flex:1; min-height:0;">
                 <div class="composer-scroll-body">
-                    <div class="composer-section">
-                        <div class="composer-section-title">
-                            <span><i class="fas fa-user-check"></i> Identitas Penulis</span>
+                    <!-- Tab 1: Fokus Mengetik -->
+                    <div id="composerPanelWrite">
+                        <div class="composer-section" style="margin-bottom:0.9rem;">
+                            <div class="field-grid">
+                                <div class="field">
+                                    <label for="writeTitle">Judul Artikel *</label>
+                                    <input type="text" id="writeTitle" required class="input-ctrl" placeholder="Tulis judul artikel...">
+                                </div>
+                                <div class="field">
+                                    <label for="writeCategory">Kategori / Tagar *</label>
+                                    <input type="text" id="writeCategory" required oninput="toggleEventInputs(this.value)" class="input-ctrl" placeholder="#Berita, #Acara, #Informasi">
+                                </div>
+                            </div>
+
+                            <div id="writeEventInputs" class="field-grid" style="display:none; margin-top:0.85rem;">
+                                <div class="field">
+                                    <label for="writeEventDate">Waktu Acara</label>
+                                    <input type="text" id="writeEventDate" class="input-ctrl" placeholder="24 Des 2026 - 19:00 WIB">
+                                </div>
+                                <div class="field">
+                                    <label for="writeEventPlace">Lokasi / Tempat</label>
+                                    <input type="text" id="writeEventPlace" class="input-ctrl" placeholder="Online atau Kota">
+                                </div>
+                            </div>
                         </div>
-                        <div class="writer-identity-banner">
-                            <a href="https://sitenexs.com/community/profile" id="writeIdentityLink" class="profile-click-link" title="Buka Profil Komunitas">
-                                <span id="writeIdentityAvatar" class="author-avatar lg"></span>
-                                <div>
-                                    <div class="name-with-badge">
-                                        <span id="writeIdentityName" class="profile-name-hover" style="font-size:0.8rem; font-weight:700; color:var(--ink);">Akun Sitenexs</span>
-                                        <span id="writeIdentityBadge" class="name-with-badge"></span>
+
+                        <div class="composer-section">
+                            <div class="composer-section-title">
+                                <span><i class="fas fa-align-left"></i> Isi Artikel</span>
+                            </div>
+                            <div class="editor-box">
+                                <div class="editor-toolbar">
+                                    <div class="editor-toolbar-actions">
+                                        <button type="button" class="btn btn-ghost btn-sm" onclick="insertPhotoIntoMiddleOfArticle()">
+                                            <i class="fas fa-photo-film"></i> Tambah Foto di Tengah Artikel
+                                        </button>
+                                        <label for="inlinePhotoUploadInput" class="btn btn-ghost btn-sm" style="cursor:pointer;">
+                                            <i class="fas fa-plus-circle"></i> Upload &amp; Sisipkan
+                                        </label>
                                     </div>
-                                    <div id="writeIdentityBusiness" style="font-size:0.72rem; color:var(--ink-muted);">Terhubung dengan /community/profile</div>
+                                    <span class="editor-hint">Letakkan kursor di posisi yang diinginkan</span>
                                 </div>
-                            </a>
-                            <a href="https://sitenexs.com/community/profile" id="editProfileLink" class="btn btn-ghost btn-sm">Profil</a>
+                                <input type="file" id="inlinePhotoUploadInput" accept="image/*" style="display:none;" onchange="handleInlinePhotoUpload(event)">
+                                <textarea id="writeContent" rows="9" required oninput="syncSummaryFromContent()" class="editor-textarea" placeholder="Mulai tulis paragraf artikel di sini...&#10;&#10;Klik 'Tambah Foto di Tengah Artikel' untuk menyisipkan foto di antara paragraf."></textarea>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="composer-section">
-                        <div class="composer-section-title">
-                            <span><i class="fas fa-heading"></i> Informasi Artikel</span>
+                    <!-- Tab 2: Foto, Ringkasan & Identitas Penulis -->
+                    <div id="composerPanelMedia" class="hidden">
+                        <div class="composer-section" style="margin-bottom:0.9rem;">
+                            <div class="composer-section-title">
+                                <span><i class="fas fa-user-check"></i> Penulis</span>
+                            </div>
+                            <div class="writer-identity-banner">
+                                <a href="https://sitenexs.com/community/profile" id="writeIdentityLink" class="profile-click-link" title="Buka Profil Komunitas">
+                                    <span id="writeIdentityAvatar" class="author-avatar lg"></span>
+                                    <div>
+                                        <div class="name-with-badge">
+                                            <span id="writeIdentityName" class="profile-name-hover" style="font-size:0.8rem; font-weight:700; color:var(--ink);">Akun Sitenexs</span>
+                                            <span id="writeIdentityBadge" class="name-with-badge"></span>
+                                        </div>
+                                        <div id="writeIdentityBusiness" style="font-size:0.72rem; color:var(--ink-muted);">Terhubung dengan /community/profile</div>
+                                    </div>
+                                </a>
+                                <a href="https://sitenexs.com/community/profile" id="editProfileLink" class="btn btn-ghost btn-sm">Profil</a>
+                            </div>
+                            <input type="text" id="writeAuthor" required readonly class="input-ctrl" style="display:none;" placeholder="Nama akun Anda">
                         </div>
 
-                        <div class="field-grid">
+                        <div class="composer-section" style="margin-bottom:0.9rem;">
                             <div class="field">
-                                <label>Nama Penulis</label>
-                                <input type="text" id="writeAuthor" required readonly class="input-ctrl" placeholder="Nama akun Anda">
-                            </div>
-                            <div class="field">
-                                <label for="writeCategory">Kategori / Tagar *</label>
-                                <input type="text" id="writeCategory" required oninput="toggleEventInputs(this.value)" class="input-ctrl" placeholder="#Berita, #Acara, #Informasi">
-                            </div>
-                        </div>
-
-                        <div id="writeEventInputs" class="field-grid" style="display:none; margin-top:0.9rem;">
-                            <div class="field">
-                                <label for="writeEventDate">Waktu Acara</label>
-                                <input type="text" id="writeEventDate" class="input-ctrl" placeholder="24 Des 2026 - 19:00 WIB">
-                            </div>
-                            <div class="field">
-                                <label for="writeEventPlace">Lokasi / Tempat</label>
-                                <input type="text" id="writeEventPlace" class="input-ctrl" placeholder="Online atau Kota">
-                            </div>
-                        </div>
-
-                        <div class="field" style="margin-top:0.9rem;">
-                            <label for="writeTitle">Judul Artikel *</label>
-                            <input type="text" id="writeTitle" required class="input-ctrl" placeholder="Tulis judul yang jelas dan menarik...">
-                        </div>
-
-                        <div class="field">
-                            <div class="field-label-row">
-                                <label for="writeSummary">Ringkasan Singkat</label>
-                                <button type="button" class="mini-link-btn" onclick="resetAutoSummary()">Sinkronkan Otomatis</button>
-                            </div>
-                            <input type="text" id="writeSummary" maxlength="180" oninput="handleManualSummaryInput()" class="input-ctrl" placeholder="Otomatis terisi dari isi artikel...">
-                        </div>
-                    </div>
-
-                    <div class="composer-section">
-                        <div class="composer-section-title">
-                            <span><i class="fas fa-align-left"></i> Isi Artikel</span>
-                        </div>
-
-                        <div class="editor-box">
-                            <div class="editor-toolbar">
-                                <div class="editor-toolbar-actions">
-                                    <button type="button" class="btn btn-ghost btn-sm" onclick="insertPhotoIntoMiddleOfArticle()">
-                                        <i class="fas fa-photo-film"></i> Tambah Foto di Tengah Artikel
-                                    </button>
-                                    <label for="inlinePhotoUploadInput" class="btn btn-ghost btn-sm" style="cursor:pointer;">
-                                        <i class="fas fa-plus-circle"></i> Upload &amp; Sisipkan
-                                    </label>
+                                <div class="field-label-row">
+                                    <label for="writeSummary">Ringkasan Singkat</label>
+                                    <button type="button" class="mini-link-btn" onclick="resetAutoSummary()">Sinkronkan Otomatis</button>
                                 </div>
-                                <span class="editor-hint">Letakkan kursor di posisi yang diinginkan</span>
+                                <input type="text" id="writeSummary" maxlength="180" oninput="handleManualSummaryInput()" class="input-ctrl" placeholder="Otomatis terisi dari isi artikel...">
                             </div>
-                            <input type="file" id="inlinePhotoUploadInput" accept="image/*" style="display:none;" onchange="handleInlinePhotoUpload(event)">
-                            <textarea id="writeContent" rows="8" required oninput="syncSummaryFromContent()" class="editor-textarea" placeholder="Mulai tulis paragraf artikel di sini...&#10;&#10;Klik 'Tambah Foto di Tengah Artikel' untuk menyisipkan foto di antara paragraf."></textarea>
-                        </div>
-                    </div>
-
-                    <div class="composer-section">
-                        <div class="composer-section-title">
-                            <span><i class="fas fa-images"></i> Foto Artikel (Bisa Lebih dari 1)</span>
-                            <button type="button" id="clearUploadedImageBtn" onclick="clearUploadedImage()" class="mini-link-btn hidden">Hapus Semua</button>
                         </div>
 
-                        <div class="file-upload-box">
-                            <div class="file-upload-info">
-                                <i class="fas fa-cloud-upload-alt" style="color:var(--primary); font-size:1rem;"></i>
-                                <span id="writeImageFileName" class="file-upload-name">Belum ada foto dipilih</span>
+                        <div class="composer-section">
+                            <div class="composer-section-title">
+                                <span><i class="fas fa-images"></i> Foto Artikel</span>
+                                <button type="button" id="clearUploadedImageBtn" onclick="clearUploadedImage()" class="mini-link-btn hidden">Hapus Semua</button>
                             </div>
-                            <label for="writeImageFile" class="btn btn-ghost btn-sm" style="cursor:pointer;">
-                                <i class="fas fa-upload"></i> Pilih Foto
-                            </label>
+
+                            <div class="file-upload-box">
+                                <div class="file-upload-info">
+                                    <i class="fas fa-cloud-upload-alt" style="color:var(--primary); font-size:1rem;"></i>
+                                    <span id="writeImageFileName" class="file-upload-name">Belum ada foto dipilih</span>
+                                </div>
+                                <label for="writeImageFile" class="btn btn-ghost btn-sm" style="cursor:pointer;">
+                                    <i class="fas fa-upload"></i> Pilih Foto
+                                </label>
+                            </div>
+                            <input type="file" id="writeImageFile" accept="image/*" multiple style="display:none;" onchange="handleImageFileUpload(event)">
+                            <div id="multiPhotoGrid" class="multi-photo-grid"></div>
                         </div>
-                        <input type="file" id="writeImageFile" accept="image/*" multiple style="display:none;" onchange="handleImageFileUpload(event)">
-                        <div id="multiPhotoGrid" class="multi-photo-grid"></div>
                     </div>
                 </div>
 
@@ -2034,6 +2174,7 @@
             syncCommentProfileForm();
             renderLead();
             renderList();
+            renderSidebar();
             if (activeArticleId) {
                 const currentPost = posts.find(x => x.id === activeArticleId);
                 if (currentPost) renderArticlePage(currentPost.id, false);
@@ -2142,6 +2283,14 @@
             window.openWriteModal();
         };
 
+        window.switchComposerTab = function(tabName) {
+            const isWrite = tabName === 'write';
+            document.getElementById('composerTabWrite').classList.toggle('active', isWrite);
+            document.getElementById('composerTabMedia').classList.toggle('active', !isWrite);
+            document.getElementById('composerPanelWrite').classList.toggle('hidden', !isWrite);
+            document.getElementById('composerPanelMedia').classList.toggle('hidden', isWrite);
+        };
+
         function normalizeTimeSeparator(str) {
             return String(str || '').replace(/\s*[•|]\s*/g, ' - ').trim();
         }
@@ -2214,6 +2363,7 @@
                 saveState();
                 renderLead();
                 renderList();
+                renderSidebar();
                 if (activeArticleId) {
                     const activePost = posts.find(x => x.id === activeArticleId);
                     if (activePost) {
@@ -2358,6 +2508,7 @@
         }
 
         window.insertPhotoMarkerAt = function(photoIndex) {
+            window.switchComposerTab('write');
             const textarea = document.getElementById('writeContent');
             const marker = `[[FOTO:${photoIndex + 1}]]`;
             insertMarkerAtCursor(textarea, marker);
@@ -2552,6 +2703,28 @@
         let sortBy = 'newest';
         let activeArticleId = null;
 
+        function updateReadingProgress() {
+            const track = document.getElementById('readingProgressTrack');
+            const bar = document.getElementById('readingProgressBar');
+            if (!track || !bar) return;
+
+            if (!activeArticleId) {
+                track.classList.remove('active');
+                bar.style.width = '0%';
+                return;
+            }
+
+            track.classList.add('active');
+            const articleEl = document.querySelector('#articlePage article');
+            if (!articleEl) return;
+
+            const rect = articleEl.getBoundingClientRect();
+            const totalHeight = Math.max(1, rect.height - window.innerHeight * 0.65);
+            const scrolled = Math.min(Math.max(-rect.top, 0), totalHeight);
+            const pct = Math.round((scrolled / totalHeight) * 100);
+            bar.style.width = `${pct}%`;
+        }
+
         function getArticleUrl(post) {
             return `${SITE_ORIGIN}/#artikel-${post.id}-${post.slug}`;
         }
@@ -2670,12 +2843,14 @@
             document.getElementById('articlePage').classList.add('hidden');
             document.getElementById('homePage').classList.remove('hidden');
             updateSeoMeta(null);
+            updateReadingProgress();
             if (updateHash && window.location.hash.startsWith('#artikel-')) {
                 history.pushState(null, '', '#top');
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
             renderLead();
             renderList();
+            renderSidebar();
         };
 
         window.navigateChannel = function(nextChannel) {
@@ -2692,14 +2867,17 @@
                 ? post.images
                 : (post.image ? [post.image] : []);
 
+            const usedPhotoIndices = new Set();
             const lines = String(post.content || '').split('\n').filter(Boolean);
-            return lines.map(line => {
+
+            const bodyHtml = lines.map(line => {
                 const trimmed = line.trim();
                 const markerMatch = trimmed.match(/^\[\[FOTO:(\d+)\]\]$/);
                 if (markerMatch) {
                     const idx = Number(markerMatch[1]) - 1;
                     const photoSrc = gallery[idx] || gallery[0] || '';
                     if (photoSrc) {
+                        usedPhotoIndices.add(idx >= 0 && idx < gallery.length ? idx : 0);
                         return `<div class="inline-article-photo-wrap">
                             <img src="${escapeHtml(photoSrc)}" alt="Foto ${idx + 1} - ${escapeHtml(post.title)}" onerror="this.style.display='none'">
                             <div class="inline-article-photo-caption">Foto ${idx + 1}</div>
@@ -2709,6 +2887,19 @@
                 }
                 return `<p>${linkifyRichText(line)}</p>`;
             }).join('');
+
+            // Tampilkan foto tambahan yang belum disisipkan di teks
+            const unplacedPhotosHtml = gallery
+                .map((src, i) => ({ src, i }))
+                .filter(({ i }) => i > 0 && !usedPhotoIndices.has(i))
+                .map(({ src, i }) => `
+                    <div class="inline-article-photo-wrap">
+                        <img src="${escapeHtml(src)}" alt="Foto ${i + 1} - ${escapeHtml(post.title)}" onerror="this.style.display='none'">
+                        <div class="inline-article-photo-caption">Foto ${i + 1}</div>
+                    </div>
+                `).join('');
+
+            return bodyHtml + unplacedPhotosHtml;
         }
 
         function renderArticlePage(id, pushHash) {
@@ -2744,9 +2935,7 @@
             document.getElementById('pageRead').textContent = p.readTime;
 
             const imgEl = document.getElementById('pageImg');
-            const galleryEl = document.getElementById('pageGallery');
             const activeImg = getEffectivePostImage(p);
-            const extraPhotos = Array.isArray(p.images) ? p.images.slice(1) : [];
 
             if (activeImg) {
                 imgEl.style.display = 'block';
@@ -2754,16 +2943,6 @@
                 imgEl.alt = p.title;
             } else {
                 imgEl.style.display = 'none';
-            }
-
-            if (extraPhotos.length > 0) {
-                galleryEl.classList.remove('hidden');
-                galleryEl.innerHTML = extraPhotos.map((src, i) => `
-                    <img src="${escapeHtml(src)}" alt="Galeri ${i + 2} - ${escapeHtml(p.title)}" onerror="this.style.display='none'">
-                `).join('');
-            } else {
-                galleryEl.classList.add('hidden');
-                galleryEl.innerHTML = '';
             }
 
             const evBox = document.getElementById('pageEventBox');
@@ -2781,6 +2960,7 @@
             renderPageComments(p);
             renderRelatedPosts(p.id);
             window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(updateReadingProgress, 60);
         }
 
         function renderPageActions(p) {
@@ -2825,11 +3005,29 @@
                     <div class="post-meta" style="margin-bottom:0.25rem;">
                         <span class="cat-tag ${catClass(item.category)}">${escapeHtml(formatHashtagCategory(item.category))}</span>
                         <span>- ${escapeHtml(normalizeTimeSeparator(item.date))}</span>
-                        <span class="author-chip">
-                            ${renderClickableProfileChip(item.author, item.authorAvatar, item.authorUid || '', 'sm', getAuthorBadgeForPost(item), 'post-author')}
-                        </span>
+                        <span>- ${escapeHtml(item.readTime)}</span>
                     </div>
                     <div class="related-title">${escapeHtml(item.title)}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderSidebar() {
+            document.querySelectorAll('[data-topic]').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.topic === channel);
+            });
+
+            const popularEl = document.getElementById('sidebarPopularList');
+            if (!popularEl) return;
+
+            const topPosts = [...posts].sort((a, b) => b.likes - a.likes).slice(0, 4);
+            popularEl.innerHTML = topPosts.map((item, idx) => `
+                <div class="popular-item" onclick="openArticlePage(${item.id})">
+                    <span class="popular-rank">0${idx + 1}</span>
+                    <div>
+                        <div class="popular-item-title">${escapeHtml(item.title)}</div>
+                        <div class="popular-item-meta">${escapeHtml(formatHashtagCategory(item.category))} - ${item.likes} suka</div>
+                    </div>
                 </div>
             `).join('');
         }
@@ -2850,7 +3048,6 @@
                     <div>
                         <div class="post-meta">
                             <span class="cat-tag ${catClass(lead.category)}">${escapeHtml(formatHashtagCategory(lead.category))}</span>
-                            ${lead.isUser ? `<span class="user-tag">- Tulisan User</span>` : ''}
                             <span>- ${escapeHtml(normalizeTimeSeparator(lead.date))}</span>
                             <span>- ${escapeHtml(lead.readTime)}</span>
                         </div>
@@ -2860,7 +3057,7 @@
                             <span class="author-chip">
                                 ${renderClickableProfileChip(lead.author, lead.authorAvatar, lead.authorUid || '', '', getAuthorBadgeForPost(lead), 'post-author')}
                             </span>
-                            <span style="color:var(--primary); font-weight:600;">Buka halaman artikel -></span>
+                            <span style="color:var(--primary); font-weight:600;">Baca artikel -></span>
                         </div>
                     </div>
                 </article>
@@ -2901,14 +3098,12 @@
                 const activeImg = getEffectivePostImage(p);
                 return `
                     <article class="post-row" onclick="openArticlePage(${p.id})">
-                        <div class="post-thumb">
-                            ${activeImg ? `<img src="${escapeHtml(activeImg)}" alt="${escapeHtml(p.title)}" onerror="this.style.display='none'">` : ''}
-                        </div>
-                        <div class="post-row-content">
+                        ${activeImg ? `<div class="post-thumb"><img src="${escapeHtml(activeImg)}" alt="${escapeHtml(p.title)}" onerror="this.parentElement.style.display='none'"></div>` : ''}
+                        <div class="post-row-body">
                             <div class="post-meta">
                                 <span class="cat-tag ${catClass(p.category)}">${escapeHtml(formatHashtagCategory(p.category))}</span>
-                                ${p.isUser ? `<span class="user-tag">- User</span>` : ''}
                                 <span>- ${escapeHtml(normalizeTimeSeparator(p.date))}</span>
+                                <span>- ${escapeHtml(p.readTime)}</span>
                             </div>
                             <h3 class="post-row-title">${escapeHtml(p.title)}</h3>
                             <p class="post-row-excerpt">${linkifyRichText(p.summary)}</p>
@@ -2935,6 +3130,7 @@
             channel = nextChannel;
             document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === channel));
             document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === channel));
+            document.querySelectorAll('[data-topic]').forEach(b => b.classList.toggle('active', b.dataset.topic === channel));
             renderLead();
             renderList();
         };
@@ -2975,6 +3171,7 @@
             }
             saveState();
             renderList();
+            renderSidebar();
             if (activeArticleId === id) renderPageActions(p);
         };
 
@@ -3036,6 +3233,7 @@
             }
 
             manualSummaryEdited = false;
+            window.switchComposerTab('write');
             document.getElementById('writeAuthor').value = acc.name;
             document.getElementById('writeIdentityName').textContent = acc.name;
             document.getElementById('writeIdentityBusiness').textContent = acc.businessName || 'Akun Sitenexs';
@@ -3137,10 +3335,12 @@
         };
 
         window.addEventListener('hashchange', syncRouteFromHash);
+        window.addEventListener('scroll', updateReadingProgress, { passive: true });
 
         document.addEventListener('DOMContentLoaded', () => {
             updateAuthUI();
             syncRouteFromHash();
+            renderSidebar();
             processDelayedPngConversions();
             setInterval(processDelayedPngConversions, 5000);
         });
