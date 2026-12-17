@@ -1542,7 +1542,7 @@
             </nav>
 
             <div class="header-cta">
-                <a href="https://sitenexs.com/community/profile" id="profileBtn" class="btn btn-ghost">
+                <a href="https://account.sitenexs.com/profile" id="profileBtn" class="btn btn-ghost">
                     <i class="fas fa-user"></i> <span>Profil</span>
                 </a>
                 <a href="https://account.sitenexs.com/sign-in/" id="authActionBtn" class="btn btn-ghost">
@@ -1554,7 +1554,7 @@
             </div>
 
             <div class="mobile-nav-actions">
-                <a href="https://sitenexs.com/community/profile" id="mobileProfileLink" class="btn btn-ghost btn-sm" aria-label="Profil Komunitas">
+                <a href="https://account.sitenexs.com/profile" id="mobileProfileLink" class="btn btn-ghost btn-sm" aria-label="Profil Akun">
                     <i class="fas fa-user"></i> <span>Profil</span>
                 </a>
                 <button type="button" onclick="handleWriteClick()" data-nav-write class="btn btn-primary btn-sm">
@@ -1586,8 +1586,8 @@
             <button type="button" onclick="toggleDrawer(false); handleWriteClick()" class="btn btn-primary">
                 <i class="fas fa-pen"></i> Tulis Artikel
             </button>
-            <a href="https://sitenexs.com/community/profile" id="drawerProfileLink" class="btn btn-ghost">
-                <i class="fas fa-user"></i> Profil Komunitas
+            <a href="https://account.sitenexs.com/profile" id="drawerProfileLink" class="btn btn-ghost">
+                <i class="fas fa-user"></i> Profil Akun
             </a>
             <a href="https://account.sitenexs.com/sign-in/" id="drawerAuthLink" class="btn btn-ghost">
                 <i class="fas fa-sign-in-alt"></i> Masuk
@@ -1790,17 +1790,17 @@
                                     <span><i class="fas fa-user-check"></i> Penulis</span>
                                 </div>
                                 <div class="writer-identity-banner">
-                                    <a href="https://sitenexs.com/community/profile" id="writeIdentityLink" class="profile-click-link" title="Buka Profil Komunitas">
+                                    <a href="https://account.sitenexs.com/profile" id="writeIdentityLink" class="profile-click-link" title="Buka Profil Akun">
                                         <span id="writeIdentityAvatar" class="author-avatar lg"></span>
                                         <div>
                                             <div class="name-with-badge">
                                                 <span id="writeIdentityName" class="profile-name-hover" style="font-size:0.82rem; font-weight:700; color:var(--ink);">Akun Sitenexs</span>
                                                 <span id="writeIdentityBadge" class="name-with-badge"></span>
                                             </div>
-                                            <div id="writeIdentityBusiness" style="font-size:0.72rem; color:var(--ink-muted);">Terhubung dengan /community/profile</div>
+                                            <div id="writeIdentityBusiness" style="font-size:0.72rem; color:var(--ink-muted);">Terhubung dengan account.sitenexs.com/profile</div>
                                         </div>
                                     </a>
-                                    <a href="https://sitenexs.com/community/profile" id="editProfileLink" class="btn btn-ghost btn-sm">Profil</a>
+                                    <a href="https://account.sitenexs.com/profile" id="editProfileLink" class="btn btn-ghost btn-sm">Profil</a>
                                 </div>
                                 <input type="text" id="writeAuthor" required readonly class="input-ctrl" style="display:none;" placeholder="Nama akun Anda">
                             </div>
@@ -1851,7 +1851,7 @@
         <div class="container footer-inner">
             <span>&copy; 2026 blog.sitenexs.com</span>
             <div class="footer-links">
-                <a href="https://sitenexs.com/community/profile">Profil</a>
+                <a href="https://account.sitenexs.com/profile">Profil</a>
                 <a href="https://sitenexs.com">Sitenexs</a>
             </div>
         </div>
@@ -1876,7 +1876,8 @@
 
         const SITE_ORIGIN = 'https://blog.sitenexs.com';
         const SITENEXS_HOME_URL = 'https://sitenexs.com';
-        const PROFILE_URL = 'https://sitenexs.com/community/profile';
+        const OWN_PROFILE_URL = 'https://account.sitenexs.com/profile';
+        const COMMUNITY_PROFILE_URL = 'https://sitenexs.com/community/profile';
         const SIGN_IN_URL = 'https://account.sitenexs.com/sign-in/';
         const API_BASE_URL = 'https://blog-sitenexs.sitenexs.workers.dev/api';
 
@@ -1953,8 +1954,17 @@
             return `${SIGN_IN_URL}?redirect=${returnUrl}`;
         }
 
+        function isOwnProfileUid(uid) {
+            const targetUid = String(uid || '').trim();
+            const currentUid = String(activeAccount?.uid || localStorage.getItem('sitenexs_uid') || '').trim();
+            return Boolean(targetUid && currentUid && targetUid === currentUid);
+        }
+
         function buildProfileUrl(uid) {
-            return uid ? `${PROFILE_URL}?uid=${encodeURIComponent(uid)}` : PROFILE_URL;
+            if (!uid || isOwnProfileUid(uid)) {
+                return OWN_PROFILE_URL;
+            }
+            return `${COMMUNITY_PROFILE_URL}?uid=${encodeURIComponent(uid)}`;
         }
 
         function getSupabaseAvatarUrl(uid) {
@@ -1980,8 +1990,10 @@
 
         function renderClickableProfileChip(name, avatarUrl, uid, sizeClass = '', badgeHtml = '', extraNameClass = '', showAvatar = true) {
             const targetUrl = buildProfileUrl(uid);
+            const isSelf = isOwnProfileUid(uid);
+            const linkTitle = isSelf ? 'Buka Profil Saya (account.sitenexs.com/profile)' : 'Buka Profil Komunitas';
             const avatarEl = showAvatar ? window.renderAvatarHtml(name, avatarUrl, sizeClass) : '';
-            return `<a href="${targetUrl}" class="profile-click-link" onclick="event.stopPropagation()" title="Buka Profil Komunitas">
+            return `<a href="${targetUrl}" class="profile-click-link" onclick="event.stopPropagation()" title="${linkTitle}">
                 ${avatarEl}
                 <span class="name-with-badge">
                     <span class="profile-name-hover ${extraNameClass}">${escapeHtml(name)}</span>
@@ -2135,7 +2147,7 @@
             const writeIdentityLink = document.getElementById('writeIdentityLink');
 
             if (activeAccount && activeAccount.name) {
-                const pUrl = buildProfileUrl(activeAccount.uid);
+                const pUrl = OWN_PROFILE_URL;
                 profileBtn.href = pUrl;
                 profileBtn.innerHTML = `<span class="author-chip">${window.renderAvatarHtml(activeAccount.name, activeAccount.avatarUrl, 'sm')} <span class="name-with-badge"><span class="profile-name-hover">${escapeHtml(activeAccount.name)}</span> ${getBadgeHtml(activeAccount, false)}</span></span>`;
 
@@ -2156,7 +2168,7 @@
                 if (editProfileLink) editProfileLink.href = pUrl;
                 if (writeIdentityLink) writeIdentityLink.href = pUrl;
             } else {
-                const pUrl = buildProfileUrl('');
+                const pUrl = OWN_PROFILE_URL;
                 const loginHref = getSignInRedirectUrl();
                 profileBtn.href = pUrl;
                 profileBtn.innerHTML = `<i class="fas fa-user"></i> <span>Profil</span>`;
@@ -2169,7 +2181,7 @@
                 authActionBtn.onclick = null;
 
                 drawerProfileLink.href = pUrl;
-                drawerProfileLink.innerHTML = `<i class="fas fa-user"></i> Profil Komunitas`;
+                drawerProfileLink.innerHTML = `<i class="fas fa-user"></i> Profil Akun`;
 
                 drawerAuthLink.href = loginHref;
                 drawerAuthLink.innerHTML = `<i class="fas fa-sign-in-alt"></i> Masuk Akun`;
@@ -2478,7 +2490,7 @@
             document.getElementById('writeIdentityBusiness').textContent = acc.businessName || 'Akun Sitenexs';
             document.getElementById('writeIdentityBadge').innerHTML = getBadgeHtml(acc, false);
 
-            const pUrl = buildProfileUrl(acc.uid);
+            const pUrl = OWN_PROFILE_URL;
             document.getElementById('writeIdentityLink').href = pUrl;
             document.getElementById('editProfileLink').href = pUrl;
 
