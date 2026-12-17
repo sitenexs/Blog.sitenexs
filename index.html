@@ -1900,6 +1900,8 @@
         const OWN_PROFILE_URL = 'https://account.sitenexs.com/profile';
         const COMMUNITY_PROFILE_URL = 'https://sitenexs.com/community/profile';
         const SIGN_IN_URL = 'https://account.sitenexs.com/sign-in/';
+        const ACCOUNT_ORIGIN = 'https://account.sitenexs.com';
+        const COOKIE_DOMAIN = '.sitenexs.com';
         const API_BASE_URL = 'https://blog-sitenexs.sitenexs.workers.dev/api';
 
         const DEFAULT_VERIFIED_BADGE = 'https://sitenexs.com/assets/logo/verified.png';
@@ -1971,6 +1973,46 @@
             });
         }
 
+        function getCookieValue(name) {
+            const cookies = document.cookie ? document.cookie.split('; ') : [];
+            for (const part of cookies) {
+                const eqIdx = part.indexOf('=');
+                if (eqIdx === -1) continue;
+                const k = part.slice(0, eqIdx).trim();
+                if (k === name) {
+                    try {
+                        return decodeURIComponent(part.slice(eqIdx + 1));
+                    } catch (_) {
+                        return part.slice(eqIdx + 1);
+                    }
+                }
+            }
+            return '';
+        }
+
+        function setSharedCookie(name, value, maxAgeSeconds = 60 * 60 * 24 * 30) {
+            const isHttps = window.location.protocol === 'https:';
+            const attrs = [
+                `${name}=${encodeURIComponent(value)}`,
+                'path=/',
+                `domain=${COOKIE_DOMAIN}`,
+                'SameSite=Lax'
+            ];
+            if (typeof maxAgeSeconds === 'number') {
+                attrs.push(`max-age=${maxAgeSeconds}`);
+            }
+            if (isHttps) {
+                attrs.push('Secure');
+            }
+            document.cookie = attrs.join('; ');
+        }
+
+        function clearSharedCookies() {
+            ['sitenexs_logged_in', 'sitenexs_uid', 'sitenexs_user_email', 'sitenexs_show_welcome'].forEach((name) => {
+                setSharedCookie(name, '', 0);
+            });
+        }
+
         function getProfileReturnUrl() {
             const url = new URL(OWN_PROFILE_URL);
             url.searchParams.set('return_to', window.location.href);
@@ -1985,7 +2027,7 @@
 
         function isOwnProfileUid(uid) {
             const targetUid = String(uid || '').trim();
-            const currentUid = String(activeAccount?.uid || localStorage.getItem('sitenexs_uid') || '').trim();
+            const currentUid = String(activeAccount?.uid || localStorage.getItem('sitenexs_uid') || getCookieValue('sitenexs_uid') || '').trim();
             return Boolean(targetUid && currentUid && targetUid === currentUid);
         }
 
@@ -2231,6 +2273,7 @@
             sessionStorage.removeItem('sitenexs_uid');
             sessionStorage.removeItem('sitenexs_logged_in');
             sessionStorage.removeItem('sitenexs_account_session');
+            clearSharedCookies();
         }
 
         async function forceSignedOutState(showToastMsg = false, notifyPeers = false) {
@@ -2308,6 +2351,11 @@
             localStorage.setItem('sitenexs_logged_in', 'true');
             sessionStorage.setItem('sitenexs_uid', cleanUid);
             sessionStorage.setItem('sitenexs_logged_in', 'true');
+            setSharedCookie('sitenexs_logged_in', 'true');
+            setSharedCookie('sitenexs_uid', cleanUid);
+            if (email) {
+                setSharedCookie('sitenexs_user_email', email);
+            }
             try {
                 localStorage.setItem('sitenexs_account_session', JSON.stringify(activeAccount));
             } catch (e) {}
@@ -2330,7 +2378,7 @@
             const isVerified = /^(1|true)$/i.test(urlObj.searchParams.get('verified') || '');
             const isPro = /^(1|true)$/i.test(urlObj.searchParams.get('pro') || '');
 
-            const keysToStrip = ['uid', 'session_uid', 'auth_uid', 'name', 'email', 'business', 'verified', 'pro', 'logout'];
+            const keysToStrip = ['uid', 'session_uid', 'auth_uid', 'name', 'email', 'business', 'verified', 'pro', 'logout', 'welcome'];
             let changed = false;
             keysToStrip.forEach((k) => {
                 if (urlObj.searchParams.has(k)) {
@@ -2355,8 +2403,12 @@
         }
 
         function readStoredSessionFallback() {
-            const uid = localStorage.getItem('sitenexs_uid') || sessionStorage.getItem('sitenexs_uid') || '';
-            const loggedIn = localStorage.getItem('sitenexs_logged_in') === 'true' || sessionStorage.getItem('sitenexs_logged_in') === 'true';
+            const cookieLoggedIn = getCookieValue('sitenexs_logged_in') === 'true';
+            const cookieUid = getCookieValue('sitenexs_uid') || '';
+            const uid = localStorage.getItem('sitenexs_uid') || sessionStorage.getItem('sitenexs_uid') || cookieUid || '';
+            const loggedIn = localStorage.getItem('sitenexs_logged_in') === 'true'
+                || sessionStorage.getItem('sitenexs_logged_in') === 'true'
+                || (cookieLoggedIn && Boolean(cookieUid));
             if (!uid || !loggedIn) return null;
 
             let prefill = null;
@@ -2368,12 +2420,30 @@
                 }
             } catch (e) {}
 
+            if (!prefill) {
+                const cookieEmail = getCookieValue('sitenexs_user_email');
+                if (cookieEmail) prefill = { email: cookieEmail };
+            }
+
             return { uid, prefill };
         }
 
+        function requestSessionFromAccountOrigin() {
+            try {
+                if (window.parent && window.parent !== window) {
+                    window.parent.postMessage({ type: 'SITENEXS_REQUEST_SESSION', source: 'blog' }, ACCOUNT_ORIGIN);
+                }
+                if (window.opener && !window.opener.closed) {
+                    window.opener.postMessage({ type: 'SITENEXS_REQUEST_SESSION', source: 'blog' }, ACCOUNT_ORIGIN);
+                }
+            } catch (_) {}
+        }
+
         async function syncSessionWithSitenexs() {
-            const loggedInFlag = localStorage.getItem('sitenexs_logged_in');
-            const storedUid = localStorage.getItem('sitenexs_uid') || '';
+            const cookieLoggedIn = getCookieValue('sitenexs_logged_in') === 'true';
+            const cookieUid = getCookieValue('sitenexs_uid') || '';
+            const loggedInFlag = localStorage.getItem('sitenexs_logged_in') || (cookieLoggedIn ? 'true' : '');
+            const storedUid = localStorage.getItem('sitenexs_uid') || cookieUid || '';
 
             if (loggedInFlag !== 'true' || !storedUid) {
                 if (activeAccount || lastHydratedUid || (auth && auth.currentUser)) {
@@ -2425,11 +2495,13 @@
 
         document.addEventListener('visibilitychange', async () => {
             if (document.visibilityState === 'visible') {
+                requestSessionFromAccountOrigin();
                 await syncSessionWithSitenexs();
             }
         });
 
         window.addEventListener('focus', async () => {
+            requestSessionFromAccountOrigin();
             await syncSessionWithSitenexs();
         });
 
@@ -3055,6 +3127,7 @@
         });
 
         document.addEventListener('DOMContentLoaded', async () => {
+            requestSessionFromAccountOrigin();
             const incoming = readIncomingSessionFromUrl();
             const stored = readStoredSessionFallback();
 
