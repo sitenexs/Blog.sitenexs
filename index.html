@@ -36,6 +36,7 @@
     <link rel="icon" type="image/png" href="https://sitenexs.com/assets/logo/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://blog-sitenexs.sitenexs.workers.dev" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -1080,345 +1081,6 @@
             display: none;
         }
 
-        /* Write Page */
-        .back-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.65rem;
-            padding-bottom: 0.95rem;
-            margin-bottom: 1.4rem;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .back-link {
-            background: none;
-            border: none;
-            color: var(--ink-secondary);
-            font-size: 0.84rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            padding: 0.25rem 0;
-        }
-
-        .back-link:hover {
-            color: var(--primary);
-        }
-
-        .back-bar-tags {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-        }
-
-        .write-page {
-            padding: 1.85rem 0 3rem 0;
-        }
-
-        .write-page-inner {
-            max-width: 760px;
-            margin: 0 auto;
-        }
-
-        .write-page-header {
-            margin-bottom: 1.3rem;
-        }
-
-        .write-page-title {
-            font-size: 1.85rem;
-            font-weight: 800;
-            letter-spacing: -0.025em;
-            line-height: 1.22;
-            margin-bottom: 0.28rem;
-        }
-
-        .write-page-sub {
-            font-size: 0.88rem;
-            color: var(--ink-secondary);
-        }
-
-        .write-card {
-            background: var(--canvas);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow-card);
-            overflow: hidden;
-        }
-
-        .composer-tabs {
-            display: flex;
-            background: var(--primary-tint);
-            border-bottom: 1px solid var(--line);
-            padding: 0 1.35rem;
-            gap: 1.6rem;
-        }
-
-        .composer-tab-btn {
-            background: none;
-            border: none;
-            padding: 0.78rem 0;
-            font-size: 0.84rem;
-            font-weight: 700;
-            color: var(--ink-muted);
-            border-bottom: 2px solid transparent;
-            cursor: pointer;
-        }
-
-        .composer-tab-btn.active {
-            color: var(--primary);
-            border-bottom-color: var(--primary);
-        }
-
-        .composer-scroll-body {
-            padding: 1.3rem 1.35rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .composer-section {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: var(--radius-sm);
-            padding: 1rem 1.1rem;
-        }
-
-        .composer-section-title {
-            font-size: 0.74rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--primary-dark);
-            margin-bottom: 0.8rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.5rem;
-        }
-
-        .field-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.9rem;
-        }
-
-        .field {
-            margin-bottom: 0.85rem;
-        }
-
-        .field:last-child {
-            margin-bottom: 0;
-        }
-
-        .field-label-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 0.35rem;
-        }
-
-        .field label {
-            display: block;
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: var(--ink);
-            margin-bottom: 0.35rem;
-        }
-
-        .field-label-row label {
-            margin-bottom: 0;
-        }
-
-        .mini-link-btn {
-            background: none;
-            border: none;
-            color: var(--primary);
-            font-size: 0.74rem;
-            font-weight: 700;
-            cursor: pointer;
-            padding: 0;
-        }
-
-        .mini-link-btn:hover {
-            text-decoration: underline;
-        }
-
-        .editor-box {
-            border: 1px solid var(--line);
-            border-radius: var(--radius-sm);
-            overflow: hidden;
-            background: var(--surface);
-        }
-
-        .editor-box:focus-within {
-            border-color: var(--primary);
-        }
-
-        .editor-toolbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            padding: 0.52rem 0.75rem;
-            background: var(--canvas);
-            border-bottom: 1px solid var(--line);
-        }
-
-        .editor-toolbar-actions {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 0.45rem;
-        }
-
-        .editor-hint {
-            font-size: 0.72rem;
-            color: var(--ink-muted);
-        }
-
-        .editor-textarea {
-            width: 100%;
-            min-height: 235px;
-            padding: 0.9rem 1rem;
-            border: none;
-            font-size: 0.94rem;
-            line-height: 1.78;
-            color: var(--ink);
-            background: var(--surface);
-            outline: none;
-            resize: vertical;
-            display: block;
-        }
-
-        .input-ctrl {
-            width: 100%;
-            padding: 0.56rem 0.8rem;
-            border: 1px solid var(--line);
-            border-radius: var(--radius-sm);
-            font-size: 0.88rem;
-            color: var(--ink);
-            background: var(--surface);
-            outline: none;
-        }
-
-        .input-ctrl:focus {
-            border-color: var(--primary);
-        }
-
-        .input-ctrl[readonly] {
-            background: var(--canvas);
-            color: var(--ink-secondary);
-        }
-
-        .writer-identity-banner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            padding: 0.65rem 0.85rem;
-            background: var(--canvas);
-            border: 1px solid var(--line);
-            border-radius: var(--radius-sm);
-        }
-
-        .file-upload-box {
-            border: 1.5px dashed #93c5fd;
-            border-radius: var(--radius-sm);
-            padding: 0.8rem 0.95rem;
-            background: var(--primary-tint);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-        }
-
-        .file-upload-info {
-            display: flex;
-            align-items: center;
-            gap: 0.65rem;
-            font-size: 0.82rem;
-            color: var(--ink-secondary);
-            min-width: 0;
-        }
-
-        .file-upload-name {
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 260px;
-            font-weight: 700;
-            color: var(--ink);
-        }
-
-        .multi-photo-grid {
-            margin-top: 0.8rem;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-            gap: 0.7rem;
-        }
-
-        .multi-photo-card {
-            position: relative;
-            border: 1px solid var(--line);
-            border-radius: var(--radius-sm);
-            overflow: hidden;
-            background: var(--canvas);
-        }
-
-        .multi-photo-card img {
-            width: 100%;
-            height: 94px;
-            object-fit: cover;
-            display: block;
-        }
-
-        .multi-photo-footer {
-            padding: 0.38rem 0.55rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.25rem;
-            font-size: 0.7rem;
-            font-weight: 600;
-            color: var(--ink-secondary);
-            background: var(--surface);
-            border-top: 1px solid var(--line-soft);
-        }
-
-        .multi-photo-remove {
-            position: absolute;
-            top: 0.32rem;
-            right: 0.32rem;
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            border: none;
-            background: rgba(15, 23, 42, 0.78);
-            color: #ffffff;
-            font-size: 0.7rem;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .composer-footer {
-            background: #f8fafc;
-            padding: 0.95rem 1.35rem;
-            border-top: 1px solid var(--line);
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 0.65rem;
-        }
-
         /* Toast & Footer */
         .toast {
             position: fixed;
@@ -1522,13 +1184,8 @@
                 display: none;
             }
 
-            .news-mast h1,
-            .write-page-title {
+            .news-mast h1 {
                 font-size: 1.65rem;
-            }
-
-            .field-grid {
-                grid-template-columns: 1fr;
             }
 
             .share-grid {
@@ -1540,19 +1197,19 @@
 <body>
     <header class="site-header">
         <div class="container header-row">
-            <button type="button" onclick="showHomePage(true)" class="brand">
+            <a href="/" class="brand">
                 <img src="https://sitenexs.com/assets/logo/logo.png" alt="Logo Sitenexs Mitra Bisnis Digital" class="logo-img" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Sitenexs&background=2563eb&color=fff&size=64&rounded=true';">
                 <span class="logo-text">SiteNexs</span>
                 <span class="brand-domain">blog.sitenexs.com</span>
-            </button>
+            </a>
 
             <nav aria-label="Navigasi utama">
                 <ul class="nav-list">
-                    <li><button type="button" onclick="navigateChannel('Semua')" data-nav="Semua" class="nav-item-btn active">Semua</button></li>
-                    <li><button type="button" onclick="navigateChannel('Berita')" data-nav="Berita" class="nav-item-btn">Berita</button></li>
-                    <li><button type="button" onclick="navigateChannel('Acara')" data-nav="Acara" class="nav-item-btn">Acara</button></li>
-                    <li><button type="button" onclick="navigateChannel('Informasi')" data-nav="Informasi" class="nav-item-btn">Informasi</button></li>
-                    <li><button type="button" onclick="navigateChannel('Tersimpan')" data-nav="Tersimpan" class="nav-item-btn">Tersimpan</button></li>
+                    <li><button type="button" onclick="setChannel('Semua')" data-nav="Semua" class="nav-item-btn active">Semua</button></li>
+                    <li><button type="button" onclick="setChannel('Berita')" data-nav="Berita" class="nav-item-btn">Berita</button></li>
+                    <li><button type="button" onclick="setChannel('Acara')" data-nav="Acara" class="nav-item-btn">Acara</button></li>
+                    <li><button type="button" onclick="setChannel('Informasi')" data-nav="Informasi" class="nav-item-btn">Informasi</button></li>
+                    <li><button type="button" onclick="setChannel('Tersimpan')" data-nav="Tersimpan" class="nav-item-btn">Tersimpan</button></li>
                 </ul>
             </nav>
 
@@ -1563,18 +1220,18 @@
                 <a href="https://account.sitenexs.com/sign-in/" id="authActionBtn" class="btn btn-ghost">
                     <i class="fas fa-sign-in-alt"></i> <span>Masuk</span>
                 </a>
-                <button type="button" onclick="handleWriteClick()" data-nav-write class="btn btn-primary">
+                <a href="/tulis/" onclick="handleWriteClick(event)" class="btn btn-primary">
                     <i class="fas fa-pen"></i> Tulis Artikel
-                </button>
+                </a>
             </div>
 
             <div class="mobile-nav-actions">
                 <a href="https://account.sitenexs.com/profile" id="mobileProfileLink" class="btn btn-ghost btn-sm" aria-label="Profil Akun">
                     <i class="fas fa-user"></i> <span>Profil</span>
                 </a>
-                <button type="button" onclick="handleWriteClick()" data-nav-write class="btn btn-primary btn-sm">
+                <a href="/tulis/" onclick="handleWriteClick(event)" class="btn btn-primary btn-sm">
                     <i class="fas fa-pen"></i> <span>Tulis</span>
-                </button>
+                </a>
                 <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu">
                     <i class="fas fa-bars"></i>
                 </button>
@@ -1594,16 +1251,16 @@
             </button>
         </div>
         <div style="display:flex; flex-direction:column; gap:0.55rem;">
-            <button type="button" onclick="navigateChannel('Semua'); toggleDrawer(false)" class="nav-item-btn active" style="text-align:left;">Semua</button>
-            <button type="button" onclick="navigateChannel('Berita'); toggleDrawer(false)" class="nav-item-btn" style="text-align:left;">Berita</button>
-            <button type="button" onclick="navigateChannel('Acara'); toggleDrawer(false)" class="nav-item-btn" style="text-align:left;">Acara</button>
-            <button type="button" onclick="navigateChannel('Informasi'); toggleDrawer(false)" class="nav-item-btn" style="text-align:left;">Informasi</button>
-            <button type="button" onclick="navigateChannel('Tersimpan'); toggleDrawer(false)" class="nav-item-btn" style="text-align:left;">Tersimpan</button>
+            <button type="button" onclick="setChannel('Semua'); toggleDrawer(false)" class="nav-item-btn active" style="text-align:left;">Semua</button>
+            <button type="button" onclick="setChannel('Berita'); toggleDrawer(false)" class="nav-item-btn" style="text-align:left;">Berita</button>
+            <button type="button" onclick="setChannel('Acara'); toggleDrawer(false)" class="nav-item-btn" style="text-align:left;">Acara</button>
+            <button type="button" onclick="setChannel('Informasi'); toggleDrawer(false)" class="nav-item-btn" style="text-align:left;">Informasi</button>
+            <button type="button" onclick="setChannel('Tersimpan'); toggleDrawer(false)" class="nav-item-btn" style="text-align:left;">Tersimpan</button>
         </div>
         <div style="margin-top:auto; display:flex; flex-direction:column; gap:0.5rem;">
-            <button type="button" onclick="toggleDrawer(false); handleWriteClick()" class="btn btn-primary">
+            <a href="/tulis/" onclick="toggleDrawer(false); handleWriteClick(event)" class="btn btn-primary">
                 <i class="fas fa-pen"></i> Tulis Artikel
-            </button>
+            </a>
             <a href="https://account.sitenexs.com/profile" id="drawerProfileLink" class="btn btn-ghost">
                 <i class="fas fa-user"></i> Profil Akun
             </a>
@@ -1731,140 +1388,6 @@
         </main>
     </div>
 
-    <main id="writePage" class="write-page hidden">
-        <div class="container write-page-inner">
-            <div class="back-bar">
-                <button type="button" onclick="showHomePage(true)" class="back-link">
-                    <i class="fas fa-arrow-left"></i> <span>Kembali</span>
-                </button>
-                <div class="back-bar-tags">
-                    <span class="cat-tag">#TulisArtikel</span>
-                </div>
-            </div>
-
-            <div class="write-page-header">
-                <h1 class="write-page-title">Tulis Artikel Baru</h1>
-                <p class="write-page-sub">Susun berita, acara, informasi, atau tulisan komunitas di blog.sitenexs.com.</p>
-            </div>
-
-            <div class="write-card">
-                <div class="composer-tabs">
-                    <button type="button" id="composerTabWrite" class="composer-tab-btn active" onclick="switchComposerTab('write')">1. Tulis Artikel</button>
-                    <button type="button" id="composerTabMedia" class="composer-tab-btn" onclick="switchComposerTab('media')">2. Foto &amp; Ringkasan</button>
-                </div>
-
-                <form id="writeArticleForm" onsubmit="publishPost(event)">
-                    <div class="composer-scroll-body">
-                        <div id="composerPanelWrite">
-                            <div class="composer-section" style="margin-bottom:0.95rem;">
-                                <div class="field-grid">
-                                    <div class="field">
-                                        <label for="writeTitle">Judul Artikel *</label>
-                                        <input type="text" id="writeTitle" required class="input-ctrl" placeholder="Tulis judul artikel...">
-                                    </div>
-                                    <div class="field">
-                                        <label for="writeCategory">Kategori / Tagar *</label>
-                                        <input type="text" id="writeCategory" required oninput="toggleEventInputs(this.value)" class="input-ctrl" placeholder="#Berita, #Acara, #Informasi">
-                                    </div>
-                                </div>
-
-                                <div id="writeEventInputs" class="field-grid" style="display:none; margin-top:0.85rem;">
-                                    <div class="field">
-                                        <label for="writeEventDate">Waktu Acara</label>
-                                        <input type="text" id="writeEventDate" class="input-ctrl" placeholder="24 Des 2026 - 19:00 WIB">
-                                    </div>
-                                    <div class="field">
-                                        <label for="writeEventPlace">Lokasi / Tempat</label>
-                                        <input type="text" id="writeEventPlace" class="input-ctrl" placeholder="Online atau Kota">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="composer-section">
-                                <div class="composer-section-title">
-                                    <span><i class="fas fa-align-left"></i> Isi Artikel</span>
-                                </div>
-                                <div class="editor-box">
-                                    <div class="editor-toolbar">
-                                        <div class="editor-toolbar-actions">
-                                            <button type="button" class="btn btn-ghost btn-sm" onclick="insertPhotoIntoMiddleOfArticle()">
-                                                <i class="fas fa-photo-film"></i> Tambah Foto di Tengah Artikel
-                                            </button>
-                                            <label for="inlinePhotoUploadInput" class="btn btn-ghost btn-sm" style="cursor:pointer;">
-                                                <i class="fas fa-plus-circle"></i> Upload &amp; Sisipkan
-                                            </label>
-                                        </div>
-                                        <span class="editor-hint">Letakkan kursor di posisi yang diinginkan</span>
-                                    </div>
-                                    <input type="file" id="inlinePhotoUploadInput" accept="image/*" style="display:none;" onchange="handleInlinePhotoUpload(event)">
-                                    <textarea id="writeContent" rows="10" required oninput="syncSummaryFromContent()" class="editor-textarea" placeholder="Mulai tulis paragraf artikel di sini...&#10;&#10;Klik 'Tambah Foto di Tengah Artikel' untuk menyisipkan foto di antara paragraf."></textarea>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div id="composerPanelMedia" class="hidden">
-                            <div class="composer-section" style="margin-bottom:0.95rem;">
-                                <div class="composer-section-title">
-                                    <span><i class="fas fa-user-check"></i> Penulis</span>
-                                </div>
-                                <div class="writer-identity-banner">
-                                    <a href="https://account.sitenexs.com/profile" id="writeIdentityLink" class="profile-click-link" title="Buka Profil Akun">
-                                        <span id="writeIdentityAvatar" class="author-avatar lg"></span>
-                                        <div>
-                                            <div class="name-with-badge">
-                                                <span id="writeIdentityName" class="profile-name-hover" style="font-size:0.82rem; font-weight:700; color:var(--ink);">Akun Sitenexs</span>
-                                                <span id="writeIdentityBadge" class="name-with-badge"></span>
-                                            </div>
-                                            <div id="writeIdentityBusiness" style="font-size:0.72rem; color:var(--ink-muted);">Terhubung dengan account.sitenexs.com/profile</div>
-                                        </div>
-                                    </a>
-                                    <a href="https://account.sitenexs.com/profile" id="editProfileLink" class="btn btn-ghost btn-sm">Profil</a>
-                                </div>
-                                <input type="text" id="writeAuthor" required readonly class="input-ctrl" style="display:none;" placeholder="Nama akun Anda">
-                            </div>
-
-                            <div class="composer-section" style="margin-bottom:0.95rem;">
-                                <div class="field">
-                                    <div class="field-label-row">
-                                        <label for="writeSummary">Ringkasan Singkat</label>
-                                        <button type="button" class="mini-link-btn" onclick="resetAutoSummary()">Sinkronkan Otomatis</button>
-                                    </div>
-                                    <input type="text" id="writeSummary" maxlength="180" oninput="handleManualSummaryInput()" class="input-ctrl" placeholder="Otomatis terisi dari isi artikel...">
-                                </div>
-                            </div>
-
-                            <div class="composer-section">
-                                <div class="composer-section-title">
-                                    <span><i class="fas fa-images"></i> Foto Artikel</span>
-                                    <button type="button" id="clearUploadedImageBtn" onclick="clearUploadedImage()" class="mini-link-btn hidden">Hapus Semua</button>
-                                </div>
-
-                                <div class="file-upload-box">
-                                    <div class="file-upload-info">
-                                        <i class="fas fa-cloud-upload-alt" style="color:var(--primary); font-size:1rem;"></i>
-                                        <span id="writeImageFileName" class="file-upload-name">Belum ada foto dipilih</span>
-                                    </div>
-                                    <label for="writeImageFile" class="btn btn-ghost btn-sm" style="cursor:pointer;">
-                                        <i class="fas fa-upload"></i> Pilih Foto
-                                    </label>
-                                </div>
-                                <input type="file" id="writeImageFile" accept="image/*" multiple style="display:none;" onchange="handleImageFileUpload(event)">
-                                <div id="multiPhotoGrid" class="multi-photo-grid"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="composer-footer">
-                        <button type="button" onclick="showHomePage(true)" class="btn btn-ghost">Batal</button>
-                        <button type="submit" id="publishPostBtn" class="btn btn-primary">
-                            <i class="fas fa-paper-plane"></i> <span>Publikasikan</span>
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </main>
-
     <footer class="site-footer">
         <div class="container footer-inner">
             <span class="brand" style="cursor:default; color:#94a3b8; font-size:0.85rem;">
@@ -1872,6 +1395,7 @@
                 <span>&copy; 2026 blog.sitenexs.com</span>
             </span>
             <div class="footer-links">
+                <a href="/tulis/">Tulis Artikel</a>
                 <a href="https://account.sitenexs.com/profile">Profil</a>
                 <a href="https://sitenexs.com">Sitenexs</a>
             </div>
@@ -1896,11 +1420,11 @@
         } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js';
 
         const SITE_ORIGIN = 'https://blog.sitenexs.com';
+        const WRITE_PAGE_URL = '/tulis/';
         const SITENEXS_HOME_URL = 'https://sitenexs.com';
         const OWN_PROFILE_URL = 'https://account.sitenexs.com/profile';
         const COMMUNITY_PROFILE_URL = 'https://sitenexs.com/community/profile';
         const SIGN_IN_URL = 'https://account.sitenexs.com/sign-in/';
-        const ACCOUNT_ORIGIN = 'https://account.sitenexs.com';
         const COOKIE_DOMAIN = '.sitenexs.com';
         const API_BASE_URL = 'https://blog-sitenexs.sitenexs.workers.dev/api';
 
@@ -1933,9 +1457,6 @@
         }
 
         let activeAccount = null;
-        let uploadedPhotos = [];
-        let manualSummaryEdited = false;
-        let isPublishing = false;
         let currentShareTarget = { title: '', url: '' };
         let posts = [];
         let saved = (JSON.parse(localStorage.getItem('sitenexs_seo_saved') || '[]') || []).map(Number);
@@ -1944,7 +1465,6 @@
         let channel = 'Semua';
         let query = '';
         let sortBy = 'newest';
-        let isWritePageOpen = false;
         let lastHydratedUid = '';
 
         function getHeartSvg() {
@@ -2020,9 +1540,9 @@
             return url.toString();
         }
 
-        function getSignInRedirectUrl() {
-            const returnUrl = encodeURIComponent(window.location.href);
-            return `${SIGN_IN_URL}?redirect=${returnUrl}`;
+        function getSignInRedirectUrl(targetPath = window.location.href) {
+            const resolvedTarget = targetPath.startsWith('/') ? `${SITE_ORIGIN}${targetPath}` : targetPath;
+            return `${SIGN_IN_URL}?redirect=${encodeURIComponent(resolvedTarget)}`;
         }
 
         function isOwnProfileUid(uid) {
@@ -2159,6 +1679,16 @@
             } catch (e) {}
         }
 
+        function loadCachedPostsInstant() {
+            try {
+                const cached = JSON.parse(localStorage.getItem('sitenexs_posts_cache') || '[]');
+                if (Array.isArray(cached) && cached.length) {
+                    posts = cached.map(normalizePost).filter(p => p.id && p.title);
+                    renderAllFeed();
+                }
+            } catch (e) {}
+        }
+
         function renderAllFeed() {
             renderLead();
             renderList();
@@ -2166,36 +1696,26 @@
         }
 
         async function fetchPostsFromApi() {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 4500);
             try {
-                const res = await fetch(`${API_BASE_URL}/posts`, { headers: { 'Accept': 'application/json' } });
+                const res = await fetch(`${API_BASE_URL}/posts`, {
+                    headers: { 'Accept': 'application/json' },
+                    signal: controller.signal
+                });
+                clearTimeout(timeoutId);
                 if (!res.ok) throw new Error('API posts unavailable');
                 const data = await res.json();
                 const list = Array.isArray(data) ? data : (Array.isArray(data.posts) ? data.posts : []);
                 posts = list.map(normalizePost).filter(p => p.id && p.title);
                 saveLocalCache();
+                renderAllFeed();
             } catch (err) {
-                const cached = JSON.parse(localStorage.getItem('sitenexs_posts_cache') || '[]');
-                posts = Array.isArray(cached) ? cached.map(normalizePost).filter(p => p.id && p.title) : [];
-            }
-            renderAllFeed();
-            syncRouteFromLocation();
-        }
-
-        async function persistPostToApi(post) {
-            try {
-                const res = await fetch(`${API_BASE_URL}/posts`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(post)
-                });
-                if (res.ok) {
-                    const created = await res.json();
-                    return normalizePost(created.post || created || post);
+                clearTimeout(timeoutId);
+                if (!posts.length) {
+                    renderAllFeed();
                 }
-            } catch (err) {
-                console.warn('Fallback cache:', err);
             }
-            return post;
         }
 
         async function persistLikeToApi(postId, likedState, likesCount) {
@@ -2214,8 +1734,6 @@
             const mobileProfileLink = document.getElementById('mobileProfileLink');
             const drawerProfileLink = document.getElementById('drawerProfileLink');
             const drawerAuthLink = document.getElementById('drawerAuthLink');
-            const editProfileLink = document.getElementById('editProfileLink');
-            const writeIdentityLink = document.getElementById('writeIdentityLink');
             const pUrl = getProfileReturnUrl();
 
             if (activeAccount && activeAccount.name) {
@@ -2235,9 +1753,6 @@
                 drawerAuthLink.href = '#logout';
                 drawerAuthLink.innerHTML = `<i class="fas fa-sign-out-alt"></i> Keluar Akun`;
                 drawerAuthLink.onclick = async (e) => { e.preventDefault(); window.toggleDrawer(false); await handleBlogLogout(); };
-
-                if (editProfileLink) editProfileLink.href = pUrl;
-                if (writeIdentityLink) writeIdentityLink.href = pUrl;
             } else {
                 const loginHref = getSignInRedirectUrl();
                 profileBtn.href = pUrl;
@@ -2256,13 +1771,7 @@
                 drawerAuthLink.href = loginHref;
                 drawerAuthLink.innerHTML = `<i class="fas fa-sign-in-alt"></i> Masuk Akun`;
                 drawerAuthLink.onclick = null;
-
-                if (editProfileLink) editProfileLink.href = pUrl;
-                if (writeIdentityLink) writeIdentityLink.href = pUrl;
             }
-
-            if (isWritePageOpen) populateWritePageIdentity();
-            renderAllFeed();
         }
 
         function clearSessionStorageKeys() {
@@ -2282,9 +1791,6 @@
             clearSessionStorageKeys();
             if (auth && auth.currentUser) {
                 try { await signOut(auth); } catch (e) {}
-            }
-            if (isWritePageOpen) {
-                window.showHomePage(true);
             }
             updateAuthUI();
             if (notifyPeers) {
@@ -2391,15 +1897,9 @@
                 history.replaceState(history.state, '', nextUrl || '/');
             }
 
-            if (logoutFlag) {
-                return { logout: true };
-            }
+            if (logoutFlag) return { logout: true };
             if (!uid) return null;
-
-            return {
-                uid,
-                prefill: { name, email, businessName, isVerified, isPro }
-            };
+            return { uid, prefill: { name, email, businessName, isVerified, isPro } };
         }
 
         function readStoredSessionFallback() {
@@ -2428,36 +1928,6 @@
             return { uid, prefill };
         }
 
-        function requestSessionFromAccountOrigin() {
-            try {
-                if (window.parent && window.parent !== window) {
-                    window.parent.postMessage({ type: 'SITENEXS_REQUEST_SESSION', source: 'blog' }, ACCOUNT_ORIGIN);
-                }
-                if (window.opener && !window.opener.closed) {
-                    window.opener.postMessage({ type: 'SITENEXS_REQUEST_SESSION', source: 'blog' }, ACCOUNT_ORIGIN);
-                }
-            } catch (_) {}
-        }
-
-        async function syncSessionWithSitenexs() {
-            const cookieLoggedIn = getCookieValue('sitenexs_logged_in') === 'true';
-            const cookieUid = getCookieValue('sitenexs_uid') || '';
-            const loggedInFlag = localStorage.getItem('sitenexs_logged_in') || (cookieLoggedIn ? 'true' : '');
-            const storedUid = localStorage.getItem('sitenexs_uid') || cookieUid || '';
-
-            if (loggedInFlag !== 'true' || !storedUid) {
-                if (activeAccount || lastHydratedUid || (auth && auth.currentUser)) {
-                    await forceSignedOutState(false, false);
-                }
-                return;
-            }
-
-            const stored = readStoredSessionFallback();
-            if (stored?.uid) {
-                await hydrateAccountFromUid(stored.uid, null, stored.prefill);
-            }
-        }
-
         if (auth) {
             onAuthStateChanged(auth, async (user) => {
                 const loggedInFlag = localStorage.getItem('sitenexs_logged_in');
@@ -2482,185 +1952,12 @@
             });
         }
 
-        window.addEventListener('storage', async (e) => {
-            if (
-                e.key === 'sitenexs_uid' ||
-                e.key === 'sitenexs_logged_in' ||
-                e.key === 'sitenexs_account_session' ||
-                e.key === null
-            ) {
-                await syncSessionWithSitenexs();
-            }
-        });
-
-        document.addEventListener('visibilitychange', async () => {
-            if (document.visibilityState === 'visible') {
-                requestSessionFromAccountOrigin();
-                await syncSessionWithSitenexs();
-            }
-        });
-
-        window.addEventListener('focus', async () => {
-            requestSessionFromAccountOrigin();
-            await syncSessionWithSitenexs();
-        });
-
-        window.addEventListener('message', async (e) => {
-            const allowedOrigins = ['https://account.sitenexs.com', 'https://sitenexs.com'];
-            if (!allowedOrigins.includes(e.origin)) return;
-            const payload = e.data;
-            if (!payload || typeof payload !== 'object') return;
-            if ((payload.type === 'SITENEXS_AUTH_SESSION' || payload.type === 'sitenexs-auth-state') && payload.uid && payload.signedIn !== false) {
-                await hydrateAccountFromUid(payload.uid, null, payload.user || null);
-            } else if (
-                payload.type === 'SITENEXS_AUTH_LOGOUT' ||
-                (payload.type === 'sitenexs-auth-state' && payload.signedIn === false)
-            ) {
-                await forceSignedOutState(false, false);
-            }
-        });
-
-        window.getActiveWriterAccount = () => activeAccount;
-
-        window.handleWriteClick = function() {
+        window.handleWriteClick = function(e) {
             if (!activeAccount || !activeAccount.uid) {
+                if (e) e.preventDefault();
                 window.showToast('Silakan login terlebih dahulu untuk menulis artikel');
-                setTimeout(() => { window.location.assign(getSignInRedirectUrl()); }, 700);
-                return;
+                setTimeout(() => { window.location.assign(getSignInRedirectUrl(WRITE_PAGE_URL)); }, 600);
             }
-            window.openWritePage(true);
-        };
-
-        window.switchComposerTab = function(tabName) {
-            const isWrite = tabName === 'write';
-            document.getElementById('composerTabWrite').classList.toggle('active', isWrite);
-            document.getElementById('composerTabMedia').classList.toggle('active', !isWrite);
-            document.getElementById('composerPanelWrite').classList.toggle('hidden', !isWrite);
-            document.getElementById('composerPanelMedia').classList.toggle('hidden', isWrite);
-        };
-
-        window.handleManualSummaryInput = function() {
-            manualSummaryEdited = document.getElementById('writeSummary').value.trim().length > 0;
-        };
-
-        window.syncSummaryFromContent = function() {
-            if (manualSummaryEdited) return;
-            document.getElementById('writeSummary').value = buildAutoSummary(document.getElementById('writeContent').value);
-        };
-
-        window.resetAutoSummary = function() {
-            manualSummaryEdited = false;
-            document.getElementById('writeSummary').value = buildAutoSummary(document.getElementById('writeContent').value);
-        };
-
-        function readFilesAsDataUrls(fileList) {
-            const files = Array.from(fileList || []).filter(f => f.type.startsWith('image/'));
-            return Promise.all(files.map(file => new Promise((resolve) => {
-                const reader = new FileReader();
-                reader.onload = (e) => resolve({
-                    id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-                    name: file.name,
-                    dataUrl: String(e.target?.result || '')
-                });
-                reader.onerror = () => resolve(null);
-                reader.readAsDataURL(file);
-            }))).then(arr => arr.filter(item => item && item.dataUrl));
-        }
-
-        function renderMultiPhotoGrid() {
-            const grid = document.getElementById('multiPhotoGrid');
-            const nameLabel = document.getElementById('writeImageFileName');
-            const clearBtn = document.getElementById('clearUploadedImageBtn');
-
-            if (!uploadedPhotos.length) {
-                nameLabel.textContent = 'Belum ada foto dipilih';
-                clearBtn.classList.add('hidden');
-                grid.innerHTML = '';
-                return;
-            }
-
-            nameLabel.textContent = `${uploadedPhotos.length} foto dipilih`;
-            clearBtn.classList.remove('hidden');
-
-            grid.innerHTML = uploadedPhotos.map((photo, idx) => `
-                <div class="multi-photo-card">
-                    <button type="button" class="multi-photo-remove" onclick="removeUploadedPhoto(${idx})" title="Hapus foto">
-                        <i class="fas fa-times"></i>
-                    </button>
-                    <img src="${escapeHtml(photo.dataUrl)}" alt="${escapeHtml(photo.name)}">
-                    <div class="multi-photo-footer">
-                        <span>Foto ${idx + 1}</span>
-                        <button type="button" class="mini-link-btn" onclick="insertPhotoMarkerAt(${idx})">Sisipkan</button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        window.handleImageFileUpload = async function(event) {
-            const files = event.target.files;
-            if (!files || !files.length) return;
-            const newItems = await readFilesAsDataUrls(files);
-            event.target.value = '';
-            if (!newItems.length) { window.showToast('Pilih file gambar yang valid'); return; }
-            uploadedPhotos = [...uploadedPhotos, ...newItems];
-            renderMultiPhotoGrid();
-            window.showToast(`${newItems.length} foto ditambahkan`);
-        };
-
-        window.removeUploadedPhoto = function(index) {
-            uploadedPhotos.splice(index, 1);
-            renderMultiPhotoGrid();
-        };
-
-        window.clearUploadedImage = function() {
-            uploadedPhotos = [];
-            document.getElementById('writeImageFile').value = '';
-            renderMultiPhotoGrid();
-        };
-
-        function insertMarkerAtCursor(textarea, marker) {
-            const start = typeof textarea.selectionStart === 'number' ? textarea.selectionStart : textarea.value.length;
-            const end = typeof textarea.selectionEnd === 'number' ? textarea.selectionEnd : textarea.value.length;
-            const before = textarea.value.slice(0, start);
-            const after = textarea.value.slice(end);
-            const prefix = before && !before.endsWith('\n\n') ? (before.endsWith('\n') ? '\n' : '\n\n') : '';
-            const suffix = after && !after.startsWith('\n\n') ? (after.startsWith('\n') ? '\n' : '\n\n') : '';
-            textarea.value = `${before}${prefix}${marker}${suffix}${after}`;
-            const nextPos = (before + prefix + marker + suffix).length;
-            textarea.focus();
-            textarea.setSelectionRange(nextPos, nextPos);
-            window.syncSummaryFromContent();
-        }
-
-        window.insertPhotoMarkerAt = function(photoIndex) {
-            window.switchComposerTab('write');
-            insertMarkerAtCursor(document.getElementById('writeContent'), `[[FOTO:${photoIndex + 1}]]`);
-            window.showToast(`Foto ${photoIndex + 1} disisipkan di posisi teks`);
-        };
-
-        window.insertPhotoIntoMiddleOfArticle = function() {
-            const textarea = document.getElementById('writeContent');
-            if (uploadedPhotos.length > 0) {
-                insertMarkerAtCursor(textarea, `[[FOTO:${uploadedPhotos.length}]]`);
-                window.showToast(`Foto ${uploadedPhotos.length} disisipkan ke artikel`);
-                return;
-            }
-            const existingMarkers = (textarea.value.match(/\[\[FOTO:\d+\]\]/g) || []).length;
-            const nextNum = existingMarkers + 1;
-            insertMarkerAtCursor(textarea, `[[FOTO:${nextNum}]]`);
-            window.showToast(`Slot [[FOTO:${nextNum}]] disisipkan ke tengah artikel`);
-        };
-
-        window.handleInlinePhotoUpload = async function(event) {
-            const file = event.target.files?.[0];
-            event.target.value = '';
-            if (!file) return;
-            const items = await readFilesAsDataUrls([file]);
-            if (!items.length) { window.showToast('Pilih file gambar yang valid'); return; }
-            uploadedPhotos.push(items[0]);
-            renderMultiPhotoGrid();
-            insertMarkerAtCursor(document.getElementById('writeContent'), `[[FOTO:${uploadedPhotos.length}]]`);
-            window.showToast('Foto diunggah dan disisipkan ke artikel');
         };
 
         function getInitials(name) {
@@ -2683,7 +1980,7 @@
             const hasPhoto = Boolean(avatarUrl);
             return `<span class="author-avatar ${sizeClass} ${hasPhoto ? 'has-photo' : ''}" style="background:${hasPhoto ? 'transparent' : bg};">
                 <span class="avatar-initials-text">${initials}</span>
-                ${hasPhoto ? `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(name)}" onload="const p=this.closest('.author-avatar'); if(p){p.classList.add('has-photo'); p.style.background='transparent';}" onerror="const p=this.closest('.author-avatar'); this.remove(); if(p){p.classList.remove('has-photo'); p.style.background='${bg}';}">` : ''}
+                ${hasPhoto ? `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(name)}" loading="lazy" onload="const p=this.closest('.author-avatar'); if(p){p.classList.add('has-photo'); p.style.background='transparent';}" onerror="const p=this.closest('.author-avatar'); this.remove(); if(p){p.classList.remove('has-photo'); p.style.background='${bg}';}">` : ''}
             </span>`;
         };
 
@@ -2700,77 +1997,10 @@
             return '';
         }
 
-        function syncRouteFromLocation() {
-            const pathname = window.location.pathname || '/';
-            if ((pathname === '/tulis' || pathname === '/tulis/') && activeAccount && activeAccount.uid) {
-                window.openWritePage(false);
-            }
-        }
-
-        window.showHomePage = function(updatePath) {
-            isWritePageOpen = false;
-            document.getElementById('writePage').classList.add('hidden');
-            document.getElementById('homePage').classList.remove('hidden');
-            document.title = 'Sitenexs Blog - Artikel, Berita, Acara & Informasi';
-            if (updatePath && window.location.pathname !== '/') {
-                history.pushState(null, '', '/');
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            renderAllFeed();
-        };
-
-        window.navigateChannel = function(nextChannel) {
-            window.showHomePage(true);
-            window.setChannel(nextChannel);
-        };
-
         window.openArticlePage = function(id) {
             const numId = Number(id);
             const p = posts.find(x => Number(x.id) === numId);
             window.location.href = p ? getArticleUrl(p) : `${SITE_ORIGIN}/article/artikel/${encodeURIComponent(numId)}`;
-        };
-
-        function populateWritePageIdentity() {
-            const acc = window.getActiveWriterAccount();
-            if (!acc) return;
-            document.getElementById('writeAuthor').value = acc.name;
-            document.getElementById('writeIdentityName').textContent = acc.name;
-            document.getElementById('writeIdentityBusiness').textContent = acc.businessName || 'Akun Sitenexs';
-            document.getElementById('writeIdentityBadge').innerHTML = getBadgeHtml(acc, false);
-
-            const pUrl = getProfileReturnUrl();
-            document.getElementById('writeIdentityLink').href = pUrl;
-            document.getElementById('editProfileLink').href = pUrl;
-
-            const avatarEl = document.getElementById('writeIdentityAvatar');
-            if (avatarEl) {
-                avatarEl.outerHTML = window.renderAvatarHtml(acc.name, acc.avatarUrl, 'lg')
-                    .replace('<span class="author-avatar', '<span id="writeIdentityAvatar" class="author-avatar');
-            }
-        }
-
-        window.openWritePage = function(pushPath = true) {
-            const acc = window.getActiveWriterAccount();
-            if (!acc || !acc.uid) {
-                window.location.assign(getSignInRedirectUrl());
-                return;
-            }
-
-            isWritePageOpen = true;
-            manualSummaryEdited = false;
-
-            document.getElementById('homePage').classList.add('hidden');
-            document.getElementById('writePage').classList.remove('hidden');
-
-            if (pushPath && window.location.pathname !== '/tulis') {
-                history.pushState(null, '', '/tulis');
-            }
-
-            document.title = 'Tulis Artikel Baru - blog.sitenexs.com';
-            window.switchComposerTab('write');
-            populateWritePageIdentity();
-            renderMultiPhotoGrid();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
         };
 
         function renderSidebar() {
@@ -2808,7 +2038,7 @@
             box.innerHTML = `
                 <article class="lead-post" onclick="openArticlePage(${lead.id})">
                     <div class="lead-img">
-                        ${lead.image ? `<img src="${escapeHtml(lead.image)}" alt="${escapeHtml(lead.title)}" onerror="this.style.display='none'">` : ''}
+                        ${lead.image ? `<img src="${escapeHtml(lead.image)}" alt="${escapeHtml(lead.title)}" loading="eager" onerror="this.style.display='none'">` : ''}
                     </div>
                     <div>
                         <div class="post-meta">
@@ -2863,7 +2093,7 @@
                 const count = parseInt(p.likes, 10) || 0;
                 return `
                     <article class="post-row" onclick="openArticlePage(${p.id})">
-                        ${p.image ? `<div class="post-thumb"><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" onerror="this.parentElement.style.display='none'"></div>` : ''}
+                        ${p.image ? `<div class="post-thumb"><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" loading="lazy" onerror="this.parentElement.style.display='none'"></div>` : ''}
                         <div class="post-row-body">
                             <div class="post-meta">
                                 <span class="cat-tag ${catClass(p.category)}">${escapeHtml(formatHashtagCategory(p.category))}</span>
@@ -2906,7 +2136,6 @@
 
         window.handleSearch = function(val) {
             query = val;
-            if (isWritePageOpen) { window.showHomePage(true); return; }
             renderLead();
             renderList();
         };
@@ -3030,87 +2259,6 @@
             window.openShareModal(shareTitle, shareUrl);
         };
 
-        window.toggleEventInputs = function(catVal) {
-            document.getElementById('writeEventInputs').style.display = String(catVal || '').toLowerCase().includes('acara') ? 'grid' : 'none';
-        };
-
-        window.publishPost = async function(e) {
-            e.preventDefault();
-            if (isPublishing) return;
-
-            const acc = window.getActiveWriterAccount();
-            if (!acc || !acc.uid) {
-                window.showToast('Sesi login berakhir, silakan masuk kembali');
-                window.location.assign(getSignInRedirectUrl());
-                return;
-            }
-
-            const submitBtn = document.getElementById('publishPostBtn');
-            const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
-            isPublishing = true;
-            if (submitBtn) {
-                submitBtn.disabled = true;
-                submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> <span>Menerbitkan...</span>`;
-            }
-
-            try {
-                const category = formatHashtagCategory(document.getElementById('writeCategory').value);
-                const title = document.getElementById('writeTitle').value.trim();
-                const content = document.getElementById('writeContent').value.trim();
-                const summary = document.getElementById('writeSummary').value.trim() || buildAutoSummary(content);
-                const photoUrls = uploadedPhotos.map(item => item.dataUrl).filter(Boolean);
-                const image = photoUrls[0] || '';
-                const mins = Math.max(1, Math.ceil(content.replace(/\[\[FOTO:\d+\]\]/g, '').split(/\s+/).filter(Boolean).length / 180));
-                const now = new Date();
-                const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-                const date = `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
-                const isoDate = now.toISOString().slice(0, 10);
-                const isEvent = category.toLowerCase() === '#acara';
-
-                const draftPost = normalizePost({
-                    id: Date.now(),
-                    slug: slugify(title),
-                    title,
-                    category,
-                    summary,
-                    content,
-                    author: acc.name,
-                    authorUid: acc.uid,
-                    authorAvatar: acc.avatarUrl || '',
-                    authorVerified: Boolean(acc.isVerified),
-                    authorPro: Boolean(acc.isPro),
-                    date,
-                    isoDate,
-                    readTime: `${mins} mnt baca`,
-                    image,
-                    images: photoUrls,
-                    featured: false,
-                    isUser: true,
-                    eventDate: isEvent ? normalizeTimeSeparator(document.getElementById('writeEventDate').value.trim() || date) : null,
-                    eventPlace: isEvent ? (document.getElementById('writeEventPlace').value.trim() || 'Online') : null,
-                    likes: 0,
-                    comments: []
-                });
-
-                const savedPost = await persistPostToApi(draftPost);
-                posts = [savedPost, ...posts.filter(x => Number(x.id) !== Number(savedPost.id))];
-                saveLocalCache();
-
-                e.target.reset();
-                window.clearUploadedImage();
-                manualSummaryEdited = false;
-                window.toggleEventInputs('');
-                window.showToast('Artikel diterbitkan');
-                window.location.href = getArticleUrl(savedPost);
-            } finally {
-                isPublishing = false;
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    if (originalBtnHtml) submitBtn.innerHTML = originalBtnHtml;
-                }
-            }
-        };
-
         window.showToast = function(msg) {
             const el = document.getElementById('toast');
             el.textContent = msg;
@@ -3118,7 +2266,6 @@
             setTimeout(() => el.classList.remove('show'), 2800);
         };
 
-        window.addEventListener('popstate', syncRouteFromLocation);
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 document.getElementById('shareBackdrop').classList.remove('open');
@@ -3126,8 +2273,13 @@
             }
         });
 
-        document.addEventListener('DOMContentLoaded', async () => {
-            requestSessionFromAccountOrigin();
+        // 1. Render cache instan lebih dulu agar artikel muncul cepat
+        loadCachedPostsInstant();
+
+        // 2. Ambil data terbaru dari API paralel dengan hidrasi sesi
+        fetchPostsFromApi();
+
+        (async () => {
             const incoming = readIncomingSessionFromUrl();
             const stored = readStoredSessionFallback();
 
@@ -3138,13 +2290,9 @@
             } else if (stored?.uid) {
                 await hydrateAccountFromUid(stored.uid, null, stored.prefill);
             } else {
-                await forceSignedOutState(false, false);
+                updateAuthUI();
             }
-
-            syncRouteFromLocation();
-            renderSidebar();
-            await fetchPostsFromApi();
-        });
+        })();
     </script>
 </body>
 </html>
