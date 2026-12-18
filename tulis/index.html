@@ -26,11 +26,10 @@
             --line: #cbd5e1;
             --line-soft: #e2e8f0;
             --surface: #ffffff;
-            --canvas: #f1f5f9;
+            --canvas: #f8fafc;
             --footer-bg: #0b1329;
-            --radius: 14px;
+            --radius: 12px;
             --radius-sm: 8px;
-            --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -47,28 +46,34 @@
         button, input, select, textarea { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
 
         .container { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+        .editor-shell { max-width: 920px; margin: 0 auto; padding: 0 1.25rem; }
         .hidden { display: none !important; }
 
+        /* Top Editor Bar */
         .site-header {
             position: sticky; top: 0; z-index: 100;
-            background: rgba(248, 250, 252, 0.94); backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line-soft);
         }
 
         .header-row {
             height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
         }
 
+        .header-left {
+            display: flex; align-items: center; gap: 1rem; min-width: 0;
+        }
+
         .brand {
-            display: inline-flex; align-items: center; gap: 0.65rem;
-            font-weight: 800; font-size: 1.15rem; line-height: 1; letter-spacing: -0.02em;
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            font-weight: 800; font-size: 1.12rem; line-height: 1; letter-spacing: -0.02em;
             color: var(--ink); white-space: nowrap;
         }
 
         .logo-img {
-            display: block; height: 36px; width: 36px; border-radius: 9999px;
+            display: block; height: 34px; width: 34px; border-radius: 9999px;
             object-fit: cover; border: 2px solid #ffffff; background: var(--surface);
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
         }
 
         .logo-text {
@@ -78,13 +83,22 @@
 
         .brand-domain {
             font-weight: 600; font-size: 0.72rem; color: var(--primary-dark);
-            background: var(--primary-soft); padding: 0.18rem 0.55rem; border-radius: 999px;
+            background: var(--primary-soft); padding: 0.16rem 0.55rem; border-radius: 999px;
+        }
+
+        .draft-status {
+            font-size: 0.78rem; color: var(--ink-muted); font-weight: 500;
+            display: inline-flex; align-items: center; gap: 0.35rem;
+        }
+
+        .header-actions {
+            display: flex; align-items: center; gap: 0.55rem; flex-shrink: 0;
         }
 
         .btn {
             display: inline-flex; align-items: center; justify-content: center; gap: 0.42rem;
-            padding: 0.5rem 0.9rem; border-radius: var(--radius-sm); font-size: 0.82rem;
-            font-weight: 600; cursor: pointer; border: 1px solid transparent; transition: all 0.18s ease;
+            padding: 0.5rem 0.92rem; border-radius: var(--radius-sm); font-size: 0.82rem;
+            font-weight: 600; cursor: pointer; border: 1px solid transparent; transition: all 0.16s ease;
             white-space: nowrap; line-height: 1.2;
         }
         .btn:disabled { opacity: 0.65; cursor: not-allowed; }
@@ -92,127 +106,130 @@
         .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
         .btn-ghost { background: var(--surface); color: var(--ink-secondary); border-color: var(--line); }
         .btn-ghost:hover:not(:disabled) { color: var(--ink); background: var(--primary-tint); border-color: #93c5fd; }
-        .btn-sm { padding: 0.42rem 0.76rem; font-size: 0.78rem; }
+        .btn-sm { padding: 0.42rem 0.75rem; font-size: 0.78rem; }
 
-        .write-page { padding: 1.85rem 0 3rem 0; }
-        .write-page-inner { max-width: 760px; margin: 0 auto; }
-
-        .back-bar {
-            display: flex; align-items: center; justify-content: space-between; gap: 0.65rem;
-            padding-bottom: 0.95rem; margin-bottom: 1.4rem; border-bottom: 1px solid var(--line);
+        /* Full-width Open Writing Canvas */
+        .write-workspace {
+            min-height: calc(100vh - 64px);
+            padding: 2rem 0 4rem 0;
         }
 
-        .back-link {
-            color: var(--ink-secondary); font-size: 0.84rem; font-weight: 600;
-            display: inline-flex; align-items: center; gap: 0.4rem;
-        }
-        .back-link:hover { color: var(--primary); }
-
-        .cat-tag {
-            font-size: 0.76rem; font-weight: 700; color: var(--primary-dark);
-            background: var(--primary-tint); border: 1px solid #bfdbfe;
-            padding: 0.14rem 0.5rem; border-radius: 6px;
+        .meta-strip {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 0.85rem; padding-bottom: 1.25rem; margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--line-soft);
         }
 
-        .write-page-header { margin-bottom: 1.3rem; }
-        .write-page-title { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.22; margin-bottom: 0.28rem; }
-        .write-page-sub { font-size: 0.88rem; color: var(--ink-secondary); }
-
-        .write-card {
-            background: var(--canvas); border: 1px solid var(--line);
-            border-radius: var(--radius); box-shadow: var(--shadow-card); overflow: hidden;
+        .author-pill {
+            display: inline-flex; align-items: center; gap: 0.55rem;
+            font-size: 0.82rem; color: var(--ink-secondary);
         }
 
-        .composer-tabs {
-            display: flex; background: var(--primary-tint);
-            border-bottom: 1px solid var(--line); padding: 0 1.35rem; gap: 1.6rem;
+        .author-pill strong { color: var(--ink); font-weight: 700; }
+
+        .meta-controls {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem;
         }
 
-        .composer-tab-btn {
-            background: none; border: none; padding: 0.78rem 0; font-size: 0.84rem;
-            font-weight: 700; color: var(--ink-muted); border-bottom: 2px solid transparent; cursor: pointer;
+        .inline-select, .inline-input {
+            padding: 0.44rem 0.72rem; border: 1px solid var(--line);
+            border-radius: var(--radius-sm); font-size: 0.82rem; color: var(--ink);
+            background: var(--surface); outline: none;
         }
-        .composer-tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+        .inline-select:focus, .inline-input:focus { border-color: var(--primary); }
 
-        .composer-scroll-body { padding: 1.3rem 1.35rem; display: flex; flex-direction: column; gap: 1rem; }
+        .event-bar {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;
+            padding: 0.9rem 1rem; margin-bottom: 1.5rem;
+            background: var(--primary-tint); border: 1px solid #bfdbfe; border-radius: var(--radius-sm);
+        }
 
-        .composer-section {
+        .field label {
+            display: block; font-size: 0.78rem; font-weight: 700; color: var(--ink-secondary);
+            margin-bottom: 0.3rem;
+        }
+
+        /* Title Input */
+        .article-title-input {
+            width: 100%; border: none; background: transparent;
+            font-size: clamp(1.75rem, 3.6vw, 2.5rem); font-weight: 800;
+            line-height: 1.2; letter-spacing: -0.03em; color: var(--ink);
+            outline: none; margin-bottom: 0.75rem;
+        }
+        .article-title-input::placeholder { color: #94a3b8; }
+
+        .article-subtitle-input {
+            width: 100%; border: none; background: transparent;
+            font-size: 1.02rem; font-weight: 500; line-height: 1.55;
+            color: var(--ink-secondary); outline: none; margin-bottom: 1.25rem;
+        }
+        .article-subtitle-input::placeholder { color: #94a3b8; }
+
+        /* Sticky Formatting & Media Toolbar */
+        .writing-toolbar {
+            position: sticky; top: 72px; z-index: 40;
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+            gap: 0.5rem; padding: 0.55rem 0.75rem; margin-bottom: 1.25rem;
             background: var(--surface); border: 1px solid var(--line);
-            border-radius: var(--radius-sm); padding: 1rem 1.1rem;
+            border-radius: var(--radius-sm); box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
         }
 
-        .composer-section-title {
-            font-size: 0.74rem; font-weight: 800; text-transform: uppercase;
-            letter-spacing: 0.06em; color: var(--primary-dark); margin-bottom: 0.8rem;
-            display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+        .toolbar-group {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
         }
 
-        .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
-        .field { margin-bottom: 0.85rem; }
-        .field:last-child { margin-bottom: 0; }
-        .field-label-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.35rem; }
-        .field label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--ink); margin-bottom: 0.35rem; }
-        .field-label-row label { margin-bottom: 0; }
+        .word-counter {
+            font-size: 0.76rem; color: var(--ink-muted); font-weight: 600;
+        }
+
+        /* Open Body Textarea */
+        .article-body-textarea {
+            width: 100%; min-height: 440px; border: none; background: transparent;
+            font-size: 1.05rem; line-height: 1.85; color: var(--ink);
+            outline: none; resize: none; display: block;
+        }
+        .article-body-textarea::placeholder { color: #94a3b8; }
+
+        /* Attached Photos Strip Below Text */
+        .media-drawer-section {
+            margin-top: 2.25rem; padding-top: 1.5rem;
+            border-top: 1px solid var(--line-soft);
+        }
+
+        .media-section-head {
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+            gap: 0.5rem; margin-bottom: 0.9rem;
+        }
+
+        .media-section-title {
+            font-size: 0.85rem; font-weight: 700; color: var(--ink);
+            display: inline-flex; align-items: center; gap: 0.45rem;
+        }
 
         .mini-link-btn {
             background: none; border: none; color: var(--primary);
-            font-size: 0.74rem; font-weight: 700; cursor: pointer; padding: 0;
+            font-size: 0.76rem; font-weight: 700; cursor: pointer; padding: 0;
         }
         .mini-link-btn:hover { text-decoration: underline; }
 
-        .editor-box { border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; background: var(--surface); }
-        .editor-box:focus-within { border-color: var(--primary); }
-
-        .editor-toolbar {
-            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
-            gap: 0.5rem; padding: 0.52rem 0.75rem; background: var(--canvas); border-bottom: 1px solid var(--line);
+        .multi-photo-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 0.85rem;
         }
 
-        .editor-toolbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
-        .editor-hint { font-size: 0.72rem; color: var(--ink-muted); }
-
-        .editor-textarea {
-            width: 100%; min-height: 235px; padding: 0.9rem 1rem; border: none;
-            font-size: 0.94rem; line-height: 1.78; color: var(--ink); background: var(--surface);
-            outline: none; resize: vertical; display: block;
+        .multi-photo-card {
+            position: relative; border: 1px solid var(--line); border-radius: var(--radius-sm);
+            overflow: hidden; background: var(--surface);
         }
-
-        .input-ctrl {
-            width: 100%; padding: 0.56rem 0.8rem; border: 1px solid var(--line);
-            border-radius: var(--radius-sm); font-size: 0.88rem; color: var(--ink); background: var(--surface); outline: none;
-        }
-        .input-ctrl:focus { border-color: var(--primary); }
-
-        .writer-identity-banner {
-            display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
-            padding: 0.65rem 0.85rem; background: var(--canvas); border: 1px solid var(--line); border-radius: var(--radius-sm);
-        }
-
-        .file-upload-box {
-            border: 1.5px dashed #93c5fd; border-radius: var(--radius-sm); padding: 0.8rem 0.95rem;
-            background: var(--primary-tint); display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
-        }
-
-        .file-upload-info { display: flex; align-items: center; gap: 0.65rem; font-size: 0.82rem; color: var(--ink-secondary); min-width: 0; }
-        .file-upload-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px; font-weight: 700; color: var(--ink); }
-
-        .multi-photo-grid { margin-top: 0.8rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 0.7rem; }
-        .multi-photo-card { position: relative; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; background: var(--canvas); }
-        .multi-photo-card img { width: 100%; height: 94px; object-fit: cover; display: block; }
+        .multi-photo-card img { width: 100%; height: 112px; object-fit: cover; display: block; }
         .multi-photo-footer {
-            padding: 0.38rem 0.55rem; display: flex; align-items: center; justify-content: space-between;
-            gap: 0.25rem; font-size: 0.7rem; font-weight: 600; color: var(--ink-secondary);
+            padding: 0.45rem 0.65rem; display: flex; align-items: center; justify-content: space-between;
+            gap: 0.25rem; font-size: 0.72rem; font-weight: 600; color: var(--ink-secondary);
             background: var(--surface); border-top: 1px solid var(--line-soft);
         }
         .multi-photo-remove {
-            position: absolute; top: 0.32rem; right: 0.32rem; width: 22px; height: 22px;
+            position: absolute; top: 0.35rem; right: 0.35rem; width: 24px; height: 24px;
             border-radius: 50%; border: none; background: rgba(15, 23, 42, 0.78); color: #ffffff;
-            font-size: 0.7rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-        }
-
-        .composer-footer {
-            background: #f8fafc; padding: 0.95rem 1.35rem; border-top: 1px solid var(--line);
-            display: flex; align-items: center; justify-content: flex-end; gap: 0.65rem;
+            font-size: 0.72rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
         }
 
         .toast {
@@ -224,7 +241,7 @@
         .toast.show { opacity: 1; transform: translateY(0); }
 
         .site-footer {
-            background: var(--footer-bg); color: #94a3b8; padding: 2.25rem 0;
+            background: var(--footer-bg); color: #94a3b8; padding: 2rem 0;
             font-size: 0.85rem; border-top: 1px solid rgba(255, 255, 255, 0.06);
         }
         .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
@@ -232,152 +249,103 @@
         .footer-links a { color: #cbd5e1; }
         .footer-links a:hover { color: #ffffff; }
 
-        @media (max-width: 540px) {
-            .brand-domain { display: none; }
-            .write-page-title { font-size: 1.65rem; }
-            .field-grid { grid-template-columns: 1fr; }
+        @media (max-width: 640px) {
+            .brand-domain, .draft-status { display: none; }
+            .event-bar { grid-template-columns: 1fr; }
+            .article-body-textarea { min-height: 320px; font-size: 1rem; }
         }
     </style>
 </head>
 <body>
     <header class="site-header">
         <div class="container header-row">
-            <a href="/" class="brand">
-                <img src="https://sitenexs.com/assets/logo/logo.png" alt="Logo Sitenexs" class="logo-img">
-                <span class="logo-text">SiteNexs</span>
-                <span class="brand-domain">blog.sitenexs.com</span>
-            </a>
-            <div style="display:flex; align-items:center; gap:0.5rem;">
-                <a href="/" class="btn btn-ghost btn-sm"><i class="fas fa-newspaper"></i> Daftar Artikel</a>
-                <a href="https://account.sitenexs.com/profile" class="btn btn-ghost btn-sm"><i class="fas fa-user"></i> Profil</a>
+            <div class="header-left">
+                <a href="/" class="brand">
+                    <img src="https://sitenexs.com/assets/logo/logo.png" alt="Logo Sitenexs" class="logo-img">
+                    <span class="logo-text">SiteNexs</span>
+                    <span class="brand-domain">blog.sitenexs.com</span>
+                </a>
+                <span class="draft-status" id="draftStatus"><i class="far fa-file-lines"></i> Draf artikel</span>
+            </div>
+
+            <div class="header-actions">
+                <a href="/" class="btn btn-ghost btn-sm"><i class="fas fa-arrow-left"></i> <span>Kembali</span></a>
+                <button type="submit" form="writeArticleForm" id="publishPostBtn" class="btn btn-primary btn-sm">
+                    <i class="fas fa-paper-plane"></i> <span>Publikasikan</span>
+                </button>
             </div>
         </div>
     </header>
 
-    <main class="write-page">
-        <div class="container write-page-inner">
-            <div class="back-bar">
-                <a href="/" class="back-link">
-                    <i class="fas fa-arrow-left"></i> <span>Kembali ke Daftar Artikel</span>
-                </a>
-                <span class="cat-tag">#TulisArtikel</span>
-            </div>
-
-            <div class="write-page-header">
-                <h1 class="write-page-title">Tulis Artikel Baru</h1>
-                <p class="write-page-sub">Susun berita, acara, informasi, atau tulisan komunitas di blog.sitenexs.com.</p>
-            </div>
-
-            <div class="write-card">
-                <div class="composer-tabs">
-                    <button type="button" id="composerTabWrite" class="composer-tab-btn active" onclick="switchComposerTab('write')">1. Tulis Artikel</button>
-                    <button type="button" id="composerTabMedia" class="composer-tab-btn" onclick="switchComposerTab('media')">2. Foto &amp; Ringkasan</button>
+    <main class="write-workspace">
+        <form id="writeArticleForm" class="editor-shell" onsubmit="publishPost(event)">
+            <div class="meta-strip">
+                <div class="author-pill">
+                    <i class="fas fa-user-circle" style="color:var(--primary); font-size:1.05rem;"></i>
+                    <span>Menulis sebagai <strong id="writeIdentityName">Mitra Sitenexs</strong></span>
+                    <span id="writeIdentityBusiness" style="color:var(--ink-muted);"></span>
+                    <input type="hidden" id="writeAuthor">
                 </div>
 
-                <form id="writeArticleForm" onsubmit="publishPost(event)">
-                    <div class="composer-scroll-body">
-                        <div id="composerPanelWrite">
-                            <div class="composer-section" style="margin-bottom:0.95rem;">
-                                <div class="field-grid">
-                                    <div class="field">
-                                        <label for="writeTitle">Judul Artikel *</label>
-                                        <input type="text" id="writeTitle" required class="input-ctrl" placeholder="Tulis judul artikel...">
-                                    </div>
-                                    <div class="field">
-                                        <label for="writeCategory">Kategori / Tagar *</label>
-                                        <input type="text" id="writeCategory" required oninput="toggleEventInputs(this.value)" class="input-ctrl" placeholder="#Berita, #Acara, #Informasi">
-                                    </div>
-                                </div>
-
-                                <div id="writeEventInputs" class="field-grid" style="display:none; margin-top:0.85rem;">
-                                    <div class="field">
-                                        <label for="writeEventDate">Waktu Acara</label>
-                                        <input type="text" id="writeEventDate" class="input-ctrl" placeholder="24 Des 2026 - 19:00 WIB">
-                                    </div>
-                                    <div class="field">
-                                        <label for="writeEventPlace">Lokasi / Tempat</label>
-                                        <input type="text" id="writeEventPlace" class="input-ctrl" placeholder="Online atau Kota">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="composer-section">
-                                <div class="composer-section-title">
-                                    <span><i class="fas fa-align-left"></i> Isi Artikel</span>
-                                </div>
-                                <div class="editor-box">
-                                    <div class="editor-toolbar">
-                                        <div class="editor-toolbar-actions">
-                                            <button type="button" class="btn btn-ghost btn-sm" onclick="insertPhotoIntoMiddleOfArticle()">
-                                                <i class="fas fa-photo-film"></i> Tambah Foto di Tengah Artikel
-                                            </button>
-                                            <label for="inlinePhotoUploadInput" class="btn btn-ghost btn-sm" style="cursor:pointer;">
-                                                <i class="fas fa-plus-circle"></i> Upload &amp; Sisipkan
-                                            </label>
-                                        </div>
-                                        <span class="editor-hint">Letakkan kursor di posisi yang diinginkan</span>
-                                    </div>
-                                    <input type="file" id="inlinePhotoUploadInput" accept="image/*" style="display:none;" onchange="handleInlinePhotoUpload(event)">
-                                    <textarea id="writeContent" rows="10" required oninput="syncSummaryFromContent()" class="editor-textarea" placeholder="Mulai tulis paragraf artikel di sini...&#10;&#10;Klik 'Tambah Foto di Tengah Artikel' untuk menyisipkan foto di antara paragraf."></textarea>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div id="composerPanelMedia" class="hidden">
-                            <div class="composer-section" style="margin-bottom:0.95rem;">
-                                <div class="composer-section-title">
-                                    <span><i class="fas fa-user-check"></i> Penulis</span>
-                                </div>
-                                <div class="writer-identity-banner">
-                                    <div>
-                                        <div id="writeIdentityName" style="font-size:0.84rem; font-weight:700; color:var(--ink);">Mitra Sitenexs</div>
-                                        <div id="writeIdentityBusiness" style="font-size:0.72rem; color:var(--ink-muted);">Terhubung dengan account.sitenexs.com/profile</div>
-                                    </div>
-                                    <a href="https://account.sitenexs.com/profile" class="btn btn-ghost btn-sm">Profil</a>
-                                </div>
-                                <input type="hidden" id="writeAuthor">
-                            </div>
-
-                            <div class="composer-section" style="margin-bottom:0.95rem;">
-                                <div class="field">
-                                    <div class="field-label-row">
-                                        <label for="writeSummary">Ringkasan Singkat</label>
-                                        <button type="button" class="mini-link-btn" onclick="resetAutoSummary()">Sinkronkan Otomatis</button>
-                                    </div>
-                                    <input type="text" id="writeSummary" maxlength="180" oninput="handleManualSummaryInput()" class="input-ctrl" placeholder="Otomatis terisi dari isi artikel...">
-                                </div>
-                            </div>
-
-                            <div class="composer-section">
-                                <div class="composer-section-title">
-                                    <span><i class="fas fa-images"></i> Foto Artikel</span>
-                                    <button type="button" id="clearUploadedImageBtn" onclick="clearUploadedImage()" class="mini-link-btn hidden">Hapus Semua</button>
-                                </div>
-
-                                <div class="file-upload-box">
-                                    <div class="file-upload-info">
-                                        <i class="fas fa-cloud-upload-alt" style="color:var(--primary); font-size:1rem;"></i>
-                                        <span id="writeImageFileName" class="file-upload-name">Belum ada foto dipilih</span>
-                                    </div>
-                                    <label for="writeImageFile" class="btn btn-ghost btn-sm" style="cursor:pointer;">
-                                        <i class="fas fa-upload"></i> Pilih Foto
-                                    </label>
-                                </div>
-                                <input type="file" id="writeImageFile" accept="image/*" multiple style="display:none;" onchange="handleImageFileUpload(event)">
-                                <div id="multiPhotoGrid" class="multi-photo-grid"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="composer-footer">
-                        <a href="/" class="btn btn-ghost">Batal</a>
-                        <button type="submit" id="publishPostBtn" class="btn btn-primary">
-                            <i class="fas fa-paper-plane"></i> <span>Publikasikan</span>
-                        </button>
-                    </div>
-                </form>
+                <div class="meta-controls">
+                    <select id="writeCategoryPreset" onchange="applyCategoryPreset(this.value)" class="inline-select" aria-label="Pilih kategori">
+                        <option value="#Berita">#Berita</option>
+                        <option value="#Acara">#Acara</option>
+                        <option value="#Informasi">#Informasi</option>
+                    </select>
+                    <input type="text" id="writeCategory" required oninput="toggleEventInputs(this.value)" class="inline-input" style="width:155px;" value="#Berita" placeholder="#Berita, #Acara, #Informasi">
+                </div>
             </div>
-        </div>
+
+            <div id="writeEventInputs" class="event-bar" style="display:none;">
+                <div class="field">
+                    <label for="writeEventDate">Waktu Acara</label>
+                    <input type="text" id="writeEventDate" class="inline-input" style="width:100%;" placeholder="24 Des 2026 - 19:00 WIB">
+                </div>
+                <div class="field">
+                    <label for="writeEventPlace">Lokasi / Tempat</label>
+                    <input type="text" id="writeEventPlace" class="inline-input" style="width:100%;" placeholder="Online atau Kota">
+                </div>
+            </div>
+
+            <input type="text" id="writeTitle" required class="article-title-input" placeholder="Judul artikel..." autocomplete="off">
+
+            <div style="display:flex; align-items:baseline; justify-content:space-between; gap:0.75rem;">
+                <input type="text" id="writeSummary" maxlength="180" oninput="handleManualSummaryInput()" class="article-subtitle-input" placeholder="Ringkasan singkat artikel (opsional, otomatis terisi dari isi)..." autocomplete="off">
+                <button type="button" id="resetSummaryBtn" class="mini-link-btn hidden" onclick="resetAutoSummary()">Otomatis</button>
+            </div>
+
+            <div class="writing-toolbar">
+                <div class="toolbar-group">
+                    <label for="writeImageFile" class="btn btn-ghost btn-sm" style="cursor:pointer;">
+                        <i class="fas fa-images"></i> <span>Tambah Foto</span>
+                    </label>
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="insertPhotoIntoMiddleOfArticle()">
+                        <i class="fas fa-photo-film"></i> <span>Sisipkan Foto di Teks</span>
+                    </button>
+                    <label for="inlinePhotoUploadInput" class="btn btn-ghost btn-sm" style="cursor:pointer;">
+                        <i class="fas fa-cloud-upload-alt"></i> <span>Upload &amp; Sisipkan</span>
+                    </label>
+                </div>
+                <span class="word-counter" id="wordCounter">0 kata · 1 mnt baca</span>
+            </div>
+
+            <input type="file" id="writeImageFile" accept="image/*" multiple style="display:none;" onchange="handleImageFileUpload(event)">
+            <input type="file" id="inlinePhotoUploadInput" accept="image/*" style="display:none;" onchange="handleInlinePhotoUpload(event)">
+
+            <textarea id="writeContent" required oninput="handleContentChange()" class="article-body-textarea" placeholder="Ceritakan berita, acara, atau informasi Anda di sini..."></textarea>
+
+            <section class="media-drawer-section" id="mediaSection">
+                <div class="media-section-head">
+                    <span class="media-section-title">
+                        <i class="fas fa-photo-film" style="color:var(--primary);"></i>
+                        <span id="writeImageFileName">Lampiran Foto (Belum ada foto)</span>
+                    </span>
+                    <button type="button" id="clearUploadedImageBtn" onclick="clearUploadedImage()" class="mini-link-btn hidden">Hapus Semua Foto</button>
+                </div>
+                <div id="multiPhotoGrid" class="multi-photo-grid"></div>
+            </section>
+        </form>
     </main>
 
     <footer class="site-footer">
@@ -448,6 +416,13 @@
             return (lastSpace > 80 ? cut.slice(0, lastSpace) : cut).trim() + '...';
         }
 
+        function updateWordAndReadCounter(text) {
+            const plain = String(text || '').replace(/\[\[FOTO:\d+\]\]/g, '').trim();
+            const words = plain ? plain.split(/\s+/).filter(Boolean).length : 0;
+            const mins = Math.max(1, Math.ceil(words / 180));
+            document.getElementById('wordCounter').textContent = `${words} kata · ${mins} mnt baca`;
+        }
+
         function getArticleUrl(post) {
             const titleSlug = encodeURIComponent(post.slug || slugify(post.title));
             const articleId = encodeURIComponent(String(post.id || 'artikel'));
@@ -461,31 +436,47 @@
             setTimeout(() => el.classList.remove('show'), 2800);
         };
 
-        window.switchComposerTab = function(tabName) {
-            const isWrite = tabName === 'write';
-            document.getElementById('composerTabWrite').classList.toggle('active', isWrite);
-            document.getElementById('composerTabMedia').classList.toggle('active', !isWrite);
-            document.getElementById('composerPanelWrite').classList.toggle('hidden', !isWrite);
-            document.getElementById('composerPanelMedia').classList.toggle('hidden', isWrite);
+        window.applyCategoryPreset = function(val) {
+            const input = document.getElementById('writeCategory');
+            input.value = val;
+            window.toggleEventInputs(val);
+        };
+
+        window.toggleEventInputs = function(catVal) {
+            const clean = String(catVal || '').toLowerCase();
+            document.getElementById('writeEventInputs').style.display = clean.includes('acara') ? 'grid' : 'none';
+            const preset = document.getElementById('writeCategoryPreset');
+            if (clean.includes('acara')) preset.value = '#Acara';
+            else if (clean.includes('info')) preset.value = '#Informasi';
+            else preset.value = '#Berita';
         };
 
         window.handleManualSummaryInput = function() {
-            manualSummaryEdited = document.getElementById('writeSummary').value.trim().length > 0;
-        };
-
-        window.syncSummaryFromContent = function() {
-            if (manualSummaryEdited) return;
-            document.getElementById('writeSummary').value = buildAutoSummary(document.getElementById('writeContent').value);
+            const val = document.getElementById('writeSummary').value.trim();
+            manualSummaryEdited = val.length > 0;
+            document.getElementById('resetSummaryBtn').classList.toggle('hidden', !manualSummaryEdited);
         };
 
         window.resetAutoSummary = function() {
             manualSummaryEdited = false;
+            document.getElementById('resetSummaryBtn').classList.add('hidden');
             document.getElementById('writeSummary').value = buildAutoSummary(document.getElementById('writeContent').value);
         };
 
-        window.toggleEventInputs = function(catVal) {
-            document.getElementById('writeEventInputs').style.display = String(catVal || '').toLowerCase().includes('acara') ? 'grid' : 'none';
+        window.handleContentChange = function() {
+            const content = document.getElementById('writeContent').value;
+            updateWordAndReadCounter(content);
+            autoResizeTextarea(document.getElementById('writeContent'));
+            if (!manualSummaryEdited) {
+                document.getElementById('writeSummary').value = buildAutoSummary(content);
+            }
         };
+
+        function autoResizeTextarea(el) {
+            if (!el) return;
+            el.style.height = 'auto';
+            el.style.height = `${Math.max(440, el.scrollHeight)}px`;
+        }
 
         function readFilesAsDataUrls(fileList) {
             const files = Array.from(fileList || []).filter(f => f.type.startsWith('image/'));
@@ -503,13 +494,13 @@
             const clearBtn = document.getElementById('clearUploadedImageBtn');
 
             if (!uploadedPhotos.length) {
-                nameLabel.textContent = 'Belum ada foto dipilih';
+                nameLabel.textContent = 'Lampiran Foto (Belum ada foto)';
                 clearBtn.classList.add('hidden');
                 grid.innerHTML = '';
                 return;
             }
 
-            nameLabel.textContent = `${uploadedPhotos.length} foto dipilih`;
+            nameLabel.textContent = `Lampiran Foto (${uploadedPhotos.length} foto)`;
             clearBtn.classList.remove('hidden');
 
             grid.innerHTML = uploadedPhotos.map((photo, idx) => `
@@ -555,13 +546,12 @@
             const nextPos = (before + prefix + marker + suffix).length;
             textarea.focus();
             textarea.setSelectionRange(nextPos, nextPos);
-            window.syncSummaryFromContent();
+            window.handleContentChange();
         }
 
         window.insertPhotoMarkerAt = function(photoIndex) {
-            window.switchComposerTab('write');
             insertMarkerAtCursor(document.getElementById('writeContent'), `[[FOTO:${photoIndex + 1}]]`);
-            window.showToast(`Foto ${photoIndex + 1} disisipkan di posisi teks`);
+            window.showToast(`Foto ${photoIndex + 1} disisipkan ke teks`);
         };
 
         window.insertPhotoIntoMiddleOfArticle = function() {
@@ -573,7 +563,7 @@
             }
             const existing = (textarea.value.match(/\[\[FOTO:\d+\]\]/g) || []).length;
             insertMarkerAtCursor(textarea, `[[FOTO:${existing + 1}]]`);
-            window.showToast(`Slot [[FOTO:${existing + 1}]] disisipkan ke tengah artikel`);
+            window.showToast(`Slot [[FOTO:${existing + 1}]] disisipkan ke teks`);
         };
 
         window.handleInlinePhotoUpload = async function(event) {
@@ -613,7 +603,8 @@
                 const summary = document.getElementById('writeSummary').value.trim() || buildAutoSummary(content);
                 const photoUrls = uploadedPhotos.map(x => x.dataUrl).filter(Boolean);
                 const image = photoUrls[0] || '';
-                const mins = Math.max(1, Math.ceil(content.replace(/\[\[FOTO:\d+\]\]/g, '').split(/\s+/).filter(Boolean).length / 180));
+                const wordCount = content.replace(/\[\[FOTO:\d+\]\]/g, '').split(/\s+/).filter(Boolean).length;
+                const mins = Math.max(1, Math.ceil(wordCount / 180));
                 const now = new Date();
                 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
                 const date = `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
@@ -674,7 +665,7 @@
             }
 
             let name = 'Mitra Sitenexs';
-            let businessName = 'Akun Sitenexs';
+            let businessName = '';
             let isVerified = false;
             let isPro = false;
 
@@ -683,7 +674,7 @@
                 if (snap.exists()) {
                     const d = snap.data();
                     name = d.namaLengkap || `${d.namaDepan || ''} ${d.namaBelakang || ''}`.trim() || name;
-                    if (d.bisnis && typeof d.bisnis === 'object') businessName = d.bisnis.nama || businessName;
+                    if (d.bisnis && typeof d.bisnis === 'object') businessName = d.bisnis.nama || '';
                     else if (d.bisnisNama) businessName = d.bisnisNama;
                     isVerified = Boolean(d.isVerified);
                     isPro = Boolean(d.isPro) || Boolean(d.lencanaKuning) || Boolean(d.isLencanaKuning);
@@ -693,7 +684,9 @@
             activeAccount = { uid, name, businessName, isVerified, isPro };
             document.getElementById('writeAuthor').value = name;
             document.getElementById('writeIdentityName').textContent = name;
-            document.getElementById('writeIdentityBusiness').textContent = businessName;
+            if (businessName) {
+                document.getElementById('writeIdentityBusiness').textContent = `· ${businessName}`;
+            }
         });
     </script>
 </body>
