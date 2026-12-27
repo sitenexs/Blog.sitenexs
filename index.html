@@ -1802,6 +1802,19 @@
             }
         }
 
+        function clearSessionStorageKeys() {
+            localStorage.removeItem('sitenexs_uid');
+            localStorage.setItem('sitenexs_logged_in', 'false');
+            localStorage.setItem('sitenexs_logged_out', 'true');
+            localStorage.removeItem('sitenexs_account_session');
+            localStorage.removeItem('sitenexs_show_welcome');
+            sessionStorage.removeItem('sitenexs_uid');
+            sessionStorage.setItem('sitenexs_logged_in', 'false');
+            sessionStorage.removeItem('sitenexs_account_session');
+            clearSharedCookies();
+            setSharedCookie('sitenexs_logged_out', 'true');
+        }
+
         function updateAuthUI() {
             const profileBtn = document.getElementById('profileBtn');
             const authActionBtn = document.getElementById('authActionBtn');
@@ -1810,7 +1823,7 @@
             const drawerAuthLink = document.getElementById('drawerAuthLink');
             const pUrl = getProfileReturnUrl();
 
-            if (activeAccount && activeAccount.name) {
+            if (activeAccount && activeAccount.uid && activeAccount.name) {
                 applyUserPackageTheme(activeAccount.paketLangganan);
                 const pkgBadge = getPackageBadgeHtml(activeAccount.paketLangganan);
 
@@ -1839,7 +1852,7 @@
                 profileBtn.innerHTML = `<i class="fas fa-user"></i> <span>Profil</span>`;
 
                 mobileProfileLink.href = pUrl;
-                mobileProfileLink.innerHTML = `${window.renderAvatarHtml('Profil', '', 'sm')} <span>Profil</span>`;
+                mobileProfileLink.innerHTML = `<i class="fas fa-user"></i> <span>Profil</span>`;
 
                 authActionBtn.href = loginHref;
                 authActionBtn.innerHTML = `<i class="fas fa-sign-in-alt"></i> <span>Masuk</span>`;
@@ -1854,15 +1867,37 @@
             }
         }
 
-        function clearSessionStorageKeys() {
-            localStorage.removeItem('sitenexs_uid');
-            localStorage.removeItem('sitenexs_logged_in');
-            localStorage.removeItem('sitenexs_account_session');
-            localStorage.removeItem('sitenexs_show_welcome');
-            sessionStorage.removeItem('sitenexs_uid');
-            sessionStorage.removeItem('sitenexs_logged_in');
-            sessionStorage.removeItem('sitenexs_account_session');
-            clearSharedCookies();
+        function readStoredSessionFallback() {
+            if (
+                localStorage.getItem('sitenexs_logged_out') === 'true' ||
+                localStorage.getItem('sitenexs_logged_in') === 'false' ||
+                getCookieValue('sitenexs_logged_out') === 'true'
+            ) {
+                return null;
+            }
+            const cookieLoggedIn = getCookieValue('sitenexs_logged_in') === 'true';
+            const cookieUid = getCookieValue('sitenexs_uid') || '';
+            const uid = localStorage.getItem('sitenexs_uid') || sessionStorage.getItem('sitenexs_uid') || cookieUid || '';
+            const loggedIn = localStorage.getItem('sitenexs_logged_in') === 'true'
+                || sessionStorage.getItem('sitenexs_logged_in') === 'true'
+                || (cookieLoggedIn && Boolean(cookieUid));
+            if (!uid || !loggedIn) return null;
+
+            let prefill = null;
+            try {
+                const rawSession = localStorage.getItem('sitenexs_account_session') || sessionStorage.getItem('sitenexs_account_session');
+                if (rawSession) {
+                    const parsed = JSON.parse(rawSession);
+                    if (parsed && parsed.uid === uid) prefill = parsed;
+                }
+            } catch (e) {}
+
+            if (!prefill) {
+                const cookieEmail = getCookieValue('sitenexs_user_email');
+                if (cookieEmail) prefill = { email: cookieEmail };
+            }
+
+            return { uid, prefill };
         }
 
         async function forceSignedOutState(showToastMsg = false, notifyPeers = false) {
@@ -1938,10 +1973,12 @@
             lastHydratedUid = cleanUid;
             localStorage.setItem('sitenexs_uid', cleanUid);
             localStorage.setItem('sitenexs_logged_in', 'true');
+            localStorage.removeItem('sitenexs_logged_out');
             sessionStorage.setItem('sitenexs_uid', cleanUid);
             sessionStorage.setItem('sitenexs_logged_in', 'true');
             setSharedCookie('sitenexs_logged_in', 'true');
             setSharedCookie('sitenexs_uid', cleanUid);
+            setSharedCookie('sitenexs_logged_out', '', 0);
             if (email) {
                 setSharedCookie('sitenexs_user_email', email);
             }
@@ -1986,39 +2023,16 @@
             return { uid, prefill: { name, email, businessName, paketLangganan, isVerified, isPro } };
         }
 
-        function readStoredSessionFallback() {
-            if (localStorage.getItem('sitenexs_logged_in') === 'false') {
-                return null;
-            }
-            const cookieLoggedIn = getCookieValue('sitenexs_logged_in') === 'true';
-            const cookieUid = getCookieValue('sitenexs_uid') || '';
-            const uid = localStorage.getItem('sitenexs_uid') || sessionStorage.getItem('sitenexs_uid') || cookieUid || '';
-            const loggedIn = localStorage.getItem('sitenexs_logged_in') === 'true'
-                || sessionStorage.getItem('sitenexs_logged_in') === 'true'
-                || (cookieLoggedIn && Boolean(cookieUid));
-            if (!uid || !loggedIn) return null;
-
-            let prefill = null;
-            try {
-                const rawSession = localStorage.getItem('sitenexs_account_session') || sessionStorage.getItem('sitenexs_account_session');
-                if (rawSession) {
-                    const parsed = JSON.parse(rawSession);
-                    if (parsed && parsed.uid === uid) prefill = parsed;
-                }
-            } catch (e) {}
-
-            if (!prefill) {
-                const cookieEmail = getCookieValue('sitenexs_user_email');
-                if (cookieEmail) prefill = { email: cookieEmail };
-            }
-
-            return { uid, prefill };
-        }
-
         if (auth) {
             onAuthStateChanged(auth, async (user) => {
                 const loggedInFlag = localStorage.getItem('sitenexs_logged_in');
+                const loggedOutFlag = localStorage.getItem('sitenexs_logged_out') === 'true' || getCookieValue('sitenexs_logged_out') === 'true';
                 const storedUid = localStorage.getItem('sitenexs_uid') || '';
+
+                if (loggedOutFlag) {
+                    await forceSignedOutState(false, false);
+                    return;
+                }
 
                 if (user) {
                     if (loggedInFlag === 'false' || (storedUid && storedUid !== user.uid)) {
@@ -2045,6 +2059,7 @@
             if (event.data && event.data.type === 'sitenexs-auth-state') {
                 if (event.data.signedIn && event.data.uid) {
                     localStorage.setItem('sitenexs_logged_in', 'true');
+                    localStorage.removeItem('sitenexs_logged_out');
                     localStorage.setItem('sitenexs_uid', event.data.uid);
                     await hydrateAccountFromUid(event.data.uid, null, event.data.prefill || null);
                 } else if (!event.data.signedIn) {
@@ -2054,7 +2069,7 @@
         });
 
         window.addEventListener('storage', async (event) => {
-            if (event.key === 'sitenexs_logged_in' || event.key === 'sitenexs_uid') {
+            if (event.key === 'sitenexs_logged_in' || event.key === 'sitenexs_logged_out' || event.key === 'sitenexs_uid') {
                 const stored = readStoredSessionFallback();
                 if (stored?.uid) {
                     await hydrateAccountFromUid(stored.uid, null, stored.prefill);
