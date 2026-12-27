@@ -46,6 +46,7 @@
             --primary-dark: #1d4ed8;
             --primary-soft: #dbeafe;
             --primary-tint: #eff6ff;
+            --accent: #10b981;
             --ink: #0f172a;
             --ink-secondary: #475569;
             --ink-muted: #64748b;
@@ -60,6 +61,41 @@
             --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05);
             --shadow-hover: 0 10px 24px -6px rgba(37, 99, 235, 0.12);
         }
+
+        body[data-package="pro"] {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --primary-soft: #e0f2fe;
+            --primary-tint: #f0f9ff;
+            --accent: #f59e0b;
+        }
+
+        body[data-package="vip"],
+        body[data-package="ultimate"],
+        body[data-package="premium"] {
+            --primary: #7c3aed;
+            --primary-dark: #6d28d9;
+            --primary-soft: #ede9fe;
+            --primary-tint: #f5f3ff;
+            --accent: #fbbf24;
+        }
+
+        .user-package-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.16rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.62rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            line-height: 1.1;
+            flex-shrink: 0;
+        }
+        .user-package-badge.basic { background: #e2e8f0; color: #475569; }
+        .user-package-badge.pro { background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%); color: #ffffff; }
+        .user-package-badge.vip { background: linear-gradient(135deg, #7c3aed 0%, #b45309 100%); color: #ffffff; border: 1px solid #fef08a; }
 
         * {
             margin: 0;
@@ -1560,7 +1596,29 @@
 
         function getSupabaseAvatarUrl(uid) {
             if (!uid) return '';
-            return `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(uid)}/profile-photo`;
+            return `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(uid)}/profile-photo?t=${Date.now()}`;
+        }
+
+        function resolvePackageMeta(paketLangganan) {
+            const pkg = (paketLangganan || 'basic').toLowerCase();
+            if (pkg.includes('pro') || pkg.includes('business')) {
+                return { theme: 'pro', icon: 'fa-star' };
+            }
+            if (pkg.includes('vip') || pkg.includes('ultimate') || pkg.includes('premium')) {
+                return { theme: 'vip', icon: 'fa-crown' };
+            }
+            return { theme: 'basic', icon: 'fa-user' };
+        }
+
+        function applyUserPackageTheme(paketLangganan) {
+            const { theme } = resolvePackageMeta(paketLangganan);
+            document.body.setAttribute('data-package', theme);
+        }
+
+        function getPackageBadgeHtml(paketLangganan) {
+            const label = String(paketLangganan || 'Basic').trim() || 'Basic';
+            const { theme, icon } = resolvePackageMeta(label);
+            return `<span class="user-package-badge ${theme}"><i class="fas ${icon}"></i> ${escapeHtml(label)}</span>`;
         }
 
         function getBadgeHtml(account, fallbackVerified = false) {
@@ -1728,6 +1786,22 @@
             } catch (e) {}
         }
 
+        function checkAndShowWelcomeToast(userName) {
+            const currentParams = new URLSearchParams(window.location.search);
+            const isWelcomeFromCookie = getCookieValue('sitenexs_show_welcome') === 'true';
+            if (currentParams.get('welcome') === 'true' || localStorage.getItem('sitenexs_show_welcome') === 'true' || isWelcomeFromCookie) {
+                localStorage.removeItem('sitenexs_show_welcome');
+                setSharedCookie('sitenexs_show_welcome', '', 0);
+                window.showToast(`Selamat Datang, ${userName || 'Mitra'}! Anda berhasil masuk ke akun Sitenexs.`);
+                if (currentParams.has('welcome')) {
+                    currentParams.delete('welcome');
+                    const nextQuery = currentParams.toString();
+                    const nextUrl = `${window.location.pathname}${nextQuery ? `?${nextQuery}` : ''}${window.location.hash}`;
+                    history.replaceState(history.state, '', nextUrl);
+                }
+            }
+        }
+
         function updateAuthUI() {
             const profileBtn = document.getElementById('profileBtn');
             const authActionBtn = document.getElementById('authActionBtn');
@@ -1737,8 +1811,11 @@
             const pUrl = getProfileReturnUrl();
 
             if (activeAccount && activeAccount.name) {
+                applyUserPackageTheme(activeAccount.paketLangganan);
+                const pkgBadge = getPackageBadgeHtml(activeAccount.paketLangganan);
+
                 profileBtn.href = pUrl;
-                profileBtn.innerHTML = `<span class="author-chip">${window.renderAvatarHtml(activeAccount.name, activeAccount.avatarUrl, 'sm')} <span class="name-with-badge"><span class="profile-name-hover">${escapeHtml(activeAccount.name)}</span> ${getBadgeHtml(activeAccount, false)}</span></span>`;
+                profileBtn.innerHTML = `<span class="author-chip">${window.renderAvatarHtml(activeAccount.name, activeAccount.avatarUrl, 'sm')} <span class="name-with-badge"><span class="profile-name-hover">${escapeHtml(activeAccount.name)}</span> ${getBadgeHtml(activeAccount, false)} ${pkgBadge}</span></span>`;
 
                 mobileProfileLink.href = pUrl;
                 mobileProfileLink.innerHTML = `${window.renderAvatarHtml(activeAccount.name, activeAccount.avatarUrl, 'sm')} <span>Profil</span>`;
@@ -1748,12 +1825,15 @@
                 authActionBtn.onclick = async (e) => { e.preventDefault(); await handleBlogLogout(); };
 
                 drawerProfileLink.href = pUrl;
-                drawerProfileLink.innerHTML = `<i class="fas fa-user"></i> ${escapeHtml(activeAccount.name)} (Profil)`;
+                drawerProfileLink.innerHTML = `<i class="fas fa-user"></i> ${escapeHtml(activeAccount.name)} ${pkgBadge}`;
 
                 drawerAuthLink.href = '#logout';
                 drawerAuthLink.innerHTML = `<i class="fas fa-sign-out-alt"></i> Keluar Akun`;
                 drawerAuthLink.onclick = async (e) => { e.preventDefault(); window.toggleDrawer(false); await handleBlogLogout(); };
+
+                checkAndShowWelcomeToast(activeAccount.name);
             } else {
+                document.body.removeAttribute('data-package');
                 const loginHref = getSignInRedirectUrl();
                 profileBtn.href = pUrl;
                 profileBtn.innerHTML = `<i class="fas fa-user"></i> <span>Profil</span>`;
@@ -1821,6 +1901,7 @@
             let name = prefillData?.name || fallbackUser?.displayName || '';
             let email = prefillData?.email || fallbackUser?.email || '';
             let businessName = prefillData?.businessName || 'Akun Sitenexs';
+            let paketLangganan = prefillData?.paketLangganan || 'Basic';
             let isVerified = Boolean(prefillData?.isVerified);
             let isPro = Boolean(prefillData?.isPro);
 
@@ -1834,6 +1915,7 @@
                         email = d.email || email;
                         if (d.bisnis && typeof d.bisnis === 'object') businessName = d.bisnis.nama || businessName;
                         else if (d.bisnisNama) businessName = d.bisnisNama;
+                        paketLangganan = d.paketLangganan || paketLangganan;
                         isVerified = Boolean(d.isVerified);
                         isPro = Boolean(d.isPro) || Boolean(d.lencanaKuning) || Boolean(d.isLencanaKuning);
                     }
@@ -1847,6 +1929,7 @@
                 name: name || 'Mitra Sitenexs',
                 email,
                 businessName,
+                paketLangganan,
                 avatarUrl: getSupabaseAvatarUrl(cleanUid),
                 isVerified,
                 isPro
@@ -1881,10 +1964,11 @@
             const name = urlObj.searchParams.get('name') || hashParams.get('name') || '';
             const email = urlObj.searchParams.get('email') || hashParams.get('email') || '';
             const businessName = urlObj.searchParams.get('business') || hashParams.get('business') || '';
+            const paketLangganan = urlObj.searchParams.get('paket') || hashParams.get('paket') || '';
             const isVerified = /^(1|true)$/i.test(urlObj.searchParams.get('verified') || '');
             const isPro = /^(1|true)$/i.test(urlObj.searchParams.get('pro') || '');
 
-            const keysToStrip = ['uid', 'session_uid', 'auth_uid', 'name', 'email', 'business', 'verified', 'pro', 'logout', 'welcome'];
+            const keysToStrip = ['uid', 'session_uid', 'auth_uid', 'name', 'email', 'business', 'paket', 'verified', 'pro', 'logout', 'welcome'];
             let changed = false;
             keysToStrip.forEach((k) => {
                 if (urlObj.searchParams.has(k)) {
@@ -1899,10 +1983,13 @@
 
             if (logoutFlag) return { logout: true };
             if (!uid) return null;
-            return { uid, prefill: { name, email, businessName, isVerified, isPro } };
+            return { uid, prefill: { name, email, businessName, paketLangganan, isVerified, isPro } };
         }
 
         function readStoredSessionFallback() {
+            if (localStorage.getItem('sitenexs_logged_in') === 'false') {
+                return null;
+            }
             const cookieLoggedIn = getCookieValue('sitenexs_logged_in') === 'true';
             const cookieUid = getCookieValue('sitenexs_uid') || '';
             const uid = localStorage.getItem('sitenexs_uid') || sessionStorage.getItem('sitenexs_uid') || cookieUid || '';
@@ -1951,6 +2038,31 @@
                 }
             });
         }
+
+        window.addEventListener('message', async (event) => {
+            const allowedOrigins = ['https://account.sitenexs.com', 'https://sitenexs.com', window.location.origin];
+            if (!allowedOrigins.includes(event.origin)) return;
+            if (event.data && event.data.type === 'sitenexs-auth-state') {
+                if (event.data.signedIn && event.data.uid) {
+                    localStorage.setItem('sitenexs_logged_in', 'true');
+                    localStorage.setItem('sitenexs_uid', event.data.uid);
+                    await hydrateAccountFromUid(event.data.uid, null, event.data.prefill || null);
+                } else if (!event.data.signedIn) {
+                    await forceSignedOutState(false, false);
+                }
+            }
+        });
+
+        window.addEventListener('storage', async (event) => {
+            if (event.key === 'sitenexs_logged_in' || event.key === 'sitenexs_uid') {
+                const stored = readStoredSessionFallback();
+                if (stored?.uid) {
+                    await hydrateAccountFromUid(stored.uid, null, stored.prefill);
+                } else {
+                    await forceSignedOutState(false, false);
+                }
+            }
+        });
 
         window.handleWriteClick = function(e) {
             if (!activeAccount || !activeAccount.uid) {
@@ -2273,10 +2385,7 @@
             }
         });
 
-        // 1. Render cache instan lebih dulu agar artikel muncul cepat
         loadCachedPostsInstant();
-
-        // 2. Ambil data terbaru dari API paralel dengan hidrasi sesi
         fetchPostsFromApi();
 
         (async () => {
@@ -2284,7 +2393,8 @@
             const stored = readStoredSessionFallback();
 
             if (incoming?.logout) {
-                await forceSignedOutState(false, false);
+                await forceSignedOutState(false, true);
+                window.location.replace(SIGN_IN_URL);
             } else if (incoming?.uid) {
                 await hydrateAccountFromUid(incoming.uid, null, incoming.prefill);
             } else if (stored?.uid) {
