@@ -1461,6 +1461,8 @@
         const OWN_PROFILE_URL = 'https://account.sitenexs.com/profile';
         const COMMUNITY_PROFILE_URL = 'https://sitenexs.com/community/profile';
         const SIGN_IN_URL = 'https://account.sitenexs.com/sign-in/';
+        const SESSION_CHECK_ENDPOINT = 'https://account.sitenexs.com/__session';
+        const SESSION_LOGOUT_ENDPOINT = 'https://account.sitenexs.com/api/session/logout';
         const COOKIE_DOMAIN = '.sitenexs.com';
         const API_BASE_URL = 'https://blog-sitenexs.sitenexs.workers.dev/api';
 
@@ -1529,23 +1531,6 @@
             });
         }
 
-        function getCookieValue(name) {
-            const cookies = document.cookie ? document.cookie.split('; ') : [];
-            for (const part of cookies) {
-                const eqIdx = part.indexOf('=');
-                if (eqIdx === -1) continue;
-                const k = part.slice(0, eqIdx).trim();
-                if (k === name) {
-                    try {
-                        return decodeURIComponent(part.slice(eqIdx + 1));
-                    } catch (_) {
-                        return part.slice(eqIdx + 1);
-                    }
-                }
-            }
-            return '';
-        }
-
         function setSharedCookie(name, value, maxAgeSeconds = 60 * 60 * 24 * 30) {
             const isHttps = window.location.protocol === 'https:';
             const attrs = [
@@ -1564,9 +1549,36 @@
         }
 
         function clearSharedCookies() {
-            ['sitenexs_logged_in', 'sitenexs_uid', 'sitenexs_user_email', 'sitenexs_show_welcome'].forEach((name) => {
+            ['sitenexs_logged_in', 'sitenexs_uid', 'sitenexs_user_email', 'sitenexs_show_welcome', 'sitenexs_logged_out'].forEach((name) => {
                 setSharedCookie(name, '', 0);
             });
+        }
+
+        async function readCloudflareSession() {
+            try {
+                const res = await fetch(SESSION_CHECK_ENDPOINT, {
+                    method: 'GET',
+                    credentials: 'include',
+                    cache: 'no-store'
+                });
+                if (!res.ok) return null;
+                const data = await res.json();
+                if (data && data.authenticated && data.user && data.user.uid) {
+                    return data.user;
+                }
+                return null;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        async function deleteCloudflareSession() {
+            try {
+                await fetch(SESSION_LOGOUT_ENDPOINT, {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+            } catch (_) {}
         }
 
         function getProfileReturnUrl() {
@@ -1583,7 +1595,7 @@
 
         function isOwnProfileUid(uid) {
             const targetUid = String(uid || '').trim();
-            const currentUid = String(activeAccount?.uid || localStorage.getItem('sitenexs_uid') || getCookieValue('sitenexs_uid') || '').trim();
+            const currentUid = String(activeAccount?.uid || '').trim();
             return Boolean(targetUid && currentUid && targetUid === currentUid);
         }
 
@@ -1788,10 +1800,8 @@
 
         function checkAndShowWelcomeToast(userName) {
             const currentParams = new URLSearchParams(window.location.search);
-            const isWelcomeFromCookie = getCookieValue('sitenexs_show_welcome') === 'true';
-            if (currentParams.get('welcome') === 'true' || localStorage.getItem('sitenexs_show_welcome') === 'true' || isWelcomeFromCookie) {
+            if (currentParams.get('welcome') === 'true' || localStorage.getItem('sitenexs_show_welcome') === 'true') {
                 localStorage.removeItem('sitenexs_show_welcome');
-                setSharedCookie('sitenexs_show_welcome', '', 0);
                 window.showToast(`Selamat Datang, ${userName || 'Mitra'}! Anda berhasil masuk ke akun Sitenexs.`);
                 if (currentParams.has('welcome')) {
                     currentParams.delete('welcome');
@@ -1804,15 +1814,14 @@
 
         function clearSessionStorageKeys() {
             localStorage.removeItem('sitenexs_uid');
-            localStorage.setItem('sitenexs_logged_in', 'false');
-            localStorage.setItem('sitenexs_logged_out', 'true');
+            localStorage.removeItem('sitenexs_logged_in');
+            localStorage.removeItem('sitenexs_logged_out');
             localStorage.removeItem('sitenexs_account_session');
             localStorage.removeItem('sitenexs_show_welcome');
             sessionStorage.removeItem('sitenexs_uid');
-            sessionStorage.setItem('sitenexs_logged_in', 'false');
+            sessionStorage.removeItem('sitenexs_logged_in');
             sessionStorage.removeItem('sitenexs_account_session');
             clearSharedCookies();
-            setSharedCookie('sitenexs_logged_out', 'true');
         }
 
         function updateAuthUI() {
@@ -1867,43 +1876,11 @@
             }
         }
 
-        function readStoredSessionFallback() {
-            if (
-                localStorage.getItem('sitenexs_logged_out') === 'true' ||
-                localStorage.getItem('sitenexs_logged_in') === 'false' ||
-                getCookieValue('sitenexs_logged_out') === 'true'
-            ) {
-                return null;
-            }
-            const cookieLoggedIn = getCookieValue('sitenexs_logged_in') === 'true';
-            const cookieUid = getCookieValue('sitenexs_uid') || '';
-            const uid = localStorage.getItem('sitenexs_uid') || sessionStorage.getItem('sitenexs_uid') || cookieUid || '';
-            const loggedIn = localStorage.getItem('sitenexs_logged_in') === 'true'
-                || sessionStorage.getItem('sitenexs_logged_in') === 'true'
-                || (cookieLoggedIn && Boolean(cookieUid));
-            if (!uid || !loggedIn) return null;
-
-            let prefill = null;
-            try {
-                const rawSession = localStorage.getItem('sitenexs_account_session') || sessionStorage.getItem('sitenexs_account_session');
-                if (rawSession) {
-                    const parsed = JSON.parse(rawSession);
-                    if (parsed && parsed.uid === uid) prefill = parsed;
-                }
-            } catch (e) {}
-
-            if (!prefill) {
-                const cookieEmail = getCookieValue('sitenexs_user_email');
-                if (cookieEmail) prefill = { email: cookieEmail };
-            }
-
-            return { uid, prefill };
-        }
-
         async function forceSignedOutState(showToastMsg = false, notifyPeers = false) {
             lastHydratedUid = '';
             activeAccount = null;
             clearSessionStorageKeys();
+            await deleteCloudflareSession();
             if (auth && auth.currentUser) {
                 try { await signOut(auth); } catch (e) {}
             }
@@ -1971,40 +1948,11 @@
             };
 
             lastHydratedUid = cleanUid;
-            localStorage.setItem('sitenexs_uid', cleanUid);
-            localStorage.setItem('sitenexs_logged_in', 'true');
-            localStorage.removeItem('sitenexs_logged_out');
-            sessionStorage.setItem('sitenexs_uid', cleanUid);
-            sessionStorage.setItem('sitenexs_logged_in', 'true');
-            setSharedCookie('sitenexs_logged_in', 'true');
-            setSharedCookie('sitenexs_uid', cleanUid);
-            setSharedCookie('sitenexs_logged_out', '', 0);
-            if (email) {
-                setSharedCookie('sitenexs_user_email', email);
-            }
-            try {
-                localStorage.setItem('sitenexs_account_session', JSON.stringify(activeAccount));
-            } catch (e) {}
             updateAuthUI();
         }
 
-        function readIncomingSessionFromUrl() {
+        function stripSessionQueryParams() {
             const urlObj = new URL(window.location.href);
-            const hashParams = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
-            const logoutFlag = urlObj.searchParams.get('logout') === 'true' || hashParams.get('logout') === 'true';
-            const uid = urlObj.searchParams.get('uid')
-                || urlObj.searchParams.get('session_uid')
-                || urlObj.searchParams.get('auth_uid')
-                || hashParams.get('uid')
-                || '';
-
-            const name = urlObj.searchParams.get('name') || hashParams.get('name') || '';
-            const email = urlObj.searchParams.get('email') || hashParams.get('email') || '';
-            const businessName = urlObj.searchParams.get('business') || hashParams.get('business') || '';
-            const paketLangganan = urlObj.searchParams.get('paket') || hashParams.get('paket') || '';
-            const isVerified = /^(1|true)$/i.test(urlObj.searchParams.get('verified') || '');
-            const isPro = /^(1|true)$/i.test(urlObj.searchParams.get('pro') || '');
-
             const keysToStrip = ['uid', 'session_uid', 'auth_uid', 'name', 'email', 'business', 'paket', 'verified', 'pro', 'logout', 'welcome'];
             let changed = false;
             keysToStrip.forEach((k) => {
@@ -2017,38 +1965,47 @@
                 const nextUrl = `${urlObj.pathname}${urlObj.search ? urlObj.search : ''}`;
                 history.replaceState(history.state, '', nextUrl || '/');
             }
+        }
 
-            if (logoutFlag) return { logout: true };
-            if (!uid) return null;
-            return { uid, prefill: { name, email, businessName, paketLangganan, isVerified, isPro } };
+        async function syncSessionFromCloudflare() {
+            const urlObj = new URL(window.location.href);
+            const logoutFlag = urlObj.searchParams.get('logout') === 'true';
+            stripSessionQueryParams();
+
+            if (logoutFlag) {
+                await forceSignedOutState(false, true);
+                window.location.replace(`${SIGN_IN_URL}?logout=true`);
+                return;
+            }
+
+            const cfUser = await readCloudflareSession();
+            if (cfUser && cfUser.uid) {
+                await hydrateAccountFromUid(String(cfUser.uid), cfUser, {
+                    name: cfUser.name || cfUser.displayName || '',
+                    email: cfUser.email || '',
+                    businessName: cfUser.businessName || '',
+                    paketLangganan: cfUser.paketLangganan || '',
+                    isVerified: Boolean(cfUser.isVerified),
+                    isPro: Boolean(cfUser.isPro)
+                });
+            } else {
+                lastHydratedUid = '';
+                activeAccount = null;
+                clearSessionStorageKeys();
+                updateAuthUI();
+            }
         }
 
         if (auth) {
-            onAuthStateChanged(auth, async (user) => {
-                const loggedInFlag = localStorage.getItem('sitenexs_logged_in');
-                const loggedOutFlag = localStorage.getItem('sitenexs_logged_out') === 'true' || getCookieValue('sitenexs_logged_out') === 'true';
-                const storedUid = localStorage.getItem('sitenexs_uid') || '';
-
-                if (loggedOutFlag) {
-                    await forceSignedOutState(false, false);
-                    return;
-                }
-
-                if (user) {
-                    if (loggedInFlag === 'false' || (storedUid && storedUid !== user.uid)) {
-                        await forceSignedOutState(false, false);
-                        return;
-                    }
-                    await hydrateAccountFromUid(user.uid, user);
-                } else {
-                    const stored = readStoredSessionFallback();
-                    if (stored?.uid) {
-                        await hydrateAccountFromUid(stored.uid, null, stored.prefill);
-                    } else {
-                        lastHydratedUid = '';
-                        activeAccount = null;
-                        updateAuthUI();
-                    }
+            onAuthStateChanged(auth, async (fbUser) => {
+                const cfUser = await readCloudflareSession();
+                if (cfUser && cfUser.uid) {
+                    await hydrateAccountFromUid(String(cfUser.uid), cfUser);
+                } else if (!fbUser) {
+                    lastHydratedUid = '';
+                    activeAccount = null;
+                    clearSessionStorageKeys();
+                    updateAuthUI();
                 }
             });
         }
@@ -2057,25 +2014,7 @@
             const allowedOrigins = ['https://account.sitenexs.com', 'https://sitenexs.com', window.location.origin];
             if (!allowedOrigins.includes(event.origin)) return;
             if (event.data && event.data.type === 'sitenexs-auth-state') {
-                if (event.data.signedIn && event.data.uid) {
-                    localStorage.setItem('sitenexs_logged_in', 'true');
-                    localStorage.removeItem('sitenexs_logged_out');
-                    localStorage.setItem('sitenexs_uid', event.data.uid);
-                    await hydrateAccountFromUid(event.data.uid, null, event.data.prefill || null);
-                } else if (!event.data.signedIn) {
-                    await forceSignedOutState(false, false);
-                }
-            }
-        });
-
-        window.addEventListener('storage', async (event) => {
-            if (event.key === 'sitenexs_logged_in' || event.key === 'sitenexs_logged_out' || event.key === 'sitenexs_uid') {
-                const stored = readStoredSessionFallback();
-                if (stored?.uid) {
-                    await hydrateAccountFromUid(stored.uid, null, stored.prefill);
-                } else {
-                    await forceSignedOutState(false, false);
-                }
+                await syncSessionFromCloudflare();
             }
         });
 
@@ -2402,22 +2341,7 @@
 
         loadCachedPostsInstant();
         fetchPostsFromApi();
-
-        (async () => {
-            const incoming = readIncomingSessionFromUrl();
-            const stored = readStoredSessionFallback();
-
-            if (incoming?.logout) {
-                await forceSignedOutState(false, true);
-                window.location.replace(SIGN_IN_URL);
-            } else if (incoming?.uid) {
-                await hydrateAccountFromUid(incoming.uid, null, incoming.prefill);
-            } else if (stored?.uid) {
-                await hydrateAccountFromUid(stored.uid, null, stored.prefill);
-            } else {
-                updateAuthUI();
-            }
-        })();
+        syncSessionFromCloudflare();
     </script>
 </body>
 </html>
