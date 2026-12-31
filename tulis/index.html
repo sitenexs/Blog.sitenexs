@@ -376,12 +376,13 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script type="module">
+        <script type="module">
         import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js';
         import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js';
 
         const SITE_ORIGIN = 'https://blog.sitenexs.com';
         const SIGN_IN_URL = 'https://account.sitenexs.com/sign-in/';
+        const SESSION_CHECK_ENDPOINT = 'https://account.sitenexs.com/__session';
         const API_BASE_URL = 'https://blog-sitenexs.sitenexs.workers.dev/api';
         const DRAFT_STORAGE_KEY = 'sitenexs_write_draft_v1';
 
@@ -669,9 +670,40 @@
             window.showToast('Foto diunggah dan disisipkan ke artikel');
         };
 
+        async function readCloudflareSession() {
+            try {
+                const res = await fetch(SESSION_CHECK_ENDPOINT, {
+                    method: 'GET',
+                    credentials: 'include',
+                    cache: 'no-store'
+                });
+                if (!res.ok) return null;
+                const data = await res.json();
+                if (data && data.authenticated && data.user && data.user.uid) {
+                    return data.user;
+                }
+                return null;
+            } catch (_) {
+                return null;
+            }
+        }
+
         window.publishPost = async function(e) {
             e.preventDefault();
             if (isPublishing) return;
+
+            if (!activeAccount || !activeAccount.uid) {
+                const cfUser = await readCloudflareSession();
+                if (cfUser && cfUser.uid) {
+                    activeAccount = {
+                        uid: String(cfUser.uid),
+                        name: cfUser.name || cfUser.displayName || 'Mitra Sitenexs',
+                        businessName: cfUser.businessName || '',
+                        isVerified: Boolean(cfUser.isVerified),
+                        isPro: Boolean(cfUser.isPro)
+                    };
+                }
+            }
 
             if (!activeAccount || !activeAccount.uid) {
                 window.showToast('Silakan masuk terlebih dahulu');
@@ -731,6 +763,7 @@
                     const res = await fetch(`${API_BASE_URL}/posts`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
+                        credentials: 'include',
                         body: JSON.stringify(draftPost)
                     });
                     if (res.ok) {
@@ -752,26 +785,28 @@
         document.addEventListener('DOMContentLoaded', async () => {
             restoreDraft();
 
-            const uid = localStorage.getItem('sitenexs_uid') || '';
+            const cfUser = await readCloudflareSession();
+            const uid = (cfUser && cfUser.uid) ? String(cfUser.uid) : (localStorage.getItem('sitenexs_uid') || '');
+
             if (!uid) {
                 window.location.assign(`${SIGN_IN_URL}?redirect=${encodeURIComponent(window.location.href)}`);
                 return;
             }
 
-            let name = 'Mitra Sitenexs';
-            let businessName = '';
-            let isVerified = false;
-            let isPro = false;
+            let name = cfUser?.name || cfUser?.displayName || 'Mitra Sitenexs';
+            let businessName = cfUser?.businessName || '';
+            let isVerified = Boolean(cfUser?.isVerified);
+            let isPro = Boolean(cfUser?.isPro);
 
             try {
                 const snap = await getDoc(doc(db, 'users', uid));
                 if (snap.exists()) {
                     const d = snap.data();
                     name = d.namaLengkap || `${d.namaDepan || ''} ${d.namaBelakang || ''}`.trim() || name;
-                    if (d.bisnis && typeof d.bisnis === 'object') businessName = d.bisnis.nama || '';
+                    if (d.bisnis && typeof d.bisnis === 'object') businessName = d.bisnis.nama || businessName;
                     else if (d.bisnisNama) businessName = d.bisnisNama;
-                    isVerified = Boolean(d.isVerified);
-                    isPro = Boolean(d.isPro) || Boolean(d.lencanaKuning) || Boolean(d.isLencanaKuning);
+                    isVerified = Boolean(d.isVerified) || isVerified;
+                    isPro = Boolean(d.isPro) || Boolean(d.lencanaKuning) || Boolean(d.isLencanaKuning) || isPro;
                 }
             } catch (_) {}
 
@@ -783,5 +818,6 @@
             }
         });
     </script>
+
 </body>
 </html>
