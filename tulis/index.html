@@ -376,7 +376,7 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-        <script type="module">
+    <script type="module">
         import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js';
         import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js';
 
@@ -758,23 +758,26 @@
                     comments: []
                 };
 
-                let savedPost = draftPost;
-                try {
-                    const res = await fetch(`${API_BASE_URL}/posts`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        credentials: 'include',
-                        body: JSON.stringify(draftPost)
-                    });
-                    if (res.ok) {
-                        const created = await res.json();
-                        savedPost = created.post || created || draftPost;
-                    }
-                } catch (_) {}
+                const res = await fetch(`${API_BASE_URL}/posts`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(draftPost)
+                });
+
+                if (!res.ok) {
+                    const errText = await res.text().catch(() => '');
+                    throw new Error(errText || `Gagal menyimpan artikel (${res.status})`);
+                }
+
+                const created = await res.json().catch(() => ({}));
+                const savedPost = created.post || created || draftPost;
 
                 localStorage.removeItem(DRAFT_STORAGE_KEY);
                 window.showToast('Artikel diterbitkan');
                 window.location.href = getArticleUrl(savedPost);
+            } catch (err) {
+                console.error('Gagal menerbitkan artikel:', err);
+                window.showToast(err?.message ? `Gagal terbit: ${err.message}` : 'Gagal menerbitkan artikel');
             } finally {
                 isPublishing = false;
                 btn.disabled = false;
