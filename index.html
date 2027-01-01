@@ -138,7 +138,6 @@
             display: none !important;
         }
 
-        /* Rich text & profile chips */
         .sitenexs-text-link {
             color: var(--primary);
             font-weight: 600;
@@ -484,7 +483,6 @@
             border-color: var(--primary);
         }
 
-        /* Drawer & Share Modal */
         .drawer-backdrop {
             position: fixed;
             inset: 0;
@@ -652,7 +650,6 @@
             background: var(--primary);
         }
 
-        /* Masthead & Filter */
         .news-mast {
             padding: 2rem 0 1.25rem 0;
             border-bottom: 1px solid var(--line);
@@ -758,7 +755,7 @@
         }
 
         /* =========================================================
-           GAYA KARTU ARTIKEL VERTIKAL (SESUAI SCREENSHOT)
+           GAYA KARTU ARTIKEL VERTIKAL RINGAN
            ========================================================= */
         .articles-section {
             padding: 1.75rem 0 3rem 0;
@@ -785,7 +782,7 @@
             box-shadow: var(--shadow-card);
             overflow: hidden;
             cursor: pointer;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
         }
 
         .feed-card:hover {
@@ -801,7 +798,7 @@
             position: relative;
             width: 100%;
             aspect-ratio: 16 / 10;
-            background: var(--canvas);
+            background: #e2e8f0;
             overflow: hidden;
             border-bottom: 1px solid var(--line-soft);
         }
@@ -811,11 +808,6 @@
             height: 100%;
             object-fit: cover;
             display: block;
-            transition: transform 0.3s ease;
-        }
-
-        .feed-card:hover .feed-media img {
-            transform: scale(1.02);
         }
 
         .feed-source-badge {
@@ -828,7 +820,6 @@
             padding: 0.24rem 0.6rem;
             border-radius: 999px;
             background: rgba(15, 23, 42, 0.72);
-            backdrop-filter: blur(6px);
             color: #f8fafc;
             font-size: 0.72rem;
             font-weight: 600;
@@ -968,7 +959,6 @@
             transform: scale(1.08);
         }
 
-        /* Menu opsi titik tiga */
         .more-menu-wrap {
             position: relative;
         }
@@ -1015,7 +1005,6 @@
             color: var(--primary-dark);
         }
 
-        /* Sidebar */
         .blog-sidebar {
             display: flex;
             flex-direction: column;
@@ -1126,7 +1115,6 @@
             display: none;
         }
 
-        /* Toast & Footer */
         .toast {
             position: fixed;
             bottom: 1.5rem;
@@ -1244,7 +1232,7 @@
     <header class="site-header">
         <div class="container header-row">
             <a href="/" class="brand">
-                <img src="https://sitenexs.com/assets/logo/logo.png" alt="Logo Sitenexs Mitra Bisnis Digital" class="logo-img" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Sitenexs&background=2563eb&color=fff&size=64&rounded=true';">
+                <img src="https://sitenexs.com/assets/logo/logo.png" alt="Logo Sitenexs Mitra Bisnis Digital" class="logo-img" decoding="async" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Sitenexs&background=2563eb&color=fff&size=64&rounded=true';">
                 <span class="logo-text">SiteNexs</span>
                 <span class="brand-domain">blog.sitenexs.com</span>
             </a>
@@ -1289,7 +1277,7 @@
     <aside class="drawer" id="drawer" aria-label="Menu navigasi">
         <div style="display:flex; justify-content:space-between; align-items:center;">
             <span class="brand" style="cursor:default;">
-                <img src="https://sitenexs.com/assets/logo/logo.png" alt="Logo Sitenexs" class="logo-img" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Sitenexs&background=2563eb&color=fff&size=64&rounded=true';">
+                <img src="https://sitenexs.com/assets/logo/logo.png" alt="Logo Sitenexs" class="logo-img" decoding="async" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Sitenexs&background=2563eb&color=fff&size=64&rounded=true';">
                 <span class="logo-text">SiteNexs</span>
             </span>
             <button type="button" class="icon-close" onclick="toggleDrawer(false)" aria-label="Tutup menu">
@@ -1436,7 +1424,7 @@
     <footer class="site-footer">
         <div class="container footer-inner">
             <span class="brand" style="cursor:default; color:#94a3b8; font-size:0.85rem;">
-                <img src="https://sitenexs.com/assets/logo/logo.png" alt="Logo Sitenexs" class="logo-img" style="width:24px; height:24px;" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Sitenexs&background=2563eb&color=fff&size=64&rounded=true';">
+                <img src="https://sitenexs.com/assets/logo/logo.png" alt="Logo Sitenexs" class="logo-img" style="width:24px; height:24px;" decoding="async" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Sitenexs&background=2563eb&color=fff&size=64&rounded=true';">
                 <span>&copy; 2027 blog.sitenexs.com</span>
             </span>
             <div class="footer-links">
@@ -1513,6 +1501,7 @@
         let query = '';
         let sortBy = 'newest';
         let lastHydratedUid = '';
+        const detailFetchAttempted = new Set();
 
         function getHeartSvg() {
             return `<svg class="heart-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`;
@@ -1566,6 +1555,65 @@
             if (post?.sourceLabel) return post.sourceLabel;
             const cat = String(post?.category || '').replace(/^#/, '').trim();
             return cat ? `blog.sitenexs.com · ${cat}` : 'blog.sitenexs.com';
+        }
+
+        function cleanCandidateUrl(val) {
+            if (!val) return '';
+            if (typeof val === 'object') {
+                return cleanCandidateUrl(val.url || val.src || val.secure_url || val.publicUrl || '');
+            }
+            const str = String(val).trim();
+            if (!str || str.startsWith('data:image/svg+xml')) return '';
+            return str;
+        }
+
+        function extractImageUrl(raw) {
+            if (!raw || typeof raw !== 'object') return '';
+
+            const directCandidates = [
+                raw.image,
+                raw.imageUrl,
+                raw.image_url,
+                raw.img,
+                raw.photo,
+                raw.photoUrl,
+                raw.photo_url,
+                raw.cover,
+                raw.coverImage,
+                raw.cover_image,
+                raw.thumbnail,
+                raw.thumb,
+                raw.banner,
+                raw.featuredImage,
+                raw.featured_image
+            ];
+
+            for (const item of directCandidates) {
+                const cleaned = cleanCandidateUrl(item);
+                if (cleaned) return cleaned;
+            }
+
+            const arrayLists = [raw.images, raw.photos, raw.media, raw.attachments];
+            for (const arr of arrayLists) {
+                if (Array.isArray(arr) && arr.length) {
+                    const cleaned = cleanCandidateUrl(arr[0]);
+                    if (cleaned) return cleaned;
+                }
+            }
+
+            const contentStr = String(raw.content || raw.body || raw.html || '');
+            if (contentStr) {
+                const imgTagMatch = contentStr.match(/<img[^>]+src=["']([^"']+)["']/i);
+                if (imgTagMatch && cleanCandidateUrl(imgTagMatch[1])) {
+                    return cleanCandidateUrl(imgTagMatch[1]);
+                }
+                const urlMatch = contentStr.match(/https:\/\/[^\s"'<>]+\.(?:png|jpe?g|webp|gif|avif)(?:\?[^\s"'<>]*)?/i);
+                if (urlMatch && cleanCandidateUrl(urlMatch[0])) {
+                    return cleanCandidateUrl(urlMatch[0]);
+                }
+            }
+
+            return '';
         }
 
         function setSharedCookie(name, value, maxAgeSeconds = 60 * 60 * 24 * 30) {
@@ -1724,7 +1772,7 @@
         }
 
         function buildAutoSummary(contentText) {
-            const cleanedMarkers = String(contentText || '').replace(/\[\[FOTO:\d+\]\]/g, '');
+            const cleanedMarkers = String(contentText || '').replace(/\[\[FOTO:\d+\]\]/g, '').replace(/<[^>]+>/g, ' ');
             const normalized = cleanedMarkers.replace(/\s+/g, ' ').trim();
             if (!normalized) return '';
             if (normalized.length <= 165) return normalized;
@@ -1738,13 +1786,14 @@
             const title = String(raw.title || '').trim();
             const slug = raw.slug || slugify(title);
             const authorUid = raw.authorUid || raw.author_uid || '';
+            const primaryImg = extractImageUrl(raw);
             return {
                 id,
                 slug,
                 title,
                 category: formatHashtagCategory(raw.category),
-                summary: raw.summary || buildAutoSummary(raw.content || ''),
-                content: raw.content || '',
+                summary: raw.summary || buildAutoSummary(raw.content || raw.body || ''),
+                content: raw.content || raw.body || '',
                 author: raw.author || 'Pengguna Sitenexs',
                 authorUid,
                 authorAvatar: authorUid ? getSupabaseAvatarUrl(authorUid) : (raw.authorAvatar || raw.author_avatar || ''),
@@ -1753,8 +1802,8 @@
                 date: normalizeTimeSeparator(raw.date || ''),
                 isoDate: raw.isoDate || raw.iso_date || new Date().toISOString().slice(0, 10),
                 readTime: raw.readTime || raw.read_time || '2 mnt baca',
-                image: raw.image || (Array.isArray(raw.images) ? raw.images[0] || '' : ''),
-                images: Array.isArray(raw.images) ? raw.images : (raw.image ? [raw.image] : []),
+                image: primaryImg,
+                images: Array.isArray(raw.images) ? raw.images : (primaryImg ? [primaryImg] : []),
                 featured: Boolean(raw.featured),
                 isUser: raw.isUser !== undefined ? Boolean(raw.isUser) : Boolean(authorUid),
                 eventDate: raw.eventDate || raw.event_date || null,
@@ -1801,6 +1850,36 @@
             renderSidebar();
         }
 
+        async function hydrateMissingImagesFromDetail() {
+            const targets = posts.filter(p => !p.image && !detailFetchAttempted.has(p.id)).slice(0, 6);
+            if (!targets.length) return;
+
+            targets.forEach(p => detailFetchAttempted.add(p.id));
+
+            let updatedAny = false;
+            await Promise.all(targets.map(async (p) => {
+                try {
+                    const res = await fetch(`${API_BASE_URL}/posts/${encodeURIComponent(p.id)}`, {
+                        headers: { 'Accept': 'application/json' }
+                    });
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    const detailObj = data && data.post && typeof data.post === 'object' ? data.post : data;
+                    const img = extractImageUrl(detailObj);
+                    if (img) {
+                        p.image = img;
+                        p.images = [img];
+                        updatedAny = true;
+                    }
+                } catch (_) {}
+            }));
+
+            if (updatedAny) {
+                saveLocalCache();
+                renderAllFeed();
+            }
+        }
+
         async function fetchPostsFromApi() {
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), 12000);
@@ -1816,10 +1895,13 @@
                 posts = list.map(normalizePost).filter(p => p.id && p.title);
                 saveLocalCache();
                 renderAllFeed();
+                hydrateMissingImagesFromDetail();
             } catch (err) {
                 clearTimeout(timeoutId);
                 if (!posts.length) {
                     renderAllFeed();
+                } else {
+                    hydrateMissingImagesFromDetail();
                 }
             }
         }
@@ -1897,7 +1979,7 @@
                 profileBtn.innerHTML = `<i class="fas fa-user"></i> <span>Profil</span>`;
 
                 mobileProfileLink.href = pUrl;
-                mobileProfileLink.innerHTML = `<i class="fas fa-user"></i> <span>Profil</span>`;
+                mobileProfileLink.innerHTML = `${window.renderAvatarHtml('Profil', '', 'sm')} <span>Profil</span>`;
 
                 authActionBtn.href = loginHref;
                 authActionBtn.innerHTML = `<i class="fas fa-sign-in-alt"></i> <span>Masuk</span>`;
@@ -2082,7 +2164,7 @@
             const hasPhoto = Boolean(avatarUrl);
             return `<span class="author-avatar ${sizeClass} ${hasPhoto ? 'has-photo' : ''}" style="background:${hasPhoto ? 'transparent' : bg};">
                 <span class="avatar-initials-text">${initials}</span>
-                ${hasPhoto ? `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(name)}" loading="lazy" onload="const p=this.closest('.author-avatar'); if(p){p.classList.add('has-photo'); p.style.background='transparent';}" onerror="const p=this.closest('.author-avatar'); this.remove(); if(p){p.classList.remove('has-photo'); p.style.background='${bg}';}">` : ''}
+                ${hasPhoto ? `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(name)}" loading="lazy" decoding="async" onload="const p=this.closest('.author-avatar'); if(p){p.classList.add('has-photo'); p.style.background='transparent';}" onerror="const p=this.closest('.author-avatar'); this.remove(); if(p){p.classList.remove('has-photo'); p.style.background='${bg}';}">` : ''}
             </span>`;
         };
 
@@ -2176,7 +2258,7 @@
                     <article class="feed-card ${p.featured ? 'is-featured' : ''}" onclick="openArticlePage(${p.id})">
                         ${p.image ? `
                             <div class="feed-media">
-                                <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" loading="lazy" onerror="this.closest('.feed-media').style.display='none'">
+                                <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" loading="lazy" decoding="async" onerror="this.closest('.feed-media').style.display='none'">
                                 <span class="feed-source-badge">
                                     <i class="fas fa-link" style="font-size:0.65rem;"></i>
                                     <span>${escapeHtml(sourceLabel)}</span>
