@@ -49,7 +49,6 @@
         .editor-shell { max-width: 820px; margin: 0 auto; padding: 0 1.25rem; }
         .hidden { display: none !important; }
 
-        /* Top Bar */
         .site-header {
             position: sticky; top: 0; z-index: 100;
             background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px);
@@ -109,7 +108,6 @@
         .btn-ghost:hover:not(:disabled) { color: var(--ink); background: var(--primary-tint); border-color: #bfdbfe; }
         .btn-sm { padding: 0.42rem 0.75rem; font-size: 0.78rem; }
 
-        /* Open Writing Canvas */
         .write-workspace {
             min-height: calc(100vh - 64px);
             padding: 2.25rem 0 4.5rem 0;
@@ -170,7 +168,6 @@
         }
         .article-subtitle-input::placeholder { color: #94a3b8; }
 
-        /* Clean Floating Toolbar */
         .writing-toolbar {
             position: sticky; top: 74px; z-index: 40;
             display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
@@ -193,7 +190,6 @@
             padding-right: 0.25rem;
         }
 
-        /* Open Body Textarea */
         .article-body-textarea {
             width: 100%; min-height: 460px; border: none; background: transparent;
             font-size: 1.06rem; line-height: 1.88; color: var(--ink);
@@ -201,7 +197,6 @@
         }
         .article-body-textarea::placeholder { color: #94a3b8; }
 
-        /* Attached Photos Below Article */
         .media-drawer-section {
             margin-top: 2.5rem; padding-top: 1.5rem;
             border-top: 1px solid var(--line-soft);
@@ -386,6 +381,10 @@
         const API_BASE_URL = 'https://blog-sitenexs.sitenexs.workers.dev/api';
         const DRAFT_STORAGE_KEY = 'sitenexs_write_draft_v1';
 
+        const SUPABASE_URL = 'https://twiaodsuetlqmezpluse.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_q3anzBha0DDSPww2mOCiXQ_2WgE7MFm';
+        const STORAGE_BUCKET = 'article-images';
+
         const firebaseConfig = {
             apiKey: 'AIzaSyDuN4zlRaSnmcUSuXE_E84IE7d3Mz8E-N4',
             authDomain: 'sitenexs-62919.firebaseapp.com',
@@ -403,6 +402,7 @@
         let uploadedPhotos = [];
         let manualSummaryEdited = false;
         let isPublishing = false;
+        let isUploadingPhoto = false;
         let draftTimer = null;
 
         function escapeHtml(str) {
@@ -570,14 +570,63 @@
             el.style.height = `${Math.max(460, el.scrollHeight)}px`;
         }
 
-        function readFilesAsDataUrls(fileList) {
+        function sanitizeFileName(name) {
+            return String(name || 'foto')
+                .toLowerCase()
+                .replace(/[^a-z0-9._-]+/g, '-')
+                .replace(/^-+|-+$/g, '') || 'foto.jpg';
+        }
+
+        async function uploadSingleFileToSupabase(file) {
+            const uidFolder = (activeAccount?.uid || localStorage.getItem('sitenexs_uid') || 'guest').replace(/[^a-zA-Z0-9_-]/g, '');
+            const cleanName = sanitizeFileName(file.name);
+            const objectPath = `${uidFolder}/${Date.now()}-${Math.random().toString(36).slice(2, 7)}-${cleanName}`;
+            const uploadUrl = `${SUPABASE_URL}/storage/v1/object/${STORAGE_BUCKET}/${objectPath}`;
+
+            const res = await fetch(uploadUrl, {
+                method: 'POST',
+                headers: {
+                    'apikey': SUPABASE_KEY,
+                    'Authorization': `Bearer ${SUPABASE_KEY}`,
+                    'Content-Type': file.type || 'application/octet-stream',
+                    'x-upsert': 'true'
+                },
+                body: file
+            });
+
+            if (!res.ok) {
+                const errBody = await res.text().catch(() => '');
+                throw new Error(errBody || `Upload gagal (${res.status})`);
+            }
+
+            const publicUrl = `${SUPABASE_URL}/storage/v1/object/public/${STORAGE_BUCKET}/${objectPath}`;
+            return {
+                name: file.name,
+                url: publicUrl,
+                path: objectPath
+            };
+        }
+
+        async function uploadFilesBatch(fileList) {
             const files = Array.from(fileList || []).filter(f => f.type.startsWith('image/'));
-            return Promise.all(files.map(file => new Promise((resolve) => {
-                const reader = new FileReader();
-                reader.onload = (e) => resolve({ name: file.name, dataUrl: String(e.target?.result || '') });
-                reader.onerror = () => resolve(null);
-                reader.readAsDataURL(file);
-            }))).then(arr => arr.filter(item => item && item.dataUrl));
+            if (!files.length || isUploadingPhoto) return [];
+
+            isUploadingPhoto = true;
+            window.showToast(`Mengunggah ${files.length} foto ke Supabase...`);
+            const results = [];
+
+            try {
+                for (const file of files) {
+                    const uploaded = await uploadSingleFileToSupabase(file);
+                    results.push(uploaded);
+                }
+                return results;
+            } catch (err) {
+                window.showToast(err?.message ? `Gagal upload: ${err.message}` : 'Gagal mengunggah foto');
+                return results;
+            } finally {
+                isUploadingPhoto = false;
+            }
         }
 
         function renderMultiPhotoGrid() {
@@ -598,7 +647,7 @@
             grid.innerHTML = uploadedPhotos.map((photo, idx) => `
                 <div class="multi-photo-card">
                     <button type="button" class="multi-photo-remove" onclick="removeUploadedPhoto(${idx})" title="Hapus foto"><i class="fas fa-times"></i></button>
-                    <img src="${escapeHtml(photo.dataUrl)}" alt="${escapeHtml(photo.name)}">
+                    <img src="${escapeHtml(photo.url)}" alt="${escapeHtml(photo.name)}">
                     <div class="multi-photo-footer">
                         <span>Foto ${idx + 1}</span>
                         <button type="button" class="mini-link-btn" onclick="insertPhotoMarkerAt(${idx})">Sisipkan</button>
@@ -608,12 +657,12 @@
         }
 
         window.handleImageFileUpload = async function(event) {
-            const items = await readFilesAsDataUrls(event.target.files);
+            const items = await uploadFilesBatch(event.target.files);
             event.target.value = '';
             if (!items.length) return;
             uploadedPhotos = [...uploadedPhotos, ...items];
             renderMultiPhotoGrid();
-            window.showToast(`${items.length} foto ditambahkan`);
+            window.showToast(`${items.length} foto siap dipakai`);
         };
 
         window.removeUploadedPhoto = function(index) {
@@ -662,12 +711,12 @@
             const file = event.target.files?.[0];
             event.target.value = '';
             if (!file) return;
-            const items = await readFilesAsDataUrls([file]);
+            const items = await uploadFilesBatch([file]);
             if (!items.length) return;
             uploadedPhotos.push(items[0]);
             renderMultiPhotoGrid();
             insertMarkerAtCursor(document.getElementById('writeContent'), `[[FOTO:${uploadedPhotos.length}]]`);
-            window.showToast('Foto diunggah dan disisipkan ke artikel');
+            window.showToast('Foto terunggah dan disisipkan');
         };
 
         async function readCloudflareSession() {
@@ -691,6 +740,11 @@
         window.publishPost = async function(e) {
             e.preventDefault();
             if (isPublishing) return;
+
+            if (isUploadingPhoto) {
+                window.showToast('Tunggu proses upload foto selesai');
+                return;
+            }
 
             if (!activeAccount || !activeAccount.uid) {
                 const cfUser = await readCloudflareSession();
@@ -723,45 +777,51 @@
                 const category = formatHashtagCategory(document.getElementById('writeCategory').value);
                 const title = document.getElementById('writeTitle').value.trim();
                 const content = document.getElementById('writeContent').value.trim();
-                const summary = document.getElementById('writeSummary').value.trim() || buildAutoSummary(content);
-                const photoUrls = uploadedPhotos.map(x => x.dataUrl).filter(Boolean);
+                const excerpt = document.getElementById('writeSummary').value.trim() || buildAutoSummary(content);
+                const photoUrls = uploadedPhotos.map(x => x.url).filter(Boolean);
                 const image = photoUrls[0] || '';
                 const wordCount = content.replace(/\[\[FOTO:\d+\]\]/g, '').split(/\s+/).filter(Boolean).length;
                 const mins = Math.max(1, Math.ceil(wordCount / 180));
                 const now = new Date();
                 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
                 const date = `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
-                const isoDate = now.toISOString().slice(0, 10);
+                const isoDate = now.toISOString();
                 const isEvent = category.toLowerCase() === '#acara';
 
-                const draftPost = {
+                const postPayload = {
                     id: Date.now(),
-                    slug: slugify(title),
+                    slug: `${slugify(title)}-${Date.now().toString(36)}`,
                     title,
                     category,
-                    summary,
+                    excerpt,
+                    summary: excerpt,
                     content,
-                    author: activeAccount.name,
-                    authorUid: activeAccount.uid,
-                    authorVerified: Boolean(activeAccount.isVerified),
-                    authorPro: Boolean(activeAccount.isPro),
-                    date,
-                    isoDate,
-                    readTime: `${mins} mnt baca`,
                     image,
                     images: photoUrls,
+                    author: activeAccount.name,
+                    authorUid: activeAccount.uid,
+                    author_uid: activeAccount.uid,
+                    authorVerified: Boolean(activeAccount.isVerified),
+                    author_verified: Boolean(activeAccount.isVerified),
+                    authorPro: Boolean(activeAccount.isPro),
+                    author_pro: Boolean(activeAccount.isPro),
+                    date,
+                    isoDate,
+                    iso_date: isoDate,
+                    readTime: `${mins} mnt baca`,
+                    read_time: `${mins} mnt baca`,
                     featured: false,
                     isUser: true,
+                    is_user: true,
                     eventDate: isEvent ? (document.getElementById('writeEventDate').value.trim() || date) : null,
                     eventPlace: isEvent ? (document.getElementById('writeEventPlace').value.trim() || 'Online') : null,
-                    likes: 0,
-                    comments: []
+                    likes: 0
                 };
 
                 const res = await fetch(`${API_BASE_URL}/posts`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(draftPost)
+                    body: JSON.stringify(postPayload)
                 });
 
                 if (!res.ok) {
@@ -770,7 +830,7 @@
                 }
 
                 const created = await res.json().catch(() => ({}));
-                const savedPost = created.post || created || draftPost;
+                const savedPost = created.post || created || postPayload;
 
                 localStorage.removeItem(DRAFT_STORAGE_KEY);
                 window.showToast('Artikel diterbitkan');
