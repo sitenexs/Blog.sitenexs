@@ -56,10 +56,10 @@
             --canvas: #f1f5f9;
             --canvas-subtle: #e2e8f0;
             --footer-bg: #0b1329;
-            --radius: 14px;
-            --radius-sm: 8px;
-            --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05);
-            --shadow-hover: 0 10px 24px -6px rgba(37, 99, 235, 0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06);
+            --shadow-hover: 0 12px 26px -8px rgba(15, 23, 42, 0.14);
         }
 
         body[data-package="pro"] {
@@ -154,13 +154,13 @@
             display: inline-flex;
             align-items: center;
             gap: 0.3rem;
-            padding: 0.16rem 0.55rem;
+            padding: 0.14rem 0.5rem;
             margin: 0 0.1rem;
             border-radius: 6px;
             background: var(--primary-tint);
             color: var(--primary-dark);
             border: 1px solid #93c5fd;
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             font-weight: 700;
             vertical-align: baseline;
             transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
@@ -199,16 +199,16 @@
         .author-chip {
             display: inline-flex;
             align-items: center;
-            gap: 0.38rem;
+            gap: 0.42rem;
             line-height: 1.25;
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             max-width: 100%;
         }
 
         .profile-click-link {
             display: inline-flex;
             align-items: center;
-            gap: 0.38rem;
+            gap: 0.42rem;
             color: inherit;
             cursor: pointer;
             max-width: 100%;
@@ -221,19 +221,19 @@
         }
 
         .author-avatar {
-            width: 22px;
-            height: 22px;
+            width: 24px;
+            height: 24px;
             border-radius: 50%;
             overflow: hidden;
             flex-shrink: 0;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.56rem;
+            font-size: 0.58rem;
             font-weight: 700;
             color: #ffffff;
             background: var(--primary);
-            border: 1px solid #cbd5e1;
+            border: 1.5px solid #cbd5e1;
             box-shadow: 0 0 0 1px #ffffff;
             text-transform: uppercase;
             position: relative;
@@ -241,7 +241,7 @@
 
         .author-avatar.lg { width: 34px; height: 34px; font-size: 0.74rem; border-width: 1.5px; }
         .author-avatar.md { width: 26px; height: 26px; font-size: 0.62rem; }
-        .author-avatar.sm { width: 19px; height: 19px; font-size: 0.52rem; }
+        .author-avatar.sm { width: 20px; height: 20px; font-size: 0.52rem; }
 
         .author-avatar .avatar-initials-text {
             position: relative;
@@ -273,7 +273,7 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(248, 250, 252, 0.94);
+            background: rgba(248, 250, 252, 0.95);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--line);
         }
@@ -757,50 +757,56 @@
             border-color: var(--primary);
         }
 
-        /* Articles & Sidebar */
+        /* =========================================================
+           GAYA KARTU ARTIKEL VERTIKAL (SESUAI SCREENSHOT)
+           ========================================================= */
         .articles-section {
-            padding: 2.1rem 0 3rem 0;
+            padding: 1.75rem 0 3rem 0;
         }
 
         .blog-layout-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) 292px;
+            grid-template-columns: minmax(0, 660px) 292px;
+            justify-content: space-between;
             gap: 2.25rem;
             align-items: start;
         }
 
-        .lead-post {
-            display: grid;
-            grid-template-columns: 256px minmax(0, 1fr);
-            gap: 1.4rem;
-            align-items: center;
-            padding: 1.25rem;
-            margin-bottom: 1.5rem;
+        .post-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.35rem;
+        }
+
+        .feed-card {
             background: var(--surface);
             border: 1px solid var(--line);
-            border-left: 4px solid var(--primary);
             border-radius: var(--radius);
             box-shadow: var(--shadow-card);
+            overflow: hidden;
             cursor: pointer;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .lead-post:hover {
+        .feed-card:hover {
             border-color: #93c5fd;
-            border-left-color: var(--primary-dark);
             box-shadow: var(--shadow-hover);
         }
 
-        .lead-img {
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            border-radius: var(--radius-sm);
-            overflow: hidden;
-            background: var(--canvas);
-            border: 1px solid var(--line-soft);
+        .feed-card.is-featured {
+            border-top: 3px solid var(--primary);
         }
 
-        .lead-img img {
+        .feed-media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background: var(--canvas);
+            overflow: hidden;
+            border-bottom: 1px solid var(--line-soft);
+        }
+
+        .feed-media img {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -808,121 +814,140 @@
             transition: transform 0.3s ease;
         }
 
-        .lead-post:hover .lead-img img {
+        .feed-card:hover .feed-media img {
             transform: scale(1.02);
         }
 
-        .post-meta {
-            display: flex;
-            flex-wrap: wrap;
+        .feed-source-badge {
+            position: absolute;
+            right: 10px;
+            bottom: 10px;
+            display: inline-flex;
             align-items: center;
-            gap: 0.45rem;
-            font-size: 0.76rem;
-            color: var(--ink-muted);
-            margin-bottom: 0.45rem;
+            gap: 0.34rem;
+            padding: 0.24rem 0.6rem;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(6px);
+            color: #f8fafc;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            border: 1px solid rgba(255, 255, 255, 0.16);
         }
 
-        .cat-tag {
-            font-weight: 700;
-            color: var(--primary-dark);
-            background: var(--primary-tint);
-            border: 1px solid #bfdbfe;
-            padding: 0.14rem 0.5rem;
-            border-radius: 6px;
+        .feed-card-body {
+            padding: 1.05rem 1.2rem 0.9rem 1.2rem;
         }
 
-        .cat-tag.acara {
-            color: #0369a1;
-            background: #e0f2fe;
-            border-color: #bae6fd;
-        }
-
-        .cat-tag.informasi {
-            color: #1e40af;
-            background: #eef2ff;
-            border-color: #c7d2fe;
-        }
-
-        .lead-title {
+        .feed-title {
             font-size: 1.3rem;
             font-weight: 800;
-            line-height: 1.32;
+            line-height: 1.3;
             letter-spacing: -0.02em;
-            margin-bottom: 0.45rem;
+            color: var(--ink);
+            margin-bottom: 0.42rem;
             transition: color 0.15s ease;
         }
 
-        .lead-post:hover .lead-title {
+        .feed-card:hover .feed-title {
             color: var(--primary);
         }
 
-        .lead-excerpt {
+        .feed-excerpt {
+            font-size: 0.92rem;
+            line-height: 1.5;
             color: var(--ink-secondary);
-            font-size: 0.88rem;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .feed-excerpt-text {
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
 
-        .post-foot {
+        .feed-more-link {
+            display: inline;
+            color: var(--ink-muted);
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-left: 0.2rem;
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .feed-more-link:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        .feed-footer {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 0.65rem;
-            padding-top: 0.6rem;
-            margin-top: 0.5rem;
+            gap: 0.75rem;
+            padding-top: 0.65rem;
+            margin-top: 0.55rem;
             border-top: 1px solid var(--line-soft);
-            font-size: 0.76rem;
-            color: var(--ink-muted);
-            user-select: none;
+            min-height: 36px;
         }
 
-        .post-author {
-            font-weight: 600;
-            font-size: 0.76rem;
-            color: var(--ink-secondary);
-        }
-
-        .post-actions {
-            display: flex;
+        .feed-meta-left {
+            display: inline-flex;
             align-items: center;
-            gap: 0.55rem;
+            gap: 0.42rem;
+            min-width: 0;
+            font-size: 0.78rem;
+            color: var(--ink-muted);
+        }
+
+        .feed-time-sep {
+            color: var(--ink-muted);
+            font-weight: 700;
+        }
+
+        .feed-time-short {
+            color: var(--ink-muted);
+            font-size: 0.76rem;
+            white-space: nowrap;
+        }
+
+        .feed-actions-right {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
             position: relative;
             z-index: 10;
+            flex-shrink: 0;
         }
 
-        .action-link {
-            background: transparent !important;
-            border: none !important;
-            box-shadow: none !important;
-            color: var(--ink-muted);
-            font-size: 0.78rem;
+        .feed-icon-btn {
+            background: transparent;
+            border: none;
+            color: var(--ink-secondary);
+            font-size: 0.84rem;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 0.34rem;
-            padding: 0.25rem 0.35rem;
-            border-radius: 6px;
-            transition: color 0.15s ease;
+            gap: 0.3rem;
+            padding: 0.35rem 0.45rem;
+            border-radius: 999px;
+            transition: background-color 0.15s ease, color 0.15s ease;
         }
 
-        .action-link:hover {
+        .feed-icon-btn:hover {
+            background: var(--canvas);
             color: var(--primary);
         }
 
-        .action-link.active,
-        .action-link.like-btn.active {
-            color: var(--ink-muted) !important;
-            font-weight: 600;
-        }
-
         .heart-svg {
-            width: 15px;
-            height: 15px;
+            width: 17px;
+            height: 17px;
             display: inline-block;
             flex-shrink: 0;
             fill: none;
@@ -933,80 +958,64 @@
             transition: transform 0.15s ease;
         }
 
+        .like-btn.is-liked {
+            color: var(--primary);
+        }
+
         .like-btn.is-liked .heart-svg {
             fill: #2563eb !important;
             stroke: #2563eb !important;
             transform: scale(1.08);
         }
 
-        .post-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
+        /* Menu opsi titik tiga */
+        .more-menu-wrap {
+            position: relative;
         }
 
-        .post-row {
-            display: flex;
-            gap: 1.2rem;
-            align-items: flex-start;
-            padding: 1.15rem 1.25rem;
+        .more-menu-dropdown {
+            position: absolute;
+            right: 0;
+            bottom: calc(100% + 6px);
+            min-width: 168px;
             background: var(--surface);
             border: 1px solid var(--line);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow-card);
-            cursor: pointer;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .post-row:hover {
-            border-color: #93c5fd;
-            box-shadow: var(--shadow-hover);
-        }
-
-        .post-thumb {
-            width: 164px;
-            aspect-ratio: 16 / 10;
-            flex-shrink: 0;
             border-radius: var(--radius-sm);
-            overflow: hidden;
-            background: var(--canvas);
-            border: 1px solid var(--line-soft);
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+            padding: 0.35rem;
+            display: none;
+            flex-direction: column;
+            gap: 0.15rem;
+            z-index: 60;
         }
 
-        .post-thumb img {
+        .more-menu-dropdown.open {
+            display: flex;
+        }
+
+        .more-menu-item {
             width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
+            background: none;
+            border: none;
+            border-radius: 6px;
+            padding: 0.5rem 0.65rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            text-align: left;
+            transition: background-color 0.14s ease, color 0.14s ease;
         }
 
-        .post-row-body {
-            flex: 1;
-            min-width: 0;
+        .more-menu-item:hover {
+            background: var(--primary-tint);
+            color: var(--primary-dark);
         }
 
-        .post-row-title {
-            font-size: 1.08rem;
-            font-weight: 700;
-            line-height: 1.35;
-            margin-bottom: 0.34rem;
-            transition: color 0.15s ease;
-        }
-
-        .post-row:hover .post-row-title {
-            color: var(--primary);
-        }
-
-        .post-row-excerpt {
-            font-size: 0.87rem;
-            color: var(--ink-secondary);
-            margin-bottom: 0.45rem;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
+        /* Sidebar */
         .blog-sidebar {
             display: flex;
             flex-direction: column;
@@ -1174,7 +1183,7 @@
 
         @media (max-width: 960px) {
             .blog-layout-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
                 gap: 1.75rem;
             }
 
@@ -1195,19 +1204,20 @@
         }
 
         @media (max-width: 640px) {
-            .lead-post {
-                grid-template-columns: 1fr;
-                gap: 1rem;
+            .articles-section .container {
+                padding: 0 0.75rem;
             }
 
-            .post-row {
-                flex-direction: column;
-                gap: 0.85rem;
+            .feed-card {
+                border-radius: 12px;
             }
 
-            .post-thumb {
-                width: 100%;
-                max-height: 195px;
+            .feed-title {
+                font-size: 1.18rem;
+            }
+
+            .feed-excerpt {
+                font-size: 0.88rem;
             }
 
             .search-box {
@@ -1301,7 +1311,7 @@
                 <i class="fas fa-user"></i> Profil Akun
             </a>
             <a href="https://account.sitenexs.com/sign-in/" id="drawerAuthLink" class="btn btn-ghost">
-                <i class="fas fa-sign-in-alt"></i> Masuk
+                <i class="fas fa-sign-in-alt"></i> Masuk Akun
             </a>
         </div>
     </aside>
@@ -1392,7 +1402,6 @@
             <div class="container">
                 <div class="blog-layout-grid">
                     <div>
-                        <div id="leadContainer"></div>
                         <div id="listContainer" class="post-list"></div>
                         <div id="emptyState" class="empty-state">
                             <p style="margin-bottom:0.85rem;">Belum ada artikel yang diterbitkan atau cocok dengan filter.</p>
@@ -1529,6 +1538,34 @@
                 const href = /^blog\./i.test(match) ? SITE_ORIGIN : SITENEXS_HOME_URL;
                 return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="sitenexs-text-link" onclick="event.stopPropagation()">Sitenexs</a>`;
             });
+        }
+
+        function formatRelativeShort(post) {
+            const rawDate = post?.isoDate || post?.date || '';
+            if (rawDate) {
+                const parsed = new Date(rawDate);
+                if (!Number.isNaN(parsed.getTime())) {
+                    const diffMs = Date.now() - parsed.getTime();
+                    if (diffMs >= 0) {
+                        const mins = Math.floor(diffMs / 60000);
+                        if (mins < 1) return 'baru';
+                        if (mins < 60) return `${mins}m`;
+                        const hours = Math.floor(mins / 60);
+                        if (hours < 24) return `${hours}j`;
+                        const days = Math.floor(hours / 24);
+                        if (days < 7) return `${days}h`;
+                    }
+                }
+            }
+            const clean = String(post?.date || '').trim();
+            const matchShort = clean.match(/\b(\d+\s*(?:j|jam|h|hari|m|mnt))\b/i);
+            return matchShort ? matchShort[1].replace(/\s+/g, '') : (clean || 'terbaru');
+        }
+
+        function getSourceLabel(post) {
+            if (post?.sourceLabel) return post.sourceLabel;
+            const cat = String(post?.category || '').replace(/^#/, '').trim();
+            return cat ? `blog.sitenexs.com · ${cat}` : 'blog.sitenexs.com';
         }
 
         function setSharedCookie(name, value, maxAgeSeconds = 60 * 60 * 24 * 30) {
@@ -1760,7 +1797,6 @@
         }
 
         function renderAllFeed() {
-            renderLead();
             renderList();
             renderSidebar();
         }
@@ -2056,18 +2092,25 @@
         };
         document.getElementById('menuToggle').addEventListener('click', () => window.toggleDrawer(true));
 
-        function catClass(cat) {
-            const clean = String(cat || '').replace(/^#/, '').toLowerCase();
-            if (clean === 'acara') return 'acara';
-            if (clean === 'informasi') return 'informasi';
-            return '';
-        }
-
         window.openArticlePage = function(id) {
             const numId = Number(id);
             const p = posts.find(x => Number(x.id) === numId);
             window.location.href = p ? getArticleUrl(p) : `${SITE_ORIGIN}/article/artikel/${encodeURIComponent(numId)}`;
         };
+
+        window.toggleMoreMenu = function(id, e) {
+            if (e) e.stopPropagation();
+            const targetId = `moreMenu-${id}`;
+            document.querySelectorAll('.more-menu-dropdown.open').forEach((el) => {
+                if (el.id !== targetId) el.classList.remove('open');
+            });
+            const menu = document.getElementById(targetId);
+            if (menu) menu.classList.toggle('open');
+        };
+
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.more-menu-dropdown.open').forEach((el) => el.classList.remove('open'));
+        });
 
         function renderSidebar() {
             document.querySelectorAll('[data-topic]').forEach(btn => {
@@ -2092,37 +2135,6 @@
                     </div>
                 </div>
             `).join('');
-        }
-
-        function renderLead() {
-            const box = document.getElementById('leadContainer');
-            const lead = posts.find(p => p.featured) || posts[0];
-            if (!box || channel !== 'Semua' || query.trim() !== '' || !lead) {
-                if (box) box.innerHTML = '';
-                return;
-            }
-            box.innerHTML = `
-                <article class="lead-post" onclick="openArticlePage(${lead.id})">
-                    <div class="lead-img">
-                        ${lead.image ? `<img src="${escapeHtml(lead.image)}" alt="${escapeHtml(lead.title)}" loading="eager" onerror="this.style.display='none'">` : ''}
-                    </div>
-                    <div>
-                        <div class="post-meta">
-                            <span class="cat-tag ${catClass(lead.category)}">${escapeHtml(formatHashtagCategory(lead.category))}</span>
-                            <span>- ${escapeHtml(normalizeTimeSeparator(lead.date))}</span>
-                            <span>- ${escapeHtml(lead.readTime)}</span>
-                        </div>
-                        <h2 class="lead-title">${escapeHtml(lead.title)}</h2>
-                        <p class="lead-excerpt">${linkifyRichText(lead.summary)}</p>
-                        <div class="post-foot">
-                            <span class="author-chip">
-                                ${renderClickableProfileChip(lead.author, lead.authorAvatar, lead.authorUid || '', '', getAuthorBadgeForPost(lead), 'post-author')}
-                            </span>
-                            <span style="color:var(--primary); font-weight:600;">Baca artikel -&gt;</span>
-                        </div>
-                    </div>
-                </article>
-            `;
         }
 
         function renderList() {
@@ -2157,32 +2169,61 @@
                 const isLiked = liked.includes(Number(p.id));
                 const isSaved = saved.includes(Number(p.id));
                 const count = parseInt(p.likes, 10) || 0;
+                const timeShort = formatRelativeShort(p);
+                const sourceLabel = getSourceLabel(p);
+
                 return `
-                    <article class="post-row" onclick="openArticlePage(${p.id})">
-                        ${p.image ? `<div class="post-thumb"><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" loading="lazy" onerror="this.parentElement.style.display='none'"></div>` : ''}
-                        <div class="post-row-body">
-                            <div class="post-meta">
-                                <span class="cat-tag ${catClass(p.category)}">${escapeHtml(formatHashtagCategory(p.category))}</span>
-                                <span>- ${escapeHtml(normalizeTimeSeparator(p.date))}</span>
-                                <span>- ${escapeHtml(p.readTime)}</span>
-                            </div>
-                            <h3 class="post-row-title">${escapeHtml(p.title)}</h3>
-                            <p class="post-row-excerpt">${linkifyRichText(p.summary)}</p>
-                            <div class="post-foot">
-                                <span class="author-chip">
-                                    ${renderClickableProfileChip(p.author, p.authorAvatar, p.authorUid || '', '', getAuthorBadgeForPost(p), 'post-author')}
+                    <article class="feed-card ${p.featured ? 'is-featured' : ''}" onclick="openArticlePage(${p.id})">
+                        ${p.image ? `
+                            <div class="feed-media">
+                                <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" loading="lazy" onerror="this.closest('.feed-media').style.display='none'">
+                                <span class="feed-source-badge">
+                                    <i class="fas fa-link" style="font-size:0.65rem;"></i>
+                                    <span>${escapeHtml(sourceLabel)}</span>
                                 </span>
-                                <div class="post-actions" onclick="event.stopPropagation()">
-                                    <button type="button" data-like-id="${p.id}" aria-pressed="${isLiked ? 'true' : 'false'}" onclick="event.preventDefault(); event.stopPropagation(); toggleLike(${p.id})" class="action-link like-btn ${isLiked ? 'active is-liked' : ''}">
+                            </div>
+                        ` : ''}
+
+                        <div class="feed-card-body">
+                            <h2 class="feed-title">${escapeHtml(p.title)}</h2>
+
+                            <div class="feed-excerpt">
+                                <span class="feed-excerpt-text">${linkifyRichText(p.summary)}</span>
+                                <button type="button" class="feed-more-link" onclick="event.stopPropagation(); openArticlePage(${p.id})">Lihat lainnya</button>
+                            </div>
+
+                            <div class="feed-footer">
+                                <div class="feed-meta-left" onclick="event.stopPropagation()">
+                                    ${renderClickableProfileChip(p.author, p.authorAvatar, p.authorUid || '', 'sm', getAuthorBadgeForPost(p), 'post-author')}
+                                    <span class="feed-time-sep">&middot;</span>
+                                    <span class="feed-time-short" title="${escapeHtml(normalizeTimeSeparator(p.date))}">${escapeHtml(timeShort)}</span>
+                                </div>
+
+                                <div class="feed-actions-right" onclick="event.stopPropagation()">
+                                    <button type="button" data-like-id="${p.id}" aria-pressed="${isLiked ? 'true' : 'false'}" onclick="event.preventDefault(); event.stopPropagation(); toggleLike(${p.id})" class="feed-icon-btn like-btn ${isLiked ? 'is-liked' : ''}" title="Suka artikel">
                                         ${getHeartSvg()}
-                                        <span class="like-count-label">${count}</span>
+                                        ${count > 0 ? `<span class="like-count-label">${count}</span>` : `<span class="like-count-label" style="display:none;">0</span>`}
                                     </button>
-                                    <button type="button" onclick="event.preventDefault(); event.stopPropagation(); toggleSave(${p.id})" class="action-link ${isSaved ? 'active' : ''}">
-                                        <i class="${isSaved ? 'fas' : 'far'} fa-bookmark"></i> ${isSaved ? 'Tersimpan' : 'Simpan'}
-                                    </button>
-                                    <button type="button" onclick="event.preventDefault(); event.stopPropagation(); sharePost(${p.id})" class="action-link" title="Bagikan">
+
+                                    <button type="button" onclick="event.preventDefault(); event.stopPropagation(); sharePost(${p.id})" class="feed-icon-btn" title="Bagikan artikel" aria-label="Bagikan artikel">
                                         <i class="fas fa-share-nodes"></i>
                                     </button>
+
+                                    <div class="more-menu-wrap">
+                                        <button type="button" onclick="event.preventDefault(); event.stopPropagation(); toggleMoreMenu(${p.id}, event)" class="feed-icon-btn" title="Opsi lainnya" aria-label="Opsi lainnya">
+                                            <i class="fas fa-ellipsis-v"></i>
+                                        </button>
+                                        <div id="moreMenu-${p.id}" class="more-menu-dropdown">
+                                            <button type="button" class="more-menu-item" onclick="toggleSave(${p.id}); document.getElementById('moreMenu-${p.id}').classList.remove('open')">
+                                                <i class="${isSaved ? 'fas' : 'far'} fa-bookmark"></i>
+                                                <span>${isSaved ? 'Hapus Simpanan' : 'Simpan Artikel'}</span>
+                                            </button>
+                                            <button type="button" class="more-menu-item" onclick="openArticlePage(${p.id})">
+                                                <i class="fas fa-book-open"></i>
+                                                <span>Baca Selengkapnya</span>
+                                            </button>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -2196,13 +2237,11 @@
             document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === channel));
             document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === channel));
             document.querySelectorAll('[data-topic]').forEach(b => b.classList.toggle('active', b.dataset.topic === channel));
-            renderLead();
             renderList();
         };
 
         window.handleSearch = function(val) {
             query = val;
-            renderLead();
             renderList();
         };
 
@@ -2217,13 +2256,15 @@
 
         function updateLikeButtonsDom(numId, isLiked, count) {
             document.querySelectorAll(`.like-btn[data-like-id="${numId}"]`).forEach(btn => {
-                btn.classList.toggle('active', isLiked);
                 btn.classList.toggle('is-liked', isLiked);
                 btn.setAttribute('aria-pressed', isLiked ? 'true' : 'false');
                 const svg = btn.querySelector('.heart-svg');
                 if (svg) { svg.style.fill = isLiked ? '#2563eb' : 'none'; svg.style.stroke = isLiked ? '#2563eb' : 'currentColor'; }
                 const label = btn.querySelector('.like-count-label');
-                if (label) label.textContent = `${count}`;
+                if (label) {
+                    label.textContent = `${count}`;
+                    label.style.display = count > 0 ? 'inline' : 'none';
+                }
             });
         }
 
