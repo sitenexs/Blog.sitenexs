@@ -1428,7 +1428,7 @@
         <div class="container footer-inner">
             <span class="brand" style="cursor:default; color:#94a3b8; font-size:0.85rem;">
                 <img src="https://sitenexs.com/assets/logo/logo.png" alt="Logo Sitenexs" class="logo-img" style="width:24px; height:24px;" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Sitenexs&background=2563eb&color=fff&size=64&rounded=true';">
-                <span>&copy; 2026 blog.sitenexs.com</span>
+                <span>&copy; 2027 blog.sitenexs.com</span>
             </span>
             <div class="footer-links">
                 <a href="/tulis/">Tulis Artikel</a>
@@ -1608,7 +1608,7 @@
 
         function getSupabaseAvatarUrl(uid) {
             if (!uid) return '';
-            return `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(uid)}/profile-photo?t=${Date.now()}`;
+            return `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(uid)}/profile-photo`;
         }
 
         function resolvePackageMeta(paketLangganan) {
@@ -1767,9 +1767,9 @@
 
         async function fetchPostsFromApi() {
             const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 4500);
+            const timeoutId = setTimeout(() => controller.abort(), 12000);
             try {
-                const res = await fetch(`${API_BASE_URL}/posts`, {
+                const res = await fetch(`${API_BASE_URL}/posts?mode=summary`, {
                     headers: { 'Accept': 'application/json' },
                     signal: controller.signal
                 });
