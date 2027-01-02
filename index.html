@@ -571,7 +571,6 @@
             doc,
             getDoc,
             setDoc,
-            updateDoc,
             arrayUnion,
             arrayRemove,
             addDoc,
@@ -623,7 +622,7 @@
         let currentShareTarget = { title: '', url: '' };
         let posts = [];
         let saved = (JSON.parse(localStorage.getItem('sitenexs_seo_saved') || '[]') || []).map(Number);
-        let liked = [];
+        let likedPostIds = new Set();
         let firestoreLikesByPost = new Map();
         let unsubActiveUserDoc = null;
 
@@ -632,6 +631,14 @@
         let sortBy = 'newest';
         let lastHydratedUid = '';
         const detailFetchAttempted = new Set();
+
+        function getActorKey() {
+            return activeAccount?.uid || 'pengunjung';
+        }
+
+        function getActorDisplayName() {
+            return activeAccount?.name || 'pengunjung';
+        }
 
         function getHeartSvg() {
             return `<svg class="heart-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`;
@@ -847,6 +854,10 @@
             const slug = raw.slug || slugify(title);
             const authorUid = raw.authorUid || raw.author_uid || '';
             const primaryImg = extractImageUrl(raw);
+            const rawLikesArr = raw.likes_array || raw.likesArray || raw.liked_by || raw.likedBy || [];
+            const likesArr = Array.isArray(rawLikesArr) ? rawLikesArr.map(x => String(x || '').trim()).filter(Boolean) : [];
+            const isLikedFromPayload = Boolean(raw.liked ?? raw.isLiked ?? raw.liked_by_visitor);
+
             return {
                 id,
                 slug,
@@ -868,7 +879,9 @@
                 isUser: raw.isUser !== undefined ? Boolean(raw.isUser) : Boolean(authorUid),
                 eventDate: raw.eventDate || raw.event_date || null,
                 eventPlace: raw.eventPlace || raw.event_place || null,
-                likes: Math.max(0, parseInt(raw.likes, 10) || 0),
+                likes: Math.max(0, parseInt(raw.likes, 10) || likesArr.length || 0),
+                likesArray: likesArr,
+                likedByCurrent: isLikedFromPayload,
                 comments: Array.isArray(raw.comments) ? raw.comments : []
             };
         }
@@ -887,29 +900,44 @@
             return `${SITE_ORIGIN}/article/${titleSlug}/${articleIdOrUid}`;
         }
 
-        function saveLocalCache() {
+        function saveSavedOnly() {
             try {
-                localStorage.setItem('sitenexs_posts_cache', JSON.stringify(posts));
                 localStorage.setItem('sitenexs_seo_saved', JSON.stringify(saved));
             } catch (e) {}
         }
 
-        function applyFirestoreLikesToPosts() {
-            const currentUid = activeAccount?.uid || '';
-            const nextLiked = [];
+        // Melacak status suka secara real-time langsung dari state postingan & Firestore (tanpa localStorage)
+        function syncLiveLikeStateFromPosts() {
+            const actorKey = getActorKey();
+            const nextLikedIds = new Set();
 
             posts = posts.map(p => {
-                const entry = firestoreLikesByPost.get(Number(p.id));
-                if (entry) {
-                    if (currentUid && entry.likesArr.includes(currentUid)) {
-                        nextLiked.push(Number(p.id));
-                    }
-                    return { ...p, likes: entry.likesArr.length };
-                }
-                return p;
+                const pId = Number(p.id);
+                const fbEntry = firestoreLikesByPost.get(pId);
+                const list = fbEntry ? fbEntry.likesArr : (Array.isArray(p.likesArray) ? p.likesArray : []);
+                const matchedInList = list.includes(actorKey) || (!activeAccount && list.includes('pengunjung'));
+                const isLiked = matchedInList || Boolean(p.likedByCurrent);
+
+                if (isLiked) nextLikedIds.add(pId);
+
+                const count = fbEntry
+                    ? fbEntry.likesArr.length
+                    : (list.length > 0 ? list.length : Math.max(0, parseInt(p.likes, 10) || 0));
+
+                return {
+                    ...p,
+                    likesArray: list,
+                    likedByCurrent: isLiked,
+                    likes: count
+                };
             });
 
-            liked = nextLiked;
+            likedPostIds = nextLikedIds;
+        }
+
+        function isPostLiked(post) {
+            const pId = Number(post?.id);
+            return likedPostIds.has(pId) || Boolean(post?.likedByCurrent);
         }
 
         function subscribeFirestoreBlogLikesRealtime() {
@@ -924,21 +952,9 @@
                         firestoreLikesByPost.set(pId, { likesArr });
                     }
                 });
-                applyFirestoreLikesToPosts();
-                saveLocalCache();
+                syncLiveLikeStateFromPosts();
                 renderAllFeed();
-            });
-        }
-
-        function loadCachedPostsInstant() {
-            try {
-                const cached = JSON.parse(localStorage.getItem('sitenexs_posts_cache') || '[]');
-                if (Array.isArray(cached) && cached.length) {
-                    posts = cached.map(normalizePost).filter(p => p.id && p.title);
-                    applyFirestoreLikesToPosts();
-                    renderAllFeed();
-                }
-            } catch (e) {}
+            }, () => {});
         }
 
         function renderAllFeed() {
@@ -954,7 +970,10 @@
             let updatedAny = false;
             await Promise.all(targets.map(async (p) => {
                 try {
-                    const res = await fetch(`${API_BASE_URL}/posts/${encodeURIComponent(p.id)}`, { headers: { 'Accept': 'application/json' } });
+                    const res = await fetch(`${API_BASE_URL}/posts/${encodeURIComponent(p.id)}`, {
+                        headers: { 'Accept': 'application/json' },
+                        cache: 'no-store'
+                    });
                     if (!res.ok) return;
                     const data = await res.json();
                     const detailObj = data && data.post && typeof data.post === 'object' ? data.post : data;
@@ -967,10 +986,7 @@
                 } catch (_) {}
             }));
 
-            if (updatedAny) {
-                saveLocalCache();
-                renderAllFeed();
-            }
+            if (updatedAny) renderAllFeed();
         }
 
         async function fetchPostsFromApi() {
@@ -987,84 +1003,115 @@
                 const data = await res.json();
                 const list = Array.isArray(data) ? data : (Array.isArray(data.posts) ? data.posts : []);
                 posts = list.map(normalizePost).filter(p => p.id && p.title);
-                applyFirestoreLikesToPosts();
-                saveLocalCache();
+                syncLiveLikeStateFromPosts();
                 renderAllFeed();
                 hydrateMissingImagesFromDetail();
             } catch (err) {
                 clearTimeout(timeoutId);
-                if (!posts.length) renderAllFeed();
-                else hydrateMissingImagesFromDetail();
+                renderAllFeed();
             }
         }
 
-        async function persistLikeToFirebaseAndApi(postId, willLike, prevLikedList, prevLikesCount) {
-            const uid = activeAccount?.uid || '';
-            const actorName = activeAccount?.name || 'Pengguna Sitenexs';
+        async function persistLikeRealtime(postId, willLike, prevLiked, prevCount) {
+            const actorKey = getActorKey();
+            const actorName = getActorDisplayName();
             const numId = Number(postId);
             const targetPost = posts.find(x => Number(x.id) === numId);
 
-            if (!uid || !db) {
-                window.showToast('Silakan login terlebih dahulu untuk menyukai artikel');
-                setTimeout(() => { window.location.assign(getSignInRedirectUrl()); }, 600);
-                return;
-            }
-
             try {
-                const articleDocRef = doc(db, 'blog_articles', String(numId));
-                await setDoc(articleDocRef, {
-                    postId: numId,
-                    authorUid: String(targetPost?.authorUid || ''),
-                    title: String(targetPost?.title || ''),
-                    slug: String(targetPost?.slug || slugify(targetPost?.title || '')),
-                    likes: willLike ? arrayUnion(uid) : arrayRemove(uid),
-                    updatedAt: serverTimestamp()
-                }, { merge: true });
-
-                const authorUid = String(targetPost?.authorUid || '').trim();
-                if (willLike && authorUid && authorUid !== uid) {
-                    const articleUrl = getArticleUrl(targetPost || { id: numId, title: 'Artikel' });
-                    await addDoc(collection(db, 'users', authorUid, 'notifications'), {
-                        type: 'article_like',
-                        title: 'Suka Baru pada Artikel',
-                        message: `${actorName} menyukai artikel "${targetPost?.title || 'Artikel Anda'}"`,
-                        actorUid: uid,
-                        actorName,
-                        postId: String(numId),
-                        url: articleUrl,
-                        articleUrl,
-                        read: false,
-                        createdAt: serverTimestamp()
-                    }).catch(() => {});
-                }
-
-                await fetch(`${API_BASE_URL}/posts/${numId}/like`, {
+                const apiRes = await fetch(`${API_BASE_URL}/posts/${numId}/like`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    credentials: 'include',
-                    body: JSON.stringify({ liked: willLike, uid, actorName })
-                }).catch(() => {});
+                    cache: 'no-store',
+                    body: JSON.stringify({ liked: willLike, uid: actorKey, actorName, name: actorName })
+                }).catch(() => null);
 
-                const freshSnap = await getDoc(articleDocRef);
-                const freshLikesArr = freshSnap.exists() && Array.isArray(freshSnap.data()?.likes)
-                    ? freshSnap.data().likes.map(x => String(x || '').trim()).filter(Boolean)
-                    : [];
-                firestoreLikesByPost.set(numId, { likesArr: freshLikesArr });
-                applyFirestoreLikesToPosts();
-                saveLocalCache();
+                if (apiRes && apiRes.ok) {
+                    const apiData = await apiRes.json().catch(() => null);
+                    if (apiData && targetPost) {
+                        const serverLikesArr = Array.isArray(apiData.likesArray)
+                            ? apiData.likesArray.map(x => String(x || '').trim()).filter(Boolean)
+                            : targetPost.likesArray;
+                        firestoreLikesByPost.set(numId, { likesArr: serverLikesArr });
+                        targetPost.likesArray = serverLikesArr;
+                        targetPost.likedByCurrent = typeof apiData.liked === 'boolean' ? apiData.liked : willLike;
+                        targetPost.likes = typeof apiData.likes === 'number' ? Math.max(0, apiData.likes) : serverLikesArr.length;
+                        syncLiveLikeStateFromPosts();
+                        updateLikeButtonsDom(numId, isPostLiked(targetPost), targetPost.likes);
+                        renderSidebar();
+                        return;
+                    }
+                }
 
-                const updatedPost = posts.find(x => Number(x.id) === numId);
-                updateLikeButtonsDom(numId, liked.includes(numId), updatedPost ? updatedPost.likes : freshLikesArr.length);
+                if (db) {
+                    const articleDocRef = doc(db, 'blog_articles', String(numId));
+                    await setDoc(articleDocRef, {
+                        postId: numId,
+                        authorUid: String(targetPost?.authorUid || ''),
+                        title: String(targetPost?.title || ''),
+                        slug: String(targetPost?.slug || slugify(targetPost?.title || '')),
+                        likes: willLike ? arrayUnion(actorKey) : arrayRemove(actorKey),
+                        updatedAt: serverTimestamp()
+                    }, { merge: true }).catch(() => {});
+
+                    const authorUid = String(targetPost?.authorUid || '').trim();
+                    if (willLike && authorUid && authorUid !== actorKey) {
+                        const articleUrl = getArticleUrl(targetPost || { id: numId, title: 'Artikel' });
+                        await addDoc(collection(db, 'users', authorUid, 'notifications'), {
+                            type: 'article_like',
+                            title: 'Suka Baru pada Artikel',
+                            message: `${actorName} menyukai artikel "${targetPost?.title || 'Artikel Anda'}"`,
+                            actorUid: actorKey,
+                            actorName,
+                            postId: String(numId),
+                            url: articleUrl,
+                            articleUrl,
+                            read: false,
+                            createdAt: serverTimestamp()
+                        }).catch(() => {});
+                    }
+                }
+            } catch (_) {
+                if (targetPost) {
+                    targetPost.likedByCurrent = prevLiked;
+                    targetPost.likes = prevCount;
+                }
+                if (prevLiked) likedPostIds.add(numId);
+                else likedPostIds.delete(numId);
+                updateLikeButtonsDom(numId, prevLiked, prevCount);
                 renderSidebar();
-            } catch (e) {
-                liked = prevLikedList;
-                if (targetPost) targetPost.likes = prevLikesCount;
-                saveLocalCache();
-                updateLikeButtonsDom(numId, liked.includes(numId), prevLikesCount);
-                renderSidebar();
-                window.showToast('Gagal menyimpan suka ke Firebase. Coba lagi.');
             }
         }
+
+        // Helper komentar pengunjung tanpa masuk
+        window.submitGuestComment = async function(postId, text, visitorName = 'pengunjung') {
+            const cleanText = String(text || '').trim();
+            if (!cleanText) {
+                window.showToast('Tulis komentar terlebih dahulu');
+                return null;
+            }
+            const nameToSend = String(visitorName || getActorDisplayName() || 'pengunjung').trim().slice(0, 80) || 'pengunjung';
+            const res = await fetch(`${API_BASE_URL}/posts/${Number(postId)}/comments`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                cache: 'no-store',
+                body: JSON.stringify({
+                    name: nameToSend,
+                    uid: activeAccount?.uid || '',
+                    avatar: activeAccount?.avatarUrl || '',
+                    isVerified: Boolean(activeAccount?.isVerified),
+                    isPro: Boolean(activeAccount?.isPro),
+                    text: cleanText
+                })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                window.showToast(data?.error || 'Gagal mengirim komentar');
+                return null;
+            }
+            window.showToast('Komentar terkirim');
+            return data.comments || [];
+        };
 
         function checkAndShowWelcomeToast(userName) {
             const currentParams = new URLSearchParams(window.location.search);
@@ -1151,14 +1198,13 @@
             }
             lastHydratedUid = '';
             activeAccount = null;
-            liked = [];
             clearSessionStorageKeys();
             await deleteCloudflareSession();
             if (auth && auth.currentUser) {
                 try { await signOut(auth); } catch (e) {}
             }
             updateAuthUI();
-            applyFirestoreLikesToPosts();
+            syncLiveLikeStateFromPosts();
             renderAllFeed();
             if (notifyPeers) {
                 try { window.postMessage({ type: 'sitenexs-auth-state', signedIn: false }, '*'); } catch (e) {}
@@ -1198,9 +1244,9 @@
                 };
 
                 updateAuthUI();
-                applyFirestoreLikesToPosts();
+                syncLiveLikeStateFromPosts();
                 renderAllFeed();
-            });
+            }, () => {});
         }
 
         async function hydrateAccountFromUid(uid, fallbackUser = null, prefillData = null) {
@@ -1253,7 +1299,7 @@
             lastHydratedUid = cleanUid;
             subscribeActiveUserDoc(cleanUid, activeAccount);
             updateAuthUI();
-            applyFirestoreLikesToPosts();
+            syncLiveLikeStateFromPosts();
             renderAllFeed();
         }
 
@@ -1449,7 +1495,7 @@
 
             empty.style.display = 'none';
             box.innerHTML = items.map(p => {
-                const isLiked = liked.includes(Number(p.id));
+                const likedNow = isPostLiked(p);
                 const isSaved = saved.includes(Number(p.id));
                 const count = parseInt(p.likes, 10) || 0;
                 const timeShort = formatRelativeShort(p);
@@ -1483,7 +1529,7 @@
                                 </div>
 
                                 <div class="feed-actions-right" onclick="event.stopPropagation()">
-                                    <button type="button" data-like-id="${p.id}" aria-pressed="${isLiked ? 'true' : 'false'}" onclick="event.preventDefault(); event.stopPropagation(); toggleLike(${p.id})" class="feed-icon-btn like-btn ${isLiked ? 'is-liked' : ''}" title="Suka artikel">
+                                    <button type="button" data-like-id="${p.id}" aria-pressed="${likedNow ? 'true' : 'false'}" onclick="event.preventDefault(); event.stopPropagation(); toggleLike(${p.id})" class="feed-icon-btn like-btn ${likedNow ? 'is-liked' : ''}" title="Suka artikel">
                                         ${getHeartSvg()}
                                         ${count > 0 ? `<span class="like-count-label">${count}</span>` : `<span class="like-count-label" style="display:none;">0</span>`}
                                     </button>
@@ -1537,12 +1583,12 @@
             window.setChannel('Semua');
         };
 
-        function updateLikeButtonsDom(numId, isLiked, count) {
+        function updateLikeButtonsDom(numId, likedNow, count) {
             document.querySelectorAll(`.like-btn[data-like-id="${numId}"]`).forEach(btn => {
-                btn.classList.toggle('is-liked', isLiked);
-                btn.setAttribute('aria-pressed', isLiked ? 'true' : 'false');
+                btn.classList.toggle('is-liked', likedNow);
+                btn.setAttribute('aria-pressed', likedNow ? 'true' : 'false');
                 const svg = btn.querySelector('.heart-svg');
-                if (svg) { svg.style.fill = isLiked ? '#2563eb' : 'none'; svg.style.stroke = isLiked ? '#2563eb' : 'currentColor'; }
+                if (svg) { svg.style.fill = likedNow ? '#2563eb' : 'none'; svg.style.stroke = likedNow ? '#2563eb' : 'currentColor'; }
                 const label = btn.querySelector('.like-count-label');
                 if (label) {
                     label.textContent = `${count}`;
@@ -1552,35 +1598,29 @@
         }
 
         window.toggleLike = function(id) {
-            const uid = activeAccount?.uid || '';
-            if (!uid) {
-                window.showToast('Silakan login terlebih dahulu untuk menyukai artikel');
-                setTimeout(() => { window.location.assign(getSignInRedirectUrl()); }, 600);
-                return;
-            }
-
             const numId = Number(id);
             const p = posts.find(x => Number(x.id) === numId);
             if (!p) return;
 
-            const prevLikedList = [...liked];
-            const prevLikesCount = Math.max(0, parseInt(p.likes, 10) || 0);
-            const alreadyLiked = liked.some(x => Number(x) === numId);
-            const willLike = !alreadyLiked;
+            const prevLiked = isPostLiked(p);
+            const prevCount = Math.max(0, parseInt(p.likes, 10) || 0);
+            const willLike = !prevLiked;
 
             if (willLike) {
-                liked = [...liked.filter(x => Number(x) !== numId), numId];
-                p.likes = prevLikesCount + 1;
+                likedPostIds.add(numId);
+                p.likedByCurrent = true;
+                p.likes = prevCount + 1;
                 window.showToast('Artikel disukai');
             } else {
-                liked = liked.filter(x => Number(x) !== numId);
-                p.likes = Math.max(0, prevLikesCount - 1);
+                likedPostIds.delete(numId);
+                p.likedByCurrent = false;
+                p.likes = Math.max(0, prevCount - 1);
                 window.showToast('Suka dibatalkan');
             }
 
             updateLikeButtonsDom(numId, willLike, p.likes);
             renderSidebar();
-            persistLikeToFirebaseAndApi(numId, willLike, prevLikedList, prevLikesCount);
+            persistLikeRealtime(numId, willLike, prevLiked, prevCount);
         };
 
         window.toggleSave = function(id) {
@@ -1592,7 +1632,7 @@
                 saved.push(numId);
                 window.showToast('Disimpan ke daftar bacaan');
             }
-            saveLocalCache();
+            saveSavedOnly();
             renderList();
         };
 
@@ -1671,7 +1711,6 @@
         });
 
         subscribeFirestoreBlogLikesRealtime();
-        loadCachedPostsInstant();
         fetchPostsFromApi();
         syncSessionFromCloudflare();
     </script>
